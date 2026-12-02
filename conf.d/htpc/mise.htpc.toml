@@ -16,8 +16,12 @@
   recursive = true
 
 [bootstrap.hooks.final]
-  description = "Plasma bigscreen wallpapers"
-  run         = "sudo install -Dm644 -t /usr/share/wallpapers ~/.config/mise/conf.d/htpc/files/walls/*"
+  description = "Plasma bigscreen wallpapers; install Superwhisper if missing"
+  run = [
+    "sudo install -Dm644 -t /usr/share/wallpapers ~/.config/mise/conf.d/htpc/files/walls/*",
+    # Per-user install that sets up and enables its own superwhisper.service.
+    "[ -x ~/.local/bin/superwhisper ] || curl -fsSL https://tux.superwhisper.com/install.sh | sh",
+  ]
 
 [bootstrap.directories."/etc/sddm.conf.d"]
 
@@ -114,3 +118,32 @@ WantedBy=remote-fs.target
 [bootstrap.services."mnt-nasro.automount"]
   state   = "running"
   enabled = true
+
+# ------------------------------------------------------------------ voice remote
+# G60S PRO air remote: its voice button speaks Android TV Voice over BLE, which
+# Linux has no driver for. ATVVoice turns the remote's mic into a PipeWire source
+# ("atvvoice-remote"); atvvoice-superwhisper dictates from it. The button toggles
+# (press to start, press to stop; 5 s without audio also stops). The remote sends
+# no release, so hold-to-talk is impossible. Pair the remote with bluetoothctl first.
+[tools]
+  "github:b0o/ATVVoice" = { version = "latest", asset_pattern = "atvvoice-x86_64-linux", bin = "atvvoice" }
+
+[bootstrap.linux.systemd.units.atvvoice]
+  description = "ATVVoice: Android TV voice remote mic as a PipeWire source"
+  after       = ["pipewire.service", "bluetooth.target"]
+  wants       = ["pipewire.service"]
+  # Tools install after units on a first bootstrap; retry until the shim exists.
+  exec_start  = "%h/.local/share/mise/shims/atvvoice --name remote"
+  restart     = "always"
+  restart_sec = "5"
+
+[bootstrap.linux.systemd.units.atvvoice-superwhisper]
+  description = "Voice remote button starts and stops Superwhisper dictation"
+  part_of     = ["graphical-session.target"]
+  after       = ["graphical-session.target", "dev.mise.atvvoice.service"]
+  wants       = ["dev.mise.atvvoice.service"]
+  exec_start  = "/bin/bash %h/.config/mise/conf.d/htpc/files/atvvoice/atvvoice-superwhisper.sh"
+  environment = { ATVVOICE_NAME = "remote", PATH = "%h/.local/bin:/usr/bin" }
+  restart     = "always"
+  restart_sec = "5"
+  wanted_by   = ["graphical-session.target"]
