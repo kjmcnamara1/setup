@@ -1,0 +1,24 @@
+{
+  "$schema": "https://opencode.ai/v2/cli.json",
+  "theme": {
+    "name": "nord"
+  },
+  "session": {
+    "thinking": "hide",
+    "permissions": "autoaccept",
+    "scrollbar": true,
+    "verbosity": "low",
+    "image_preview": false,
+    "sidebar": "auto"
+  },
+  "tabs": {
+    "mode": "auto",
+    "scope": "cwd",
+    "layout": "horizontal",
+    "indicators": "status"
+  },
+  "prompt": {
+    "paste": "full"
+  },
+  "plugins": ["@leohenon/opencode-vim-plugin@beta"]
+}

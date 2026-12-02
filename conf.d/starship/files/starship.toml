@@ -17,21 +17,22 @@ right_format = "${env_var.yazi_level}"
   disabled = false
 
 [custom.ssh]
-  description = "Show a globe when any SSH-related env var is set"
-  when        = '[ -n "$SSH_TTY" ] || [ -n "$SSH_CONNECTION" ] || [ -n "$SSH_CLIENT" ] || [ -n "$SSH_AUTH_SOCK" ]'
+  description = "Show a globe when in an SSH session"
+  # NOTE: don't check SSH_AUTH_SOCK -- local agents (e.g. wezterm's) set it too
+  when        = '[ -n "$SSH_TTY" ] || [ -n "$SSH_CONNECTION" ] || [ -n "$SSH_CLIENT" ]'
   style       = "blue"
   symbol      = " "
   # symbol      = "🌐 "
 
 [username]
-  detect_env_vars = ['SSH_AUTH_SOCK']
+  detect_env_vars = ['SSH_TTY', 'SSH_CONNECTION', 'SSH_CLIENT']
   format          = '[$user]($style)'
   style_user      = 'yellow'
 
 [hostname]
   ssh_only        = false
   format          = "[@$hostname]($style) "
-  detect_env_vars = ['SSH_TTY', 'SSH_CONNECTION', 'SSH_CLIENT', 'SSH_AUTH_SOCK']
+  detect_env_vars = ['SSH_TTY', 'SSH_CONNECTION', 'SSH_CLIENT']
 
   # [localip]
   # disabled = false

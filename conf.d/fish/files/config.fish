@@ -7,6 +7,10 @@ if status is-interactive # connected to keyboard
         bind -M insert \ej down-or-search
         bind -M insert \ek up-or-search
 
+        # <c-backspace> / <c-del> delete word backward / forward
+        bind -M insert ctrl-backspace backward-kill-word
+        bind -M insert ctrl-delete kill-word
+
         # Use <c-u> instead
         # <c-c> clears the commandline when in insert mode
         bind --mode insert \cc __fish_toggle_comment_commandline

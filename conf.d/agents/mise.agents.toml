@@ -1,3 +1,7 @@
+[dotfiles]
+  "~/.config/opencode/cli.json"      = "files/opencode/cli.json"
+  "~/.config/opencode/opencode.json" = "files/opencode/opencode.json"
+
 [tools.claude]
   version = "latest"
   lazy    = true

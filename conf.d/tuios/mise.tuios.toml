@@ -1,0 +1,8 @@
+[bootstrap.packages]
+  "aur:tuios-bin" = "latest"
+
+[dotfiles]
+  "~/.config/tuios" = "files"
+
+[tools]
+  "github:AltanS/collie" = "latest"

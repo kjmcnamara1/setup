@@ -1,0 +1,62 @@
+[appearance]
+  theme                     = "nord"
+  session_colors            = false
+  window_title_style        = "plain"
+  hide_window_buttons       = true
+  tiling_scheme             = "smart_split"
+  drop_preview              = "fill"
+  dim_unfocused             = 30
+  zen_mode                  = "always"
+  dock_mode_pill            = "input"
+  animation_speed           = 200
+  focus_follows_mouse       = true
+  focus_follows_mouse_pause = "alt"
+  new_window_follow_ssh     = true
+  niri_scroll_snap          = true
+  calm                      = false
+  dock_workspace_tab_format = "{index}:{name} {zoom}"
+
+  [appearance.sidebar]
+    enabled      = true
+    header_style = "icon"
+    position     = "left"
+    show_numbers = true
+    density      = "roomy"
+    files_style  = "tree"
+    sections     = "sessions:25,files,agents:25"
+
+    [appearance.sidebar.left]
+      enabled = true
+
+    [appearance.sidebar.right]
+      enabled = false
+
+[spotlight]
+  enabled = false
+
+[hints]
+  all_panes = true
+
+[agents]
+  view_list = "auto"
+
+[startup]
+  tiled                  = true
+  daemon                 = true
+  start_in_terminal_mode = true
+  layout                 = "scrolling"
+
+[daemon]
+  keep_awake = "on"
+
+[hosts.snow]
+  addr = "admin@snow"
+
+[hosts.bee]
+  addr = "media@bee"
+
+[[keybindings.command]]
+  key         = "prefix+alt+w"
+  type        = "popup"
+  command     = 'dir=$(git worktree list --porcelain | sed -n "s/^worktree //p" | fzf) && tuios switch-session --create --cwd "$dir" "$(basename "$dir")"'
+  description = "Open an existing worktree"

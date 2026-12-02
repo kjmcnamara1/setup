@@ -11,6 +11,9 @@ env_conf_d = true
     "ssh",
     "wezterm",
     "yazi",
+    "niri",
+    "fish",
+    "tuios",
   ]
   arch-vm = [
     # "keyboard",
@@ -49,7 +52,7 @@ env_conf_d = true
     "starship",
     "fonts",
     "htpc",
-    # "emu",
+    "emu",
     "wezterm",
     "tailscale",
   ]

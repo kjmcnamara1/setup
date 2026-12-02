@@ -1,0 +1,74 @@
+#!/usr/bin/env bash
+
+# Launch a TUI in its own terminal window using $TERMINAL (kitty, alacritty, ghostty, wezterm, or foot).
+#
+# Usage: tui-launch COMMAND [ARGS...]
+#   e.g. tui-launch yazi
+#
+# The window class (Wayland app_id) defaults to TUI.<command>, e.g. TUI.yazi. Set TUI_LAUNCH_CLASS
+# to override it (tui-install does this to get TUI.<name>.float / TUI.<name>.tile).
+# The class is normalised to a valid GTK application id so it is identical across every terminal
+# (ghostty rejects anything else).
+
+set -euo pipefail
+
+if (($# == 0)); then
+  echo "Usage: $(basename "$0") COMMAND [ARGS...]" >&2
+  exit 1
+fi
+
+class="${TUI_LAUNCH_CLASS:-TUI.$(basename "$1")}"
+
+# GTK app id rules: dot-separated elements of [A-Za-z0-9_-], none empty or starting with a digit,
+# at least two elements.
+sanitize_class() {
+  local in="$1" part out=()
+  local IFS='.'
+  for part in $in; do
+    part="${part//[^A-Za-z0-9_-]/_}"
+    [[ -z $part ]] && continue
+    [[ $part =~ ^[0-9] ]] && part="_$part"
+    out+=("$part")
+  done
+  ((${#out[@]} == 0)) && out=(TUI)
+  ((${#out[@]} == 1)) && out=(TUI "${out[@]}")
+  echo "${out[*]}"
+}
+class=$(sanitize_class "$class")
+
+# $TERMINAL may be a path and may carry extra args (e.g. "kitty --single-instance").
+term_cmd=()
+if [[ -n ${TERMINAL:-} ]]; then
+  read -ra term_cmd <<< "$TERMINAL"
+else
+  for t in kitty alacritty ghostty wezterm foot; do
+    if command -v "$t" > /dev/null; then
+      term_cmd=("$t")
+      break
+    fi
+  done
+fi
+
+if ((${#term_cmd[@]} == 0)); then
+  echo "tui-launch: \$TERMINAL is not set and no supported terminal was found." >&2
+  exit 1
+fi
+
+case $(basename "${term_cmd[0]}") in
+  kitty) cmd=("${term_cmd[@]}" --class="$class" "$@") ;;
+  alacritty) cmd=("${term_cmd[@]}" --class "$class" -e "$@") ;;
+  ghostty) cmd=("${term_cmd[@]}" --class="$class" --gtk-single-instance=false -e "$@") ;;
+  # Without --always-new-process wezterm may hand off to a running GUI and drop --class.
+  wezterm) cmd=("${term_cmd[@]}" start --always-new-process --class "$class" -- "$@") ;;
+  foot) cmd=("${term_cmd[@]}" --app-id="$class" "$@") ;;
+  *)
+    echo "tui-launch: unsupported terminal '${term_cmd[0]}', trying generic --class/-e." >&2
+    cmd=("${term_cmd[@]}" --class="$class" -e "$@")
+    ;;
+esac
+
+if command -v uwsm-app > /dev/null; then
+  exec setsid uwsm-app -- "${cmd[@]}"
+else
+  exec setsid "${cmd[@]}"
+fi

@@ -1,0 +1,75 @@
+{
+  "model": "claude-agent/caveman-auto[1m]",
+  "plugins": ["superpowers@git+https://github.com/obra/superpowers.git"],
+  "mcp": {
+    "servers": {
+      "vectorcraft": {
+        "type": "local",
+        "command": ["vectorcraft-cli", "mcp"]
+      },
+      "rea": {
+        "type": "local",
+        "command": [
+          "/usr/bin/node",
+          "/home/kjm/.npm/_npx/af752b90495482d7/node_modules/.bin/rea",
+          "mcp"
+        ],
+        "disabled": false,
+        "environment": {
+          "HOPPER_LAUNCHER_PATH": "/opt/hopper/bin/Hopper"
+        }
+      },
+      "caveman": {
+        "type": "local",
+        "command": ["/home/kjm/.caveman/bin/caveman-mcp"]
+      }
+    }
+  },
+  "providers": {
+    "claude-agent": {
+      "settings": {
+        "baseURL": "http://127.0.0.1:8787/w/opencode/anthropic"
+      },
+      "models": {
+        "caveman-auto[1m]": {
+          "name": "Auto",
+          "limit": {
+            "context": 1000000
+          },
+          "variants": [
+            {
+              "id": "low",
+              "settings": {
+                "effort": "low"
+              }
+            },
+            {
+              "id": "medium",
+              "settings": {
+                "effort": "medium"
+              }
+            },
+            {
+              "id": "high",
+              "settings": {
+                "effort": "high"
+              }
+            },
+            {
+              "id": "xhigh",
+              "settings": {
+                "effort": "xhigh"
+              }
+            },
+            {
+              "id": "max",
+              "settings": {
+                "effort": "max"
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}
