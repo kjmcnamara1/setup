@@ -19,6 +19,8 @@
   description = "Plasma bigscreen wallpapers; install Superwhisper if missing"
   run = [
     "sudo install -Dm644 -t /usr/share/wallpapers ~/.config/mise/conf.d/htpc/files/walls/*",
+    # KWin rewrites kwinrc, so set the one key. 9 = no screen edge.
+    "kwriteconfig6 --file kwinrc --group Effect-overview --key BorderActivate 9",
     # Per-user install that sets up and enables its own superwhisper.service.
     "[ -x ~/.local/bin/superwhisper ] || curl -fsSL https://tux.superwhisper.com/install.sh | sh",
   ]
@@ -52,10 +54,24 @@ Relogin=true
 
   steam = "latest"
 
+  # for bigscreen-focus.py
+  python-gobject = "latest"
+  libpulse       = "latest" # pactl
+
   # sync / mirror / backup tooling
   nextcloud-client = "latest"
   rsync            = "latest"
   unzip            = "latest"
+
+# Game controller drives only the foreground app; background ES-DE is muted.
+[bootstrap.linux.systemd.units.bigscreen-focus]
+  description = "Route the game controller to the foreground app"
+  exec_start  = "/usr/bin/python3 %h/.config/mise/conf.d/htpc/files/bigscreen/bigscreen-focus.py"
+  after       = ["graphical-session.target"]
+  part_of     = ["graphical-session.target"]
+  wanted_by   = ["graphical-session.target"]
+  restart     = "on-failure"
+  restart_sec = "2s"
 
 [dotfiles."~/.config/plasmaparc"]
   content = '''
