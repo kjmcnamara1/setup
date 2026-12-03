@@ -23,6 +23,8 @@
     "kwriteconfig6 --file kwinrc --group Effect-overview --key BorderActivate 9",
     # Per-user install that sets up and enables its own superwhisper.service.
     "[ -x ~/.local/bin/superwhisper ] || curl -fsSL https://tux.superwhisper.com/install.sh | sh",
+    # Apply the 2.4G remote's udev rule and keymap without a reboot or replug.
+    "sudo systemd-hwdb update && sudo udevadm control --reload && sudo udevadm trigger --subsystem-match=input",
   ]
 
 [bootstrap.directories."/etc/sddm.conf.d"]
@@ -160,6 +162,35 @@ WantedBy=remote-fs.target
   wants       = ["dev.mise.atvvoice.service"]
   exec_start  = "/bin/bash %h/.config/mise/conf.d/htpc/files/atvvoice/atvvoice-superwhisper.sh"
   environment = { ATVVOICE_NAME = "remote", PATH = "%h/.local/bin:/usr/bin" }
+  restart     = "always"
+  restart_sec = "5"
+  wanted_by   = ["graphical-session.target"]
+
+# ------------------------------------------------------------------ voice remote, 2.4G
+# G60S PRO (reports as ZhenYe) on its own USB receiver (1915:1001): a plain keyboard and mic,
+# so no ATVVoice. See files/voicekey for how the voice button behaves.
+
+# OK sends KEY_SELECT, which Bigscreen understands but Plezy and VacuumTube
+# ignore. Make it Enter (c0041 = HID consumer "menu pick").
+[bootstrap.files."/etc/udev/hwdb.d/90-g60s-remote.hwdb"]
+  content = '''
+evdev:input:b0003v1915p1001*
+ KEYBOARD_KEY_c0041=enter
+'''
+
+# Lets the logged-in user read this receiver's keyboard, and only this one,
+# without joining the `input` group. uaccess rules must sort before 73-seat-late.
+[bootstrap.files."/etc/udev/rules.d/70-voice-remote.rules"]
+  content = '''
+SUBSYSTEM=="input", KERNEL=="event*", ENV{ID_VENDOR_ID}=="1915", ENV{ID_MODEL_ID}=="1001", ENV{ID_INPUT_KEYBOARD}=="1", TAG+="uaccess"
+'''
+
+[bootstrap.linux.systemd.units.voicekey-superwhisper]
+  description = "2.4G remote voice button starts and stops Superwhisper dictation"
+  part_of     = ["graphical-session.target"]
+  after       = ["graphical-session.target", "superwhisper.service"]
+  exec_start  = "/usr/bin/python3 %h/.config/mise/conf.d/htpc/files/voicekey/voicekey-superwhisper.py"
+  environment = { PATH = "%h/.local/bin:/usr/bin" }
   restart     = "always"
   restart_sec = "5"
   wanted_by   = ["graphical-session.target"]
