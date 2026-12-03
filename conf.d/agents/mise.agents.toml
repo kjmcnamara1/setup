@@ -2,14 +2,20 @@
   "~/.config/opencode/cli.json"      = "files/opencode/cli.json"
   "~/.config/opencode/opencode.json" = "files/opencode/opencode.json"
 
-[tools.claude]
-  version = "latest"
-  lazy    = true
 
-[tools.opencode]
-  version      = "latest"
-  lazy         = true
-  allow_builds = ["@opencode/cli"]
+[tools]
+  [tools.claude]
+    version = "latest"
+    lazy    = true
+
+  [tools.opencode]
+    version      = "latest"
+    lazy         = true
+    allow_builds = ["@opencode/cli"]
+
+  [tools."npm:@caveman-ai/cli"]
+    version     = "latest"
+    postinstall = "caveman setup --install"
 
 [shell_alias]
   oc = "opencode"

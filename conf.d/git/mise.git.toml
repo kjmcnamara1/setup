@@ -12,4 +12,7 @@
   jujutsu-ui = { version = "latest", lazy = true }
 
 [dotfiles]
-  "~/.gitconfig" = { source = "files/gitconfig.tera", mode = "template" }
+  "~/.gitconfig"                 = { source = "files/gitconfig.tera", mode = "template" }
+  "~/.config/lazygit/config.yml" = "files/lazygit/config.yml"
+  "~/.config/gh/config.yml"      = "files/gh/config.yml"
+  "~/.config/jj/config.toml"     = "files/jj/config.toml"

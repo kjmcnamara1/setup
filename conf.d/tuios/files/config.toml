@@ -12,9 +12,13 @@
   focus_follows_mouse       = true
   focus_follows_mouse_pause = "alt"
   new_window_follow_ssh     = true
-  niri_scroll_snap          = true
   calm                      = false
-  dock_workspace_tab_format = "{index}:{name} {zoom}"
+  dock_workspace_tab_format = "{icon} {name}"
+  nvim_navigation           = true
+  niri_scroll_snap          = true
+  scroll_column_width       = 48
+  scroll_column_presets     = [32, 48, 63]
+  # scroll_column_max         = 100
 
   [appearance.sidebar]
     enabled      = true
@@ -55,8 +59,57 @@
 [hosts.bee]
   addr = "media@bee"
 
-[[keybindings.command]]
-  key         = "prefix+alt+w"
-  type        = "popup"
-  command     = 'dir=$(git worktree list --porcelain | sed -n "s/^worktree //p" | fzf) && tuios switch-session --create --cwd "$dir" "$(basename "$dir")"'
-  description = "Open an existing worktree"
+[keybindings]
+  leader_key = "f6"
+
+  [keybindings.global]
+    # move panes
+    swap_left  = ["alt+shift+h"]
+    swap_down  = ["alt+shift+j"]
+    swap_up    = ["alt+shift+k"]
+    swap_right = ["alt+shift+l"]
+    # splits: | divides left/right, - divides top/bottom
+    split_vertical   = ["alt+|"]
+    split_horizontal = ["alt+-"]
+    # workspaces, sessions, agents
+    prev_workspace = ["ctrl+alt+h"]
+    next_workspace = ["ctrl+alt+l"]
+    next_session   = ["ctrl+alt+j"]
+    prev_session   = ["ctrl+alt+k"]
+    next_agent     = ["ctrl+alt+n"]
+    prev_agent     = ["ctrl+alt+p"]
+    # misc
+    toggle_zoom      = ["ctrl+alt+z"]
+    command_palette  = ["ctrl+alt+shift+p"]
+    prefix_selection = ["ctrl+alt+space"]
+    hints            = ["ctrl+alt+shift+space"]
+    launcher         = []
+    open_settings    = ["ctrl+alt+,"]
+    # scrolling layout
+    scroll_cycle_width = ["ctrl+alt+r"]
+    # scroll_maximize    = ["ctrl+alt+f"]
+    scroll_consume = ["alt+shift+i"]
+    scroll_expel   = ["alt+shift+o"]
+
+  [keybindings.window_management]
+    # moved to ctrl+alt (global); free alt+shift+j/k/n/p for pane moves
+    next_agent   = []
+    prev_agent   = []
+    next_session = []
+    prev_session = []
+
+  [keybindings.terminal_mode]
+    # focus panes
+    terminal_focus_left  = ["alt+h"]
+    focus_down           = ["alt+j"]
+    focus_up             = ["alt+k"]
+    terminal_focus_right = ["alt+l"]
+
+  [keybindings.prefix_mode]
+    launcher = []
+
+  [[keybindings.command]]
+    key         = "ctrl+alt+o"
+    type        = "popup"
+    command     = 'dir=$(git worktree list --porcelain | sed -n "s/^worktree //p" | fzf) && tuios switch-session --create --cwd "$dir" "$(basename "$dir")"'
+    description = "Open an existing worktree"
