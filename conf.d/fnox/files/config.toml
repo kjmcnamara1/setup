@@ -10,3 +10,4 @@ default_provider = "age"
 [files]
   "~/.ssh/aur"    = { provider = "age", source = "ssh/aur.age" }
   "~/.ssh/github" = { provider = "age", source = "ssh/github.age" }
+"~/.netrc"      = { provider = "age", source = "netrc.age" }

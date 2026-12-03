@@ -34,23 +34,9 @@
 
 # ------------------------------------------------------------------ Nextcloud sync
 # Saves + emulator configs live in ~/Nextcloud/Games/bee, synced with Nextcloud
-# /Games/bee every 5 min by nextcloudcmd (headless). Supply the credentials with
-# `mise bootstrap --prompt-secrets` (or export the env vars).
-[bootstrap.secrets.nextcloud_user]
-  env         = "NEXTCLOUD_USER"
-  description = "Nextcloud login name for http://192.168.0.10:8096"
-
-[bootstrap.secrets.nextcloud_app_password]
-  env         = "NEXTCLOUD_APP_PASSWORD"
-  description = "Nextcloud app password for bee (Settings → Security → App passwords)"
-
-[bootstrap.files."~/.netrc"]
-  template = true
-  mode = "0600"
-  content = '''
-machine 192.168.0.10 login {{ secret(name="nextcloud_user") }} password {{ secret(name="nextcloud_app_password") }}
-'''
-
+# /Games/bee every 5 min by nextcloudcmd (headless). The login is in ~/.netrc,
+# stored age-encrypted by fnox. To change it, edit ~/.netrc and run
+# `fnox set -g --file ~/.netrc`.
 [bootstrap.linux.systemd.units.bee-nextcloud-sync]
   description = "Sync ~/Nextcloud/Games/bee with Nextcloud"
   type        = "oneshot"
@@ -64,11 +50,14 @@ machine 192.168.0.10 login {{ secret(name="nextcloud_user") }} password {{ secre
   on_unit_inactive_sec = "5min"
   unit                 = "bee-nextcloud-sync"
 
-# Before [dotfiles] makes symlinks into the synced folder: create its skeleton,
-# pull what Nextcloud has, then seed anything still missing from the NAS.
+# Before [dotfiles] makes symlinks into the synced folder: write ~/.netrc (here
+# rather than a [dotfiles] entry because the sync needs it first, possibly before
+# ~/.config/fnox is linked), create the folder skeleton, pull what Nextcloud has,
+# then seed anything still missing from the NAS.
 [bootstrap.hooks.pre-dotfiles]
-  description = "bee: sync games folder from Nextcloud and seed missing configs"
+  description = "bee: write ~/.netrc, sync games folder from Nextcloud, seed missing configs"
   run = [
+    "umask 077; FNOX_CONFIG_DIR={{ xdg_config_home }}/mise/conf.d/fnox/files fnox get --file '~/.netrc' > ~/.netrc.new && mv ~/.netrc.new ~/.netrc",
     "bash {{ xdg_config_home }}/mise/conf.d/htpc/files/bee/bin/bee-nextcloud-sync.sh --init",
     "bash {{ xdg_config_home }}/mise/conf.d/htpc/files/bee/bin/bee-seed.sh",
   ]
