@@ -10,3 +10,6 @@
   difftastic = { version = "latest", lazy = true }
   jujutsu    = { version = "latest", lazy = true }
   jujutsu-ui = { version = "latest", lazy = true }
+
+[dotfiles]
+  "~/.gitconfig" = { source = "files/gitconfig.tera", mode = "template" }

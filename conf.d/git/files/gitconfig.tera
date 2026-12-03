@@ -1,0 +1,70 @@
+{% if os() == "windows" %}
+  {% set home = env.USERPROFILE | replace(from="\\", to="/") %}
+  {% set gh_helper = "!'" ~ home ~ "/scoop/apps/gh/current/bin/gh.exe' auth git-credential" %}
+{% else %}
+  {% set gh_helper = "!/usr/bin/gh auth git-credential" %}
+{% endif -%}
+[core]
+  editor = nvim
+  pager = delta
+
+[user]
+	name = Kevin McNamara
+	email = kevin.j.mcnamara+tech@proton.me
+
+[pull]
+  rebase = false
+
+[push]
+  autoSetupRemote = true
+  followTags = true
+
+[commit]
+  verbose = true
+
+[merge]
+  ; conflictstyle = zdiff3
+  tool = nvimdiff
+
+[mergetool]
+  prompt = false
+  ; keepBackup = false
+
+[mergetool "diffview"]
+  cmd = nvim -n -c "DiffviewOpen" "$MERGE"
+
+[mergetool "nvimdiff"]
+  layout = "LOCAL,BASE,REMOTE / MERGED"
+
+[submodule]
+  recurse = true
+
+[init]
+  defaultBranch = main
+
+[interactive]
+  diffFilter = delta --color-only
+
+[filter "lfs"]
+	process = git-lfs filter-process
+	required = true
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+
+[url "git@github.com:kjmcnamara1"]
+  insteadOf = https://github.com/kjmcnamara1
+
+[credential "https://github.com"]
+	helper = 
+	helper = {{ gh_helper }}
+
+[credential "https://gist.github.com"]
+	helper = 
+	helper = {{ gh_helper }}
+
+[delta]
+  syntax-theme = Nord
+  hyprlinks = true
+  navigate = true
+  dark = true
+  side-by-side = true
