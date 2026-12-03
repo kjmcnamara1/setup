@@ -54,7 +54,7 @@ machine 192.168.0.10 login {{ secret(name="nextcloud_user") }} password {{ secre
 [bootstrap.linux.systemd.units.bee-nextcloud-sync]
   description = "Sync ~/Nextcloud/Games/bee with Nextcloud"
   type        = "oneshot"
-  exec_start  = "/bin/bash %h/.config/mise/files/bee/bin/bee-nextcloud-sync.sh --init"
+  exec_start  = "/bin/bash %h/.config/mise/conf.d/htpc/files/bee/bin/bee-nextcloud-sync.sh --init"
   start       = false
   wanted_by   = []
 
@@ -69,8 +69,8 @@ machine 192.168.0.10 login {{ secret(name="nextcloud_user") }} password {{ secre
 [bootstrap.hooks.pre-dotfiles]
   description = "bee: sync games folder from Nextcloud and seed missing configs"
   run = [
-    "bash {{ xdg_config_home }}/mise/files/bee/bin/bee-nextcloud-sync.sh --init",
-    "bash {{ xdg_config_home }}/mise/files/bee/bin/bee-seed.sh",
+    "bash {{ xdg_config_home }}/mise/conf.d/htpc/files/bee/bin/bee-nextcloud-sync.sh --init",
+    "bash {{ xdg_config_home }}/mise/conf.d/htpc/files/bee/bin/bee-seed.sh",
   ]
 
 # ------------------------------------------------------------------ local ROM/BIOS mirror
@@ -82,13 +82,13 @@ machine 192.168.0.10 login {{ secret(name="nextcloud_user") }} password {{ secre
 
 # bee-mirror-roms.sh reads the list from this file (rendered from the var above).
 [dotfiles."~/.config/bee/local-systems"]
-  source = "../files/bee/local-systems.tera"
+  source = "files/bee/local-systems.tera"
   mode   = "template"
 
 [bootstrap.linux.systemd.units.bee-mirror-roms]
   description = "Mirror small-system ROMs and BIOS from the NAS to ~/Games"
   type        = "oneshot"
-  exec_start  = "/bin/bash %h/.config/mise/files/bee/bin/bee-mirror-roms.sh"
+  exec_start  = "/bin/bash %h/.config/mise/conf.d/htpc/files/bee/bin/bee-mirror-roms.sh"
   nice        = 10
   start       = false
   wanted_by   = []
@@ -105,7 +105,7 @@ machine 192.168.0.10 login {{ secret(name="nextcloud_user") }} password {{ secre
 # seeded once and then owned by ES-DE. ES-DE's packaged .desktop entry is the
 # Bigscreen tile (no autostart).
 [dotfiles."~/ES-DE/custom_systems/es_systems.xml"]
-  source = "../files/bee/es-de/es_systems.xml.tera"
+  source = "files/bee/es-de/es_systems.xml.tera"
   mode   = "template"
 
 [dotfiles."~/ES-DE/gamelists"]
@@ -121,7 +121,7 @@ machine 192.168.0.10 login {{ secret(name="nextcloud_user") }} password {{ secre
   mode   = "symlink"
 
 [dotfiles."~/Nextcloud/Games/bee/configs/es-de/settings/es_settings.xml"]
-  source            = "../files/bee/es-de/es_settings.xml"
+  source            = "files/bee/es-de/es_settings.xml"
   mode              = "copy"
   create_if_missing = true
 
@@ -130,7 +130,7 @@ machine 192.168.0.10 login {{ secret(name="nextcloud_user") }} password {{ secre
   description = "bee: link RPCS3 installed content on the NAS; install Batocera's NES/PSX cores if available"
   run = [
     "d=~/.local/share/rpcs3/dev_hdd0; mkdir -p $d; [ -L $d/game ] || rmdir $d/game 2>/dev/null || true; if [ -e $d/game ] && [ ! -L $d/game ]; then echo \"bee: $d/game is a non-empty real dir; not replacing it\" >&2; else ln -sfn /mnt/NAS/media/library/emulators/configs/rpcs3/dev_hdd0/game $d/game; fi",
-    "bash {{ xdg_config_home }}/mise/files/bee/bin/bee-fetch-cores.sh",
+    "bash {{ xdg_config_home }}/mise/conf.d/htpc/files/bee/bin/bee-fetch-cores.sh",
   ]
 
   # ------------------------------------------------------------------ emulators
@@ -166,7 +166,7 @@ machine 192.168.0.10 login {{ secret(name="nextcloud_user") }} password {{ secre
   mode   = "symlink"
 
 [dotfiles."~/Nextcloud/Games/bee/configs/pcsx2/inis/PCSX2.ini/paths"]
-  source = "../files/bee/merge/pcsx2.ini"
+  source = "files/bee/merge/pcsx2.ini"
   merge  = true
 
 # Dolphin — config dir synced; GC memory cards, Wii NAND saves, states synced;
@@ -207,7 +207,7 @@ machine 192.168.0.10 login {{ secret(name="nextcloud_user") }} password {{ secre
   mode   = "symlink"
 
 [dotfiles."~/Nextcloud/Games/bee/configs/rpcs3/config/vfs.yml/paths"]
-  source = "../files/bee/merge/rpcs3-vfs.yml"
+  source = "files/bee/merge/rpcs3-vfs.yml"
   merge  = true
 
 [dotfiles."~/.local/share/rpcs3/dev_hdd0/home"]
@@ -221,7 +221,7 @@ machine 192.168.0.10 login {{ secret(name="nextcloud_user") }} password {{ secre
   mode   = "symlink"
 
 [dotfiles."~/Nextcloud/Games/bee/configs/ryujinx/Config.json/paths"]
-  source = "../files/bee/merge/ryujinx.json"
+  source = "files/bee/merge/ryujinx.json"
   merge  = true
 
 # Azahar (3DS) — Batocera kept Citra data under saves/3ds/citra-emu.
@@ -244,7 +244,7 @@ machine 192.168.0.10 login {{ secret(name="nextcloud_user") }} password {{ secre
   mode   = "symlink"
 
 [dotfiles."~/Nextcloud/Games/bee/configs/xemu/xemu.toml/paths"]
-  source = "../files/bee/merge/xemu.toml"
+  source = "files/bee/merge/xemu.toml"
   merge  = true
 
 # shadPS4 — save data synced. Note: the NAS ps4 ROMs are .pkg files, which must be
@@ -264,7 +264,7 @@ machine 192.168.0.10 login {{ secret(name="nextcloud_user") }} password {{ secre
 [bootstrap.linux.systemd.units.bee-nas-backup]
   description       = "Snapshot bee's game setup and saves to the NAS"
   type              = "oneshot"
-  exec_start        = "/bin/bash %h/.config/mise/files/bee/bin/bee-nas-backup.sh"
+  exec_start        = "/bin/bash %h/.config/mise/conf.d/htpc/files/bee/bin/bee-nas-backup.sh"
   timeout_start_sec = "6h"
   nice              = 10
   start             = false

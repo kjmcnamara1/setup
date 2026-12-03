@@ -57,6 +57,11 @@ S="$BEE_SYNC_ROOT"
 
 # ~/.config/Ryujinx is linked whole to configs/ryujinx, so Switch saves (bis/) live there.
 for f in Config.json profiles system sdcard bis; do seed "$C/Ryujinx/$f" "$S/configs/ryujinx/$f"; done
+# Ryujinx creates system/ and bis/ itself on first launch, which makes the seeds
+# above skip them, so keys and firmware are also seeded on their own.
+for f in system/prod.keys system/title.keys bis/system/Contents/registered; do
+  seed "$C/Ryujinx/$f" "$S/configs/ryujinx/$f"
+done
 
 for f in settings.xml controllerProfiles; do seed "$C/Cemu/$f" "$S/configs/cemu/$f"; done
 seed "$BEE_NAS_LIBRARY/bios/cemu/keys.txt" "$BEE_HOME/.local/share/Cemu/keys.txt"

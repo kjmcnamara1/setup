@@ -207,7 +207,7 @@ test_es_systems_renders() {
   assert_contains "$tmp/es_systems.xml" "<path>/home/media/Games/roms/steam</path>"
   assert_contains "$tmp/es_systems.xml" "<path>/mnt/nasro/media/library/roms/ps2</path>"
   assert_contains "$tmp/es_systems.xml" "<path>/mnt/nasro/media/library/roms/gba</path>"
-  assert_contains "$tmp/es_systems.xml" "/home/media/.config/mise/files/bee/bin/bee-ra.sh nes fceumm,nestopia %ROM%"
+  assert_contains "$tmp/es_systems.xml" "/home/media/.config/mise/conf.d/htpc/files/bee/bin/bee-ra.sh nes fceumm,nestopia %ROM%"
   assert_cmd "no lutris system" bash -c "! grep -q '<name>lutris</name>' '$tmp/es_systems.xml'"
   assert_cmd "psx does not list .bin" bash -c "! python3 -I -c 'import sys,xml.etree.ElementTree as E;[print(s.findtext(\"extension\")) for s in E.parse(sys.argv[1]).getroot() if s.findtext(\"name\")==\"psx\"]' '$tmp/es_systems.xml' | grep -qi '\.bin'"
 }
@@ -277,6 +277,15 @@ test_seed_copies_when_missing() {
   assert_file "$tmp/home/.local/share/Cemu/keys.txt"
   assert_file "$tmp/home/.local/share/xemu/xbox_hdd.qcow2"
   assert_file "$tmp/home/.local/share/xemu/xemu_eeprom.bin"
+}
+
+test_seed_keys_into_existing_ryujinx_dirs() {
+  fake_nas
+  mkdir -p "$tmp/sync/configs/ryujinx/system"
+  echo mine >"$tmp/sync/configs/ryujinx/system/Profiles.json"
+  seed
+  assert_file "$tmp/sync/configs/ryujinx/system/prod.keys"
+  assert_eq mine "$(cat "$tmp/sync/configs/ryujinx/system/Profiles.json")" "Profiles.json kept"
 }
 
 test_seed_never_overwrites() {
