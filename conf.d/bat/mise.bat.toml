@@ -1,0 +1,5 @@
+[bootstrap.packages]
+  bat = "latest"
+
+[dotfiles]
+  "~/.config/bat" = "files"

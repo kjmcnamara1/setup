@@ -16,6 +16,7 @@ env_conf_d = true
     "niri",
     "fish",
     "tuios",
+    "bat",
   ]
   arch-vm = [
     # "keyboard",
@@ -23,6 +24,7 @@ env_conf_d = true
     "bash",
     "boot",
     "ssh",
+    "bat",
     # "mdns",
     # "nas",
     # "network",
@@ -44,6 +46,7 @@ env_conf_d = true
     "yay",
     "bash",
     "boot",
+    "bat",
     "ssh",
     "mdns",
     "git",
