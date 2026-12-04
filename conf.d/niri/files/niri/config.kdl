@@ -1,0 +1,48 @@
+// niri for testing neoshell (mise niri module). niri's stock config, plus
+// neoshell's layer rules and binds that mirror the DMS ones on angel.
+include "/usr/share/doc/niri/default-config.kdl"
+include optional=true "~/Projects/neoshell/niri/layer-rules.kdl"
+
+prefer-no-csd
+
+binds {
+    // launcher, dashboard, keyboard-driven bar
+    Mod+Space hotkey-overlay-title="Launcher" { spawn-sh "~/Projects/neoshell/bin/nsh launcher toggle"; }
+    Mod+Alt+Space hotkey-overlay-title="Launcher: windows" { spawn-sh "~/Projects/neoshell/bin/nsh launcher mode windows"; }
+    Mod+Shift+Slash hotkey-overlay-title="Keybinds" { spawn-sh "~/Projects/neoshell/bin/nsh launcher mode keys"; }
+    Mod+O hotkey-overlay-title="Dashboard" { spawn-sh "~/Projects/neoshell/bin/nsh dashboard toggle"; }
+    Mod+W hotkey-overlay-title="Dashboard: weather" { spawn-sh "~/Projects/neoshell/bin/nsh dashboard open weather"; }
+    Mod+M hotkey-overlay-title="Dashboard: media" { spawn-sh "~/Projects/neoshell/bin/nsh dashboard open media"; }
+    Mod+Shift+B hotkey-overlay-title="Bar: keyboard focus" { spawn-sh "~/Projects/neoshell/bin/nsh bar focus"; }
+    Mod+Ctrl+B hotkey-overlay-title="Bar: toggle" { spawn-sh "~/Projects/neoshell/bin/nsh bar toggle"; }
+
+    // notifications, clipboard, wallpaper, monitors
+    Mod+N hotkey-overlay-title="Dismiss notifications" { spawn-sh "~/Projects/neoshell/bin/nsh notifications dismissAll"; }
+    Mod+Shift+N hotkey-overlay-title="Notification history" { spawn-sh "~/Projects/neoshell/bin/nsh notifications toggleHistory"; }
+    Mod+V hotkey-overlay-title="Clipboard" { spawn-sh "~/Projects/neoshell/bin/nsh clipboard toggle"; }
+    Mod+Y hotkey-overlay-title="Wallpaper carousel" { spawn-sh "~/Projects/neoshell/bin/nsh wallpaper toggleCarousel"; }
+    Mod+P hotkey-overlay-title="Monitor profiles" { spawn-sh "~/Projects/neoshell/bin/nsh outputs toggle"; }
+    Mod+Shift+P hotkey-overlay-title="Next monitor profile" { spawn-sh "~/Projects/neoshell/bin/nsh outputs cycle"; }
+
+    // screenshot / colour picker (replace niri's built-in Print binds)
+    Print hotkey-overlay-title="Screenshot region" { spawn-sh "~/Projects/neoshell/bin/nsh screenshot region"; }
+    Ctrl+Print hotkey-overlay-title="Screenshot window" { spawn-sh "~/Projects/neoshell/bin/nsh screenshot window"; }
+    Mod+Print hotkey-overlay-title="Screenshot output" { spawn-sh "~/Projects/neoshell/bin/nsh screenshot output"; }
+    Mod+Alt+Print hotkey-overlay-title="Screenshot all" { spawn-sh "~/Projects/neoshell/bin/nsh screenshot all"; }
+    Shift+Print hotkey-overlay-title="OCR region" { spawn-sh "~/Projects/neoshell/bin/nsh screenshot ocr"; }
+    Ctrl+Shift+Print hotkey-overlay-title="QR region" { spawn-sh "~/Projects/neoshell/bin/nsh screenshot qr"; }
+    Mod+Alt+C hotkey-overlay-title="Colour picker" { spawn-sh "~/Projects/neoshell/bin/nsh colorpicker pick hex"; }
+
+    // lock / idle / night light
+    Mod+Alt+L hotkey-overlay-title="Lock" { spawn-sh "~/Projects/neoshell/bin/nsh lock lock"; }
+    Mod+Ctrl+I hotkey-overlay-title="Toggle idle inhibit" { spawn-sh "~/Projects/neoshell/bin/nsh idle toggleInhibit"; }
+    Mod+Ctrl+N hotkey-overlay-title="Toggle night light" { spawn-sh "~/Projects/neoshell/bin/nsh gamma toggle"; }
+
+    // volume / brightness through neoshell so its OSD shows
+    XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "~/Projects/neoshell/bin/nsh audio up 5"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn-sh "~/Projects/neoshell/bin/nsh audio down 5"; }
+    XF86AudioMute allow-when-locked=true { spawn-sh "~/Projects/neoshell/bin/nsh audio mute"; }
+    XF86AudioMicMute allow-when-locked=true { spawn-sh "~/Projects/neoshell/bin/nsh audio micMute"; }
+    XF86MonBrightnessUp allow-when-locked=true { spawn-sh "~/Projects/neoshell/bin/nsh brightness up 5"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn-sh "~/Projects/neoshell/bin/nsh brightness down 5"; }
+}

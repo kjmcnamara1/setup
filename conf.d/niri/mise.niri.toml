@@ -1,2 +1,62 @@
+# niri + neoshell (https://github.com/kjmcnamara1/neoshell). Test machine module:
+# in arch-vm's env set; NOT for angel, where DMS owns the session.
+# After `mise bs`: reboot (or `sudo systemctl restart greetd`) and log in with the
+# neoshell greeter; pick the "Niri" session.
+
+[bootstrap.packages]
+  niri                     = "latest"
+  quickshell               = "latest"
+  xdg-desktop-portal-gnome = "latest" # niri's recommended portal (screencast, file pickers)
+  xwayland-satellite       = "latest" # X11 apps under niri
+  polkit                   = "latest" # neoshell's polkit agent talks to polkitd
+  # neoshell runtime (system side; cliphist/satty come from the repo's mise.toml)
+  wlsunset           = "latest" # screen temperature
+  grim               = "latest" # screenshots
+  wl-clipboard       = "latest"
+  wtype              = "latest" # clipboard paste
+  libqalculate       = "latest" # launcher calculator (qalc)
+  fd                 = "latest" # launcher file search
+  tesseract          = "latest" # screenshot OCR
+  tesseract-data-eng = "latest"
+  zbar               = "latest" # screenshot QR
+  matugen            = "latest" # colours from wallpaper
+  jq                 = "latest"
+  playerctl          = "latest" # media keys (niri default binds)
+  alacritty          = "latest" # niri's default Mod+T terminal
+  greetd             = "latest" # login manager that runs the neoshell greeter
+
+[bootstrap.repos."~/Projects/neoshell"]
+  url = "https://github.com/kjmcnamara1/neoshell"
+
+[bootstrap.hooks.post-repos]
+  description = "neoshell: mise tools, greeter install (greetd command, /etc/pam.d/neoshell), greeter theme sync"
+  run = [
+    "mise trust ~/Projects/neoshell/mise.toml",
+    "mise install -C ~/Projects/neoshell",
+    # Idempotent; backs up what it replaces; `sudo ~/Projects/neoshell/greeter/install.sh --rollback` undoes the greetd swap.
+    "sudo ~/Projects/neoshell/greeter/install.sh",
+    # Theme, wallpaper, keys and monitor layout -> /var/lib/neoshell-greeter (re-run after changing any of them).
+    "~/Projects/neoshell/bin/nsh greeter sync",
+  ]
+
+# Start greetd at boot. state "unchanged": a re-run of `mise bs` never restarts it
+# (that would end the logged-in session); the new greeter shows at next boot.
+[bootstrap.services.greetd]
+  state   = "unchanged"
+  enabled = true
+
 [dotfiles]
   "~/.local/bin/active-window-info" = "files/bin/active-window-info"
+  "~/.config/niri/config.kdl"       = "files/niri/config.kdl"
+  "~/.config/neoshell/config.toml"  = "files/neoshell/config.toml"
+
+# Started with the niri session (niri-session activates graphical-session.target).
+[bootstrap.linux.systemd.units.neoshell]
+  description = "neoshell (quickshell desktop shell for niri)"
+  part_of     = ["graphical-session.target"]
+  after       = ["graphical-session.target"]
+  exec_start  = "/usr/bin/mise exec -C %h/Projects/neoshell -- qs -p %h/Projects/neoshell/shell/shell.qml -n"
+  restart     = "on-failure"
+  restart_sec = "1"
+  wanted_by   = ["graphical-session.target"]
+  start       = false                                                                                         # no Wayland session during bootstrap
