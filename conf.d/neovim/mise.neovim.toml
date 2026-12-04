@@ -1,0 +1,44 @@
+[bootstrap.packages]
+  neovim   = "latest"
+  helix    = "latest"
+  luarocks = "latest"
+  # tree-sitter-cli = "latest"
+  # nodejs          = "latest"
+  # npm             = "latest"
+
+[bootstrap.repos."~/.config/nvim"]
+  url = "https://github.com/kjmcnamara1/nvim"
+
+[tools]
+  tree-sitter = { version = "latest", lazy = true }
+  node        = { version = "latest", lazy = true }
+  # shellcheck  = { version = "latest", lazy = true }
+
+  # LSPs, formatters and debuggers for Neovim — wired up by miser.nvim
+  # (~/.config/nvim). Lazy: installed on first use via mise shims.
+  # Runtimes the gem/pipx backends need
+  ruby = { version = "latest", lazy = true }
+  uv   = { version = "latest", lazy = true }
+
+  lua-language-server                = { version = "latest", lazy = true }
+  marksman                           = { version = "latest", lazy = true }
+  ruff                               = { version = "latest", lazy = true }
+  ty                                 = { version = "latest", lazy = true }
+  rust-analyzer                      = { version = "latest", lazy = true }
+  shfmt                              = { version = "latest", lazy = true }
+  taplo                              = { version = "latest", lazy = true }
+  "pipx:basedpyright"                = { version = "latest", lazy = true, lazy_bins = ["basedpyright-langserver", "basedpyright"] }
+  "npm:vscode-langservers-extracted" = { version = "latest", lazy = true, lazy_bins = ["vscode-json-language-server", "vscode-css-language-server", "vscode-html-language-server", "vscode-eslint-language-server", "vscode-markdown-language-server"] }
+  "npm:yaml-language-server"         = { version = "latest", lazy = true, lazy_bins = ["yaml-language-server"] }
+  "npm:gh-actions-language-server"   = { version = "latest", lazy = true, allow_low_downloads = true, lazy_bins = ["gh-actions-language-server"] }
+  "npm:bash-language-server"         = { version = "latest", lazy = true, lazy_bins = ["bash-language-server"] }
+  "npm:fish-lsp"                     = { version = "latest", lazy = true, lazy_bins = ["fish-lsp"] }
+  "npm:@fsouza/prettierd"            = { version = "latest", lazy = true, lazy_bins = ["prettierd"] }
+  "github:ribru17/ts_query_ls"       = { version = "latest", lazy = true, lazy_bins = ["ts_query_ls"] }
+  "github:uros-5/jinja-lsp"          = { version = "latest", lazy = true, lazy_bins = ["jinja-lsp"] }
+  "github:hyprland-community/hyprls" = { version = "latest", lazy = true, lazy_bins = ["hyprls"] }
+  "github:NixOS/nixfmt"              = { version = "latest", lazy = true, lazy_bins = ["nixfmt"] }
+  "cargo:https://github.com/oxalica/nil" = { version = "tag:2026-07-23", lazy = true, crate = "nil", lazy_bins = ["nil"] }
+  "gem:ruby-lsp"                     = { version = "latest", lazy = true, lazy_bins = ["ruby-lsp"] }
+  "gem:rubocop"                      = { version = "latest", lazy = true, lazy_bins = ["rubocop"] }
+  "gem:debug"                        = { version = "latest", lazy = true, lazy_bins = ["rdbg"] }
