@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=Plex
+Exec=plezy
+Terminal=false
+Type=Application
+Icon=plex
+StartupWMClass=plezy
+Categories=AudioVideo;Video;Player;
+Keywords=plex;jellyfin;media;streaming;video;
+Comment=A modern Plex and Jellyfin client for desktop and mobile

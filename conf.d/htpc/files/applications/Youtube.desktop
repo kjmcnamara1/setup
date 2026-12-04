@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=YouTube
+Exec=/opt/VacuumTube/vacuumtube %U
+Terminal=false
+Type=Application
+Icon=youtube
+StarupWMClass=rocks.shy.VacuumTube
+Categories=AudioVideo;
+Keywords=Youtube;YT;
+Comment=YouTube for TV

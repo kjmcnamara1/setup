@@ -65,6 +65,15 @@ Relogin=true
   rsync            = "latest"
   unzip            = "latest"
 
+# Fake launchers for plezy/plex and vacuumtube/youtube
+[dotfiles."~/.local/share/applications"]
+  source = "files/applications"
+  mode   = "symlink-each"
+
+[dotfiles."~/.local/share/icons/hicolor/scalable/apps"]
+  source = "files/icons"
+  mode   = "symlink-each"
+
 # Game controller drives only the foreground app; background ES-DE is muted.
 [bootstrap.linux.systemd.units.bigscreen-focus]
   description = "Route the game controller to the foreground app"
@@ -166,9 +175,9 @@ WantedBy=remote-fs.target
   restart_sec = "5"
   wanted_by   = ["graphical-session.target"]
 
-# ------------------------------------------------------------------ voice remote, 2.4G
-# G60S PRO (reports as ZhenYe) on its own USB receiver (1915:1001): a plain keyboard and mic,
-# so no ATVVoice. See files/voicekey for how the voice button behaves.
+  # ------------------------------------------------------------------ voice remote, 2.4G
+  # G60S PRO (reports as ZhenYe) on its own USB receiver (1915:1001): a plain keyboard and mic,
+  # so no ATVVoice. See files/voicekey for how the voice button behaves.
 
 # OK sends KEY_SELECT, which Bigscreen understands but Plezy and VacuumTube
 # ignore. Make it Enter (c0041 = HID consumer "menu pick").
