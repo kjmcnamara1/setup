@@ -110,14 +110,14 @@ binds {
     Mod+B { spawn "~/.local/bin/browser-launch"; }
     Mod+Alt+B { spawn "~/.local/bin/browser-launch" "--private"; }
 
-    // launcher, dashboard, keyboard-driven bar
+    // launcher, bar popups
     Mod+Space hotkey-overlay-title="Launcher" { spawn-sh "~/Projects/neoshell/bin/nsh launcher toggle"; }
     Mod+Alt+Space hotkey-overlay-title="Launcher: windows" { spawn-sh "~/Projects/neoshell/bin/nsh launcher mode windows"; }
     Mod+Shift+Slash hotkey-overlay-title="Keybinds" { spawn-sh "~/Projects/neoshell/bin/nsh launcher mode keys"; }
-    Mod+O hotkey-overlay-title="Dashboard" { spawn-sh "~/Projects/neoshell/bin/nsh dashboard toggle"; }
-    Mod+W hotkey-overlay-title="Dashboard: weather" { spawn-sh "~/Projects/neoshell/bin/nsh dashboard open weather"; }
-    Mod+M hotkey-overlay-title="Dashboard: media" { spawn-sh "~/Projects/neoshell/bin/nsh dashboard open media"; }
-    Mod+Shift+B hotkey-overlay-title="Bar: keyboard focus" { spawn-sh "~/Projects/neoshell/bin/nsh bar focus"; }
+    Mod+Delete hotkey-overlay-title="Power menu" { spawn-sh "~/Projects/neoshell/bin/nsh launcher mode power"; }
+    Mod+O hotkey-overlay-title="Calendar" { spawn-sh "~/Projects/neoshell/bin/nsh bar popup clock"; }
+    Mod+W hotkey-overlay-title="Weather" { spawn-sh "~/Projects/neoshell/bin/nsh bar popup weather"; }
+    Mod+M hotkey-overlay-title="Media" { spawn-sh "~/Projects/neoshell/bin/nsh bar popup media"; }
     Mod+Ctrl+B hotkey-overlay-title="Bar: toggle" { spawn-sh "~/Projects/neoshell/bin/nsh bar toggle"; }
 
     // notifications, clipboard, wallpaper, monitors
@@ -130,6 +130,7 @@ binds {
 
     // screenshot / colour picker (replace niri's built-in Print binds)
     Print hotkey-overlay-title="Screenshot region" { spawn-sh "~/Projects/neoshell/bin/nsh screenshot region"; }
+    Alt+Print hotkey-overlay-title="Screenshot: scrolling" { spawn-sh "~/Projects/neoshell/bin/nsh screenshot scroll"; }
     Ctrl+Print hotkey-overlay-title="Screenshot window" { spawn-sh "~/Projects/neoshell/bin/nsh screenshot window"; }
     Mod+Print hotkey-overlay-title="Screenshot output" { spawn-sh "~/Projects/neoshell/bin/nsh screenshot output"; }
     Mod+Alt+Print hotkey-overlay-title="Screenshot all" { spawn-sh "~/Projects/neoshell/bin/nsh screenshot all"; }
