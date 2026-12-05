@@ -3,9 +3,113 @@
 include "/usr/share/doc/niri/default-config.kdl"
 include optional=true "~/Projects/neoshell/niri/layer-rules.kdl"
 
+window-rule {
+    geometry-corner-radius 12
+    clip-to-geometry true
+    // tiled-state true
+    // draw-border-with-background false
+}
+
+recent-windows {
+    highlight {
+        corner-radius 12
+    }
+}
+
+cursor {
+    xcursor-theme "Nordzy-cursors"
+    xcursor-size 24
+    hide-when-typing
+}
+
+input {
+    focus-follows-mouse max-scroll-amount="0%"
+    mouse {
+        accel-speed 0.0
+    }
+    touchpad {
+        tap
+        accel-speed 0.0
+        natural-scroll
+        dwt
+        scroll-method "two-finger"
+    }
+    keyboard {
+        track-layout "global"
+        numlock
+        xkb {
+            options "compose:menu"
+        }
+    }
+}
+
+config-notification {
+    disable-failed
+}
+
+gestures {
+    hot-corners {
+        off
+    }
+}
+
+layout {
+    gaps 16
+    background-color "transparent"
+    center-focused-column "never"
+    preset-column-widths {
+        proportion 0.33333
+        proportion 0.5
+        proportion 0.66667
+    }
+    default-column-width { proportion 0.5; }
+    border { off; }
+    focus-ring {
+        width 3
+    }
+}
+
+overview {
+    backdrop-color "#2E3440"
+}
+
+environment {
+    XDG_CURRENT_DESKTOP "niri"
+    TERMINAL "wezterm"
+    GTK_IM_MODULE "simple"
+}
+
+hotkey-overlay {
+    skip-at-startup
+}
+
 prefer-no-csd
 
 binds {
+    Mod+Return hotkey-overlay-title="Open Terminal" { spawn-sh "$TERMINAL"; }
+
+    Mod+E hotkey-overlay-title="File Manager: Yazi" { spawn "~/.local/bin/tui-launch" "yazi"; }
+
+    Mod+Backspace hotkey-overlay-title="Window: Close" repeat=false { close-window; }
+    Mod+Alt+Backspace { quit skip-confirmation=true; }
+
+    Mod+Tab repeat=false { toggle-overview; }
+    Mod+G { toggle-column-tabbed-display; }
+    Mod+T { toggle-window-floating; }
+    Mod+Alt+T { switch-focus-between-floating-and-tiling; }
+
+    Mod+Shift+H { move-column-left; }
+    Mod+Shift+J { move-window-down; }
+    Mod+Shift+K { move-window-up; }
+    Mod+Shift+L { move-column-right; }
+
+    Mod+R { switch-preset-column-width; }
+    Mod+Shift+R { switch-preset-window-height; }
+    Mod+Ctrl+R { reset-window-height; }
+
+    Mod+B { spawn "~/.local/bin/browser-launch"; }
+    Mod+Alt+B { spawn "~/.local/bin/browser-launch" "--private"; }
+
     // launcher, dashboard, keyboard-driven bar
     Mod+Space hotkey-overlay-title="Launcher" { spawn-sh "~/Projects/neoshell/bin/nsh launcher toggle"; }
     Mod+Alt+Space hotkey-overlay-title="Launcher: windows" { spawn-sh "~/Projects/neoshell/bin/nsh launcher mode windows"; }
