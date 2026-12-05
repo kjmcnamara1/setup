@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell.Hyprland
 import Quickshell.Io
 import qs.Common
+import qs.Services
 import qs.DCommon.Widgets
 import qs.Modules.Plugins
 
@@ -11,7 +12,7 @@ PluginComponent {
     // "" = default submap
     property string submap: ""
 
-    onSubmapChanged: setVisibilityOverride(submap !== "")
+    onSubmapChanged: setVisibilityOverride(CompositorService.isHyprland && submap !== "")
     Component.onCompleted: setVisibilityOverride(false)
 
     Connections {
@@ -24,7 +25,7 @@ PluginComponent {
 
     // Seed state in case a submap is already active when DMS (re)starts.
     Process {
-        running: true
+        running: CompositorService.isHyprland
         command: ["hyprctl", "submap"]
         stdout: StdioCollector {
             onStreamFinished: {
