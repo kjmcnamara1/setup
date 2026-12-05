@@ -1,0 +1,8 @@
+[bootstrap.packages]
+  hyprland   = "latest"
+  uwsm       = "latest"
+  hyprcursor = "latest"
+
+[dotfiles]
+  "~/.config/hypr"                                = "files"
+  "~/.config/DankMaterialShell/plugins/hyprSubmap" = "dms-plugin/hyprSubmap"

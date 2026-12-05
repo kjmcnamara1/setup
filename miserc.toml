@@ -17,6 +17,7 @@ env_conf_d = true
     # "niri",
     "fish",
     "tuios",
+    "hyprland",
   ]
   arch-vm = [
     # "keyboard",

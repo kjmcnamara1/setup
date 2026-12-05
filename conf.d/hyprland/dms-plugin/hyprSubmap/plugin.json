@@ -1,0 +1,11 @@
+{
+  "id": "hyprSubmap",
+  "name": "Hyprland Submap",
+  "description": "Shows the active Hyprland submap; hidden in the default submap",
+  "version": "1.0.0",
+  "author": "kjm",
+  "icon": "keyboard",
+  "type": "widget",
+  "component": "./HyprSubmap.qml",
+  "permissions": ["process"]
+}
