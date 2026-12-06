@@ -11,7 +11,7 @@ binds {
 
     Mod+D hotkey-overlay-title="Download video from URL" { spawn "sh" "-c" "~/.config/niri/scripts/ytdl-notify"; }
     Mod+Shift+D hotkey-overlay-title="Open URL in mpv" { spawn "sh" "-c" "notify-send 'Opening URL in MPV:' \"$(wl-paste)\"; mpv \"$(wl-paste)\""; }
-    Mod+Ctrl+Period hotkey-overlay-title="Transcode Picture or Video" { spawn "sh" "-c" "ghostty --class=niri.transcode -e ~/.config/niri/scripts/transcode"; }
+    Mod+Ctrl+Period hotkey-overlay-title="Transcode Picture or Video" { spawn "sh" "-c" "~/.local/bin/terminal --class=niri.transcode -e ~/.config/niri/scripts/transcode"; }
     Mod+Alt+G hotkey-overlay-title="Toggle Game Mode" { spawn-sh "~/.config/niri/scripts/niri-gamemode"; }
 
     // Launcher
