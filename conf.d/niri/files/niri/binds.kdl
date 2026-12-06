@@ -8,6 +8,7 @@ binds {
     Mod+E hotkey-overlay-title="File Manager: Yazi" { spawn "tui-launch" "yazi"; }
     Mod+Alt+E hotkey-overlay-title="File Manager: Nautilus" { spawn "sh" "-c" "nautilus --new-window"; }
     Mod+A hotkey-overlay-title="AI Chat" { spawn "gtk-launch" "ChatGPT.desktop"; }
+    Mod+Y hotkey-overlay-title="YouTube" { spawn "gtk-launch" "Youtube.desktop"; }
 
     Mod+D hotkey-overlay-title="Download video from URL" { spawn "sh" "-c" "~/.config/niri/scripts/ytdl-notify"; }
     Mod+Shift+D hotkey-overlay-title="Open URL in mpv" { spawn "sh" "-c" "notify-send 'Opening URL in MPV:' \"$(wl-paste)\"; mpv \"$(wl-paste)\""; }
