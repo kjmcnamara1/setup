@@ -12,25 +12,25 @@
   xwayland-satellite       = "latest" # X11 apps under niri
   polkit                   = "latest" # neoshell's polkit agent talks to polkitd
   # neoshell runtime (system side; cliphist/satty come from the repo's mise.toml)
-  wlsunset           = "latest" # screen temperature
-  grim               = "latest" # screenshots
-  wl-clipboard       = "latest"
-  wtype              = "latest" # clipboard paste
-  libqalculate       = "latest" # launcher calculator (qalc)
-  fd                 = "latest" # launcher file search
-  tesseract          = "latest" # screenshot OCR
-  tesseract-data-eng = "latest"
-  zbar               = "latest" # screenshot QR
-  matugen            = "latest" # colours from wallpaper
-  jq                 = "latest"
-  playerctl          = "latest" # media keys
-  ghostty            = "latest" # $TERMINAL
-  libnotify          = "latest" # notify-send (scripts)
-  python             = "latest" # scripts/niri-gamemode
+  wlsunset             = "latest" # screen temperature
+  grim                 = "latest" # screenshots
+  wl-clipboard         = "latest"
+  wtype                = "latest" # clipboard paste
+  libqalculate         = "latest" # launcher calculator (qalc)
+  fd                   = "latest" # launcher file search
+  tesseract            = "latest" # screenshot OCR
+  tesseract-data-eng   = "latest"
+  zbar                 = "latest" # screenshot QR
+  matugen              = "latest" # colours from wallpaper
+  jq                   = "latest"
+  playerctl            = "latest" # media keys
+  ghostty              = "latest" # $TERMINAL
+  libnotify            = "latest" # notify-send (scripts)
+  python               = "latest" # scripts/niri-gamemode
   "aur:nordzy-cursors" = "latest"
   "aur:tensaku-bin"    = "latest" # screenshot editor
   imv                  = "latest" # screenshot viewer
-  greetd             = "latest" # login manager that runs the neoshell greeter
+  greetd               = "latest" # login manager that runs the neoshell greeter
 
 [bootstrap.repos."~/Projects/neoshell"]
   url = "https://github.com/kjmcnamara1/neoshell"
@@ -62,8 +62,8 @@
   part_of     = ["graphical-session.target"]
   after       = ["graphical-session.target"]
   exec_start  = "/usr/bin/mise exec -C %h/Projects/neoshell -- qs -p %h/Projects/neoshell/shell/shell.qml -n"
-  environment = { QS_ICON_THEME = "Papirus" }                                                                    # app/tray icons; quickshell reads it at startup
+  environment = { QS_ICON_THEME = "Papirus" }                                                                 # app/tray icons; quickshell reads it at startup
   restart     = "on-failure"
   restart_sec = "1"
   wanted_by   = ["niri.service"]
-  start       = false                                                                                         # no Wayland session during bootstrap
+  start       = true                                                                                          # no Wayland session during bootstrap
