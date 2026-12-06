@@ -1,5 +1,7 @@
-# niri + neoshell (https://github.com/kjmcnamara1/neoshell). Test machine module:
-# in arch-vm's env set; NOT for angel, where DMS owns the session.
+# niri + neoshell (https://github.com/kjmcnamara1/neoshell). Used on angel and arch-vm.
+# DMS is not started under niri; it stays for Hyprland only (conf.d/hyprland). On a
+# host that ran DMS under niri, once: `systemctl --user disable dms` and
+# `rm ~/.config/systemd/user/niri.service.wants/dms.service`.
 # After `mise bs`: reboot (or `sudo systemctl restart greetd`) and log in with the
 # neoshell greeter; pick the "Niri" session.
 
@@ -21,8 +23,13 @@
   zbar               = "latest" # screenshot QR
   matugen            = "latest" # colours from wallpaper
   jq                 = "latest"
-  playerctl          = "latest" # media keys (niri default binds)
-  alacritty          = "latest" # niri's default Mod+T terminal
+  playerctl          = "latest" # media keys
+  ghostty            = "latest" # $TERMINAL
+  libnotify          = "latest" # notify-send (scripts)
+  python             = "latest" # scripts/niri-gamemode
+  "aur:nordzy-cursors" = "latest"
+  "aur:tensaku-bin"    = "latest" # screenshot editor
+  imv                  = "latest" # screenshot viewer
   greetd             = "latest" # login manager that runs the neoshell greeter
 
 [bootstrap.repos."~/Projects/neoshell"]
@@ -46,9 +53,8 @@
   enabled = true
 
 [dotfiles]
-  "~/.local/bin/active-window-info" = "files/bin/active-window-info"
-  "~/.config/niri/config.kdl"       = "files/niri/config.kdl"
-  "~/.config/neoshell/config.toml"  = "files/neoshell/config.toml"
+  "~/.config/niri"                 = "files/niri"
+  "~/.config/neoshell/config.toml" = { source = "files/neoshell/config.toml.tera", mode = "template" }
 
 # Started with the niri session (niri-session activates graphical-session.target).
 [bootstrap.linux.systemd.units.neoshell]
@@ -56,7 +62,8 @@
   part_of     = ["graphical-session.target"]
   after       = ["graphical-session.target"]
   exec_start  = "/usr/bin/mise exec -C %h/Projects/neoshell -- qs -p %h/Projects/neoshell/shell/shell.qml -n"
+  environment = { QS_ICON_THEME = "Papirus" }                                                                    # app/tray icons; quickshell reads it at startup
   restart     = "on-failure"
   restart_sec = "1"
-  wanted_by   = ["graphical-session.target"]
+  wanted_by   = ["niri.service"]
   start       = false                                                                                         # no Wayland session during bootstrap

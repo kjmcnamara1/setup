@@ -6,3 +6,14 @@
 [dotfiles]
   "~/.config/hypr"                                = "files"
   "~/.config/DankMaterialShell/plugins/hyprSubmap" = "dms-plugin/hyprSubmap"
+
+# DMS is Hyprland's shell only (niri runs neoshell): start it from
+# hyprland-session.target rather than graphical-session.target (`systemctl --user
+# disable dms` drops the old graphical-session.target.wants link).
+[bootstrap.directories."~/.config/systemd/user/hyprland-session.target.d"]
+
+[bootstrap.files."~/.config/systemd/user/hyprland-session.target.d/dms.conf"]
+  content = """
+[Unit]
+Wants=dms.service
+"""

@@ -6,16 +6,17 @@
 [tools]
   [tools.claude]
     version = "latest"
-    lazy    = true
 
   [tools.opencode]
     version      = "latest"
-    lazy         = true
     allow_builds = ["@opencode/cli"]
 
   [tools."npm:@caveman-ai/cli"]
     version     = "latest"
     postinstall = "caveman setup --install"
+
+  [tools."pypi:agent-toggle"]
+    version = "latest"
 
 [shell_alias]
   oc = "opencode"

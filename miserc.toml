@@ -14,7 +14,7 @@ env_conf_d = true
     "starship",
     "wezterm",
     "yazi",
-    # "niri",
+    "niri",
     "fish",
     "tuios",
     "hyprland",

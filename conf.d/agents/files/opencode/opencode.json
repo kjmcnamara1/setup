@@ -1,6 +1,9 @@
 {
   "model": "claude-agent/caveman-auto[1m]",
-  "plugins": ["superpowers@git+https://github.com/obra/superpowers.git"],
+  "plugins": [
+    // "superpowers@git+https://github.com/obra/superpowers.git",
+    "@dietrichgebert/ponytail"
+  ],
   "mcp": {
     "servers": {
       "vectorcraft": {

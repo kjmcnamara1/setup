@@ -1,0 +1,100 @@
+#!/usr/bin/env bash
+
+# Launch the default terminal ($TERMINAL) with a consistent CLI across
+# kitty, alacritty, ghostty, wezterm and foot.
+#
+# Usage: terminal [--class=CLASS | --class CLASS] [-e] [COMMAND [ARGS...]]
+#   terminal                         open a plain terminal window
+#   terminal htop                    run htop in a new window
+#   terminal --class=TUI.yazi yazi   run yazi with window class / app_id TUI.yazi
+#
+# -e is optional and only accepted for compatibility with "$TERMINAL -e cmd" habits.
+# The class is normalised to a valid GTK application id (ghostty rejects anything else),
+# so a given --class yields the same app_id on every terminal.
+
+set -euo pipefail
+
+prog=$(basename "$0")
+
+class=""
+while (($#)); do
+  case $1 in
+    --class=*) class=${1#--class=}; shift ;;
+    --class)
+      (($# >= 2)) || { echo "$prog: --class needs a value" >&2; exit 1; }
+      class=$2; shift 2 ;;
+    -e) shift; break ;;
+    --) shift; break ;;
+    *) break ;;
+  esac
+done
+
+# GTK app id rules: dot-separated elements of [A-Za-z0-9_-], none empty or starting with a digit.
+sanitize_class() {
+  local part out=()
+  local IFS='.'
+  for part in $1; do
+    part="${part//[^A-Za-z0-9_-]/_}"
+    [[ -z $part ]] && continue
+    [[ $part =~ ^[0-9] ]] && part="_$part"
+    out+=("$part")
+  done
+  echo "${out[*]}"
+}
+[[ -n $class ]] && class=$(sanitize_class "$class")
+
+# $TERMINAL may be a path and may carry extra args (e.g. "kitty --single-instance").
+term_cmd=()
+if [[ -n ${TERMINAL:-} && $(basename "${TERMINAL%% *}") != "$prog" ]]; then
+  read -ra term_cmd <<< "$TERMINAL"
+else
+  for t in kitty alacritty ghostty wezterm foot; do
+    if command -v "$t" > /dev/null; then
+      term_cmd=("$t")
+      break
+    fi
+  done
+fi
+
+if ((${#term_cmd[@]} == 0)); then
+  echo "$prog: \$TERMINAL is not set and no supported terminal was found." >&2
+  exit 1
+fi
+
+cmd=("${term_cmd[@]}")
+case $(basename "${term_cmd[0]}") in
+  kitty)
+    [[ -n $class ]] && cmd+=(--class="$class")
+    cmd+=("$@")
+    ;;
+  alacritty)
+    [[ -n $class ]] && cmd+=(--class "$class")
+    (($#)) && cmd+=(-e "$@")
+    ;;
+  ghostty)
+    # A single-instance ghostty would open the window in the running process and ignore --class.
+    [[ -n $class ]] && cmd+=(--class="$class" --gtk-single-instance=false)
+    (($#)) && cmd+=(-e "$@")
+    ;;
+  wezterm)
+    # Without --always-new-process wezterm may hand off to a running GUI and drop --class.
+    cmd+=(start)
+    [[ -n $class ]] && cmd+=(--always-new-process --class "$class")
+    (($#)) && cmd+=(-- "$@")
+    ;;
+  foot)
+    [[ -n $class ]] && cmd+=(--app-id="$class")
+    cmd+=("$@")
+    ;;
+  *)
+    echo "$prog: unsupported terminal '${term_cmd[0]}', trying generic --class/-e." >&2
+    [[ -n $class ]] && cmd+=(--class="$class")
+    (($#)) && cmd+=(-e "$@")
+    ;;
+esac
+
+if command -v uwsm-app > /dev/null; then
+  exec setsid uwsm-app -- "${cmd[@]}"
+else
+  exec setsid "${cmd[@]}"
+fi

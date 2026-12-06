@@ -1,0 +1,4 @@
+# Machine-local files written into ~/.config/niri (a symlink to this directory)
+gamemode.kdl
+superwhisper.kdl
+neoshell/

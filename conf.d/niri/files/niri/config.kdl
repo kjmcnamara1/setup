@@ -1,47 +1,12 @@
-// niri for testing neoshell (mise niri module). niri's stock config, plus
-// neoshell's layer rules and binds that mirror the DMS ones on angel.
-include "/usr/share/doc/niri/default-config.kdl"
+// niri + neoshell (mise niri module). Ported from the chezmoi/DMS config on angel:
+// the DMS-generated dms/*.kdl includes are flattened in here (minus DMS-only
+// rules), binds live in binds.kdl, and the shell is neoshell.
+// https://github.com/YaLTeR/niri/wiki/Configuration:-Introduction
+
+include "binds.kdl"
 include optional=true "~/Projects/neoshell/niri/layer-rules.kdl"
-
-window-rule {
-    geometry-corner-radius 12
-    clip-to-geometry true
-    // tiled-state true
-    // draw-border-with-background false
-}
-
-recent-windows {
-    highlight {
-        corner-radius 12
-    }
-}
-
-cursor {
-    xcursor-theme "Nordzy-cursors"
-    xcursor-size 24
-    hide-when-typing
-}
-
-input {
-    focus-follows-mouse max-scroll-amount="0%"
-    mouse {
-        accel-speed 0.0
-    }
-    touchpad {
-        tap
-        accel-speed 0.0
-        natural-scroll
-        dwt
-        scroll-method "two-finger"
-    }
-    keyboard {
-        track-layout "global"
-        numlock
-        xkb {
-            options "compose:menu"
-        }
-    }
-}
+// Monitor layout, rendered by neoshell from [outputs.profiles] (`nsh outputs apply`).
+include optional=true "neoshell/outputs.kdl"
 
 config-notification {
     disable-failed
@@ -53,7 +18,35 @@ gestures {
     }
 }
 
+input {
+    focus-follows-mouse max-scroll-amount="0%"
+    keyboard {
+        xkb {
+            options "compose:menu"
+        }
+        track-layout "global"
+        numlock
+    }
+    mouse {
+        accel-speed 0.0
+    }
+    touchpad {
+        tap
+        accel-speed 0.0
+        natural-scroll
+        dwt
+        scroll-method "two-finger"
+    }
+}
+
+cursor {
+    xcursor-theme "Nordzy-cursors"
+    xcursor-size 24
+    hide-when-typing
+}
+
 layout {
+    // Set to 0 by gamemode.kdl (scripts/niri-gamemode, Mod+Ctrl+G).
     gaps 16
     background-color "transparent"
     center-focused-column "never"
@@ -63,9 +56,37 @@ layout {
         proportion 0.66667
     }
     default-column-width { proportion 0.5; }
-    border { off; }
+    border {
+        off
+        width 2
+        active-color "#81a1c1"
+        inactive-color "#d8dee9"
+        urgent-color "#bf616a"
+    }
     focus-ring {
         width 3
+        active-color "#88C0D0"
+        inactive-color "#4C566A"
+        urgent-color "#bf616a"
+    }
+    shadow {
+        on
+        softness 10
+        spread 5
+        offset x=0 y=5
+        color "#00000070"
+    }
+    tab-indicator {
+        width 10
+        gaps-between-tabs 20
+        corner-radius 5
+        place-within-column
+        active-color "#81a1c1"
+        inactive-color "#4C566A"
+        urgent-color "#bf616a"
+    }
+    insert-hint {
+        color "#81a1c180"
     }
 }
 
@@ -75,7 +96,7 @@ overview {
 
 environment {
     XDG_CURRENT_DESKTOP "niri"
-    TERMINAL "wezterm"
+    TERMINAL "ghostty"
     GTK_IM_MODULE "simple"
 }
 
@@ -85,69 +106,152 @@ hotkey-overlay {
 
 prefer-no-csd
 
-binds {
-    Mod+Return hotkey-overlay-title="Open Terminal" { spawn-sh "$TERMINAL"; }
-
-    Mod+E hotkey-overlay-title="File Manager: Yazi" { spawn "~/.local/bin/tui-launch" "yazi"; }
-
-    Mod+Backspace hotkey-overlay-title="Window: Close" repeat=false { close-window; }
-    Mod+Alt+Backspace { quit skip-confirmation=true; }
-
-    Mod+Tab repeat=false { toggle-overview; }
-    Mod+G { toggle-column-tabbed-display; }
-    Mod+T { toggle-window-floating; }
-    Mod+Alt+T { switch-focus-between-floating-and-tiling; }
-
-    Mod+Shift+H { move-column-left; }
-    Mod+Shift+J { move-window-down; }
-    Mod+Shift+K { move-window-up; }
-    Mod+Shift+L { move-column-right; }
-
-    Mod+R { switch-preset-column-width; }
-    Mod+Shift+R { switch-preset-window-height; }
-    Mod+Ctrl+R { reset-window-height; }
-
-    Mod+B { spawn "~/.local/bin/browser-launch"; }
-    Mod+Alt+B { spawn "~/.local/bin/browser-launch" "--private"; }
-
-    // launcher, bar popups
-    Mod+Space hotkey-overlay-title="Launcher" { spawn-sh "~/Projects/neoshell/bin/nsh launcher toggle"; }
-    Mod+Alt+Space hotkey-overlay-title="Launcher: windows" { spawn-sh "~/Projects/neoshell/bin/nsh launcher mode windows"; }
-    Mod+Shift+Slash hotkey-overlay-title="Keybinds" { spawn-sh "~/Projects/neoshell/bin/nsh launcher mode keys"; }
-    Mod+Delete hotkey-overlay-title="Power menu" { spawn-sh "~/Projects/neoshell/bin/nsh launcher mode power"; }
-    Mod+O hotkey-overlay-title="Calendar" { spawn-sh "~/Projects/neoshell/bin/nsh bar popup clock"; }
-    Mod+W hotkey-overlay-title="Weather" { spawn-sh "~/Projects/neoshell/bin/nsh bar popup weather"; }
-    Mod+M hotkey-overlay-title="Media" { spawn-sh "~/Projects/neoshell/bin/nsh bar popup media"; }
-    Mod+Ctrl+B hotkey-overlay-title="Bar: toggle" { spawn-sh "~/Projects/neoshell/bin/nsh bar toggle"; }
-
-    // notifications, clipboard, wallpaper, monitors
-    Mod+N hotkey-overlay-title="Dismiss notifications" { spawn-sh "~/Projects/neoshell/bin/nsh notifications dismissAll"; }
-    Mod+Shift+N hotkey-overlay-title="Notification history" { spawn-sh "~/Projects/neoshell/bin/nsh notifications toggleHistory"; }
-    Mod+V hotkey-overlay-title="Clipboard" { spawn-sh "~/Projects/neoshell/bin/nsh clipboard toggle"; }
-    Mod+Y hotkey-overlay-title="Wallpaper carousel" { spawn-sh "~/Projects/neoshell/bin/nsh wallpaper toggleCarousel"; }
-    Mod+P hotkey-overlay-title="Monitor profiles" { spawn-sh "~/Projects/neoshell/bin/nsh outputs toggle"; }
-    Mod+Shift+P hotkey-overlay-title="Next monitor profile" { spawn-sh "~/Projects/neoshell/bin/nsh outputs cycle"; }
-
-    // screenshot / colour picker (replace niri's built-in Print binds)
-    Print hotkey-overlay-title="Screenshot region" { spawn-sh "~/Projects/neoshell/bin/nsh screenshot region"; }
-    Alt+Print hotkey-overlay-title="Screenshot: scrolling" { spawn-sh "~/Projects/neoshell/bin/nsh screenshot scroll"; }
-    Ctrl+Print hotkey-overlay-title="Screenshot window" { spawn-sh "~/Projects/neoshell/bin/nsh screenshot window"; }
-    Mod+Print hotkey-overlay-title="Screenshot output" { spawn-sh "~/Projects/neoshell/bin/nsh screenshot output"; }
-    Mod+Alt+Print hotkey-overlay-title="Screenshot all" { spawn-sh "~/Projects/neoshell/bin/nsh screenshot all"; }
-    Shift+Print hotkey-overlay-title="OCR region" { spawn-sh "~/Projects/neoshell/bin/nsh screenshot ocr"; }
-    Ctrl+Shift+Print hotkey-overlay-title="QR region" { spawn-sh "~/Projects/neoshell/bin/nsh screenshot qr"; }
-    Mod+Alt+C hotkey-overlay-title="Colour picker" { spawn-sh "~/Projects/neoshell/bin/nsh colorpicker pick hex"; }
-
-    // lock / idle / night light
-    Mod+Alt+L hotkey-overlay-title="Lock" { spawn-sh "~/Projects/neoshell/bin/nsh lock lock"; }
-    Mod+Ctrl+I hotkey-overlay-title="Toggle idle inhibit" { spawn-sh "~/Projects/neoshell/bin/nsh idle toggleInhibit"; }
-    Mod+Ctrl+N hotkey-overlay-title="Toggle night light" { spawn-sh "~/Projects/neoshell/bin/nsh gamma toggle"; }
-
-    // volume / brightness through neoshell so its OSD shows
-    XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "~/Projects/neoshell/bin/nsh audio up 5"; }
-    XF86AudioLowerVolume allow-when-locked=true { spawn-sh "~/Projects/neoshell/bin/nsh audio down 5"; }
-    XF86AudioMute allow-when-locked=true { spawn-sh "~/Projects/neoshell/bin/nsh audio mute"; }
-    XF86AudioMicMute allow-when-locked=true { spawn-sh "~/Projects/neoshell/bin/nsh audio micMute"; }
-    XF86MonBrightnessUp allow-when-locked=true { spawn-sh "~/Projects/neoshell/bin/nsh brightness up 5"; }
-    XF86MonBrightnessDown allow-when-locked=true { spawn-sh "~/Projects/neoshell/bin/nsh brightness down 5"; }
+animations {
+    workspace-switch {
+        spring damping-ratio=0.80 stiffness=523 epsilon=0.0001
+    }
+    window-open {
+        duration-ms 150
+        curve "ease-out-expo"
+    }
+    window-close {
+        duration-ms 150
+        curve "ease-out-quad"
+    }
+    horizontal-view-movement {
+        spring damping-ratio=0.85 stiffness=423 epsilon=0.0001
+    }
+    window-movement {
+        spring damping-ratio=0.75 stiffness=323 epsilon=0.0001
+    }
+    window-resize {
+        spring damping-ratio=0.85 stiffness=423 epsilon=0.0001
+    }
+    config-notification-open-close {
+        spring damping-ratio=0.65 stiffness=923 epsilon=0.001
+    }
+    screenshot-ui-open {
+        duration-ms 200
+        curve "ease-out-quad"
+    }
+    overview-open-close {
+        spring damping-ratio=0.85 stiffness=800 epsilon=0.0001
+    }
 }
+
+// Non-xray (real) blur for every layer surface that asks for blur.
+layer-rule {
+    background-effect {
+        xray false
+    }
+}
+
+window-rule {
+    geometry-corner-radius 12
+    clip-to-geometry true
+    tiled-state true
+    draw-border-with-background false
+}
+
+window-rule {
+    match app-id=r#"^org\.gnome\."#
+    draw-border-with-background false
+    geometry-corner-radius 12
+    clip-to-geometry true
+}
+
+window-rule {
+    match app-id=r#"^gnome-control-center$"#
+    match app-id=r#"^pavucontrol$"#
+    match app-id=r#"^nm-connection-editor$"#
+    default-column-width { proportion 0.5; }
+    open-floating false
+}
+
+window-rule {
+    match app-id=r#"^org\.gnome\.Calculator$"#
+    match app-id=r#"^gnome-calculator$"#
+    match app-id=r#"^galculator$"#
+    match app-id=r#"^blueman-manager$"#
+    match app-id=r#"^org\.gnome\.Nautilus$"#
+    match app-id=r#"^xdg-desktop-portal$"#
+    match app-id=r#"^niri\.active-window-info$"#
+    match app-id=r#"^TUI\..+\.float$"#
+    match app-id="^dev.tensaku.Tensaku$"
+    open-floating true
+}
+
+window-rule {
+    match app-id=r#"^niri\.transcode$"#
+    open-floating true
+    default-column-width { fixed 1000; }
+    default-window-height { fixed 600; }
+}
+
+// neoshell system update ([updates] terminal): a popup just below the bar.
+window-rule {
+    match app-id=r#"^nsh\.updates$"#
+    open-floating true
+    default-column-width { fixed 1000; }
+    default-window-height { fixed 600; }
+    default-floating-position x=0 y=8 relative-to="top"
+}
+
+window-rule {
+    match app-id=r#"^steam$"# title=r#"^notificationtoasts_\d+_desktop$"#
+    default-floating-position x=10 y=10 relative-to="bottom-right"
+    open-focused false
+}
+
+window-rule {
+    match app-id=r#"^org\.wezfurlong\.wezterm$"#
+    match app-id="Alacritty"
+    match app-id="zen"
+    match app-id="com.mitchellh.ghostty"
+    match app-id="kitty"
+    draw-border-with-background false
+}
+
+window-rule {
+    match app-id=r#"firefox$"# title="^Picture-in-Picture$"
+    match app-id="zoom"
+    open-floating true
+}
+
+debug {
+    honor-xdg-activation-with-invalid-serial
+}
+
+recent-windows {
+    highlight {
+        active-color "#88c0d0"
+        urgent-color "#bf616a"
+        corner-radius 12
+    }
+    // Replaces the default binds (which include Super+Tab).
+    binds {
+        Alt+Tab         { next-window scope="output"; }
+        Alt+Shift+Tab   { previous-window scope="output"; }
+        Alt+grave       { next-window filter="app-id"; }
+        Alt+Shift+grave { previous-window filter="app-id"; }
+    }
+}
+
+// need to add binds for:
+// do not disturb
+// toggle window transparency
+// webcam overlay?
+// set reminder
+// capture menu from omarchy
+// obsidian?
+// youtube app?
+// calculator?
+// eject media?
+
+// Written by scripts/niri-gamemode on every toggle (machine-local, gitignored).
+// Included last so its overrides win over every rule above.
+include optional=true "gamemode.kdl"
+
+// Superwhisper's dictation shortcuts (machine-local, gitignored). Change them in
+// Superwhisper's settings.
+include optional=true "superwhisper.kdl" // superwhisper: managed shortcuts

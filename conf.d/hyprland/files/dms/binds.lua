@@ -4,8 +4,8 @@ hl.bind("SUPER + CTRL + I", hl.dsp.exec_cmd("dms ipc call inhibit toggle"), { de
 hl.bind("SUPER + ALT + C", hl.dsp.exec_cmd("dms color pick -a"), { description = "Pick Color" })
 
 -- === Application Launchers ===
-hl.bind("SUPER + Return", hl.dsp.exec_cmd("$TERMINAL"), { description = "Terminal: Launch" })
-hl.bind("SUPER + ALT + Return", hl.dsp.exec_cmd("$TERMINAL -e herdr"), { description = "Terminal: Launch (herdr)" })
+hl.bind("SUPER + Return", hl.dsp.exec_cmd("~/.local/bin/terminal"), { description = "Terminal: Launch" })
+hl.bind("SUPER + ALT + Return", hl.dsp.exec_cmd("~/.local/bin/terminal herdr"), { description = "Terminal: Launch (herdr)" })
 hl.bind("SUPER + Space", hl.dsp.exec_cmd("dms ipc call spotlight toggle"))
 hl.bind("ALT + Space", hl.dsp.exec_cmd("dms ipc call spotlight-bar toggle"))
 hl.bind("SUPER + B", hl.dsp.exec_cmd("dms ipc call defaultApp browser"))

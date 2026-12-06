@@ -1,0 +1,178 @@
+// Ported from the DMS-era binds (chezmoi dms/binds.kdl); DMS calls replaced by neoshell (nsh).
+binds {
+    // Apps
+    Mod+Return hotkey-overlay-title="Open Terminal" { spawn "~/.local/bin/terminal"; }
+    Mod+Alt+Return hotkey-overlay-title="Open Herdr Terminal" { spawn "~/.local/bin/terminal" "herdr"; }
+    Mod+B { spawn "~/.local/bin/browser-launch"; }
+    Mod+Alt+B hotkey-overlay-title="Web Browser (Private)" { spawn "~/.local/bin/browser-launch" "--private"; }
+    Mod+E hotkey-overlay-title="File Manager: Yazi" { spawn "tui-launch" "yazi"; }
+    Mod+Alt+E hotkey-overlay-title="File Manager: Nautilus" { spawn "sh" "-c" "nautilus --new-window"; }
+    Mod+A hotkey-overlay-title="AI Chat" { spawn "gtk-launch" "ChatGPT.desktop"; }
+
+    Mod+D hotkey-overlay-title="Download video from URL" { spawn "sh" "-c" "~/.config/niri/scripts/ytdl-notify"; }
+    Mod+Shift+D hotkey-overlay-title="Open URL in mpv" { spawn "sh" "-c" "notify-send 'Opening URL in MPV:' \"$(wl-paste)\"; mpv \"$(wl-paste)\""; }
+    Mod+Ctrl+Period hotkey-overlay-title="Transcode Picture or Video" { spawn "sh" "-c" "ghostty --class=niri.transcode -e ~/.config/niri/scripts/transcode"; }
+    Mod+Alt+G hotkey-overlay-title="Toggle Game Mode" { spawn-sh "~/.config/niri/scripts/niri-gamemode"; }
+
+    // Launcher
+    Mod+Space hotkey-overlay-title="Launcher" { spawn-sh "~/Projects/neoshell/bin/nsh launcher toggle"; }
+    Mod+Alt+Space hotkey-overlay-title="Launcher: windows" { spawn-sh "~/Projects/neoshell/bin/nsh launcher mode windows"; }
+    Mod+Minus hotkey-overlay-title="Power menu" { spawn-sh "~/Projects/neoshell/bin/nsh launcher mode power"; }
+    Mod+Delete hotkey-overlay-title="Power menu" { spawn-sh "~/Projects/neoshell/bin/nsh launcher mode power"; }
+    Mod+Shift+Slash hotkey-overlay-title="Keybinds" { spawn-sh "~/Projects/neoshell/bin/nsh launcher mode keys"; }
+    Mod+V hotkey-overlay-title="Clipboard" { spawn-sh "~/Projects/neoshell/bin/nsh clipboard toggle"; }
+
+    // Session control
+    Mod+Alt+L hotkey-overlay-title="Lock" { spawn-sh "~/Projects/neoshell/bin/nsh lock lock"; }
+    Mod+Ctrl+Backspace { quit skip-confirmation=true; }
+
+    // Neoshell popups/controls
+    Mod+Alt+C hotkey-overlay-title="Colour picker" { spawn-sh "~/Projects/neoshell/bin/nsh colorpicker pick hex"; }
+    Mod+P hotkey-overlay-title="Monitor profiles" { spawn-sh "~/Projects/neoshell/bin/nsh outputs toggle"; }
+    Mod+Shift+P hotkey-overlay-title="Next monitor profile" { spawn-sh "~/Projects/neoshell/bin/nsh outputs cycle"; }
+    Mod+Alt+Ctrl+B hotkey-overlay-title="Bar: toggle" { spawn-sh "~/Projects/neoshell/bin/nsh bar toggle"; }
+    Mod+Ctrl+I hotkey-overlay-title="Toggle idle inhibit" { spawn-sh "~/Projects/neoshell/bin/nsh idle toggleInhibit"; }
+    Mod+Ctrl+G hotkey-overlay-title="Toggle night light" { spawn-sh "~/Projects/neoshell/bin/nsh gamma toggle"; }
+
+    Mod+O hotkey-overlay-title="Bar: Calendar" { spawn-sh "~/Projects/neoshell/bin/nsh bar popup clock"; }
+    Mod+W hotkey-overlay-title="Bar: Weather" { spawn-sh "~/Projects/neoshell/bin/nsh bar popup weather"; }
+    Mod+Ctrl+U hotkey-overlay-title="Bar: Updates" { spawn-sh "~/Projects/neoshell/bin/nsh bar popup updates"; }
+    Mod+M hotkey-overlay-title="Bar: Media" { spawn-sh "~/Projects/neoshell/bin/nsh bar popup media"; }
+    Mod+Shift+W hotkey-overlay-title="Bar: Wallpaper carousel" { spawn-sh "~/Projects/neoshell/bin/nsh wallpaper toggleCarousel"; }
+    Mod+Ctrl+S hotkey-overlay-title="Bar: Sound" { spawn-sh "~/Projects/neoshell/bin/nsh bar popup audio"; }
+    Mod+Ctrl+B hotkey-overlay-title="Bar: Bluetooth" { spawn-sh "~/Projects/neoshell/bin/nsh bar popup bluetooth"; }
+    Mod+Ctrl+W hotkey-overlay-title="Bar: Network" { spawn-sh "~/Projects/neoshell/bin/nsh bar popup network"; }
+    Mod+Ctrl+T hotkey-overlay-title="Bar: Tailscale" { spawn-sh "~/Projects/neoshell/bin/nsh bar popup tailscale"; }
+    Mod+Ctrl+V hotkey-overlay-title="Bar: VPN" { spawn-sh "~/Projects/neoshell/bin/nsh bar popup vpn"; }
+    Mod+Ctrl+M hotkey-overlay-title="Bar: Memory" { spawn-sh "~/Projects/neoshell/bin/nsh bar popup mem"; }
+    Mod+Ctrl+C hotkey-overlay-title="Bar: CPU" { spawn-sh "~/Projects/neoshell/bin/nsh bar popup cpu"; }
+    Mod+Ctrl+A hotkey-overlay-title="Bar: Agents" { spawn-sh "~/Projects/neoshell/bin/nsh bar popup ai"; }
+
+    Mod+Ctrl+Alt+I hotkey-overlay-title="Window info (focused)" { spawn-sh "~/Projects/neoshell/bin/nsh windowinfo toggle"; }
+    Print hotkey-overlay-title="Screenshot region" { spawn-sh "~/Projects/neoshell/bin/nsh screenshot region"; }
+
+    // Notifications
+    Mod+N hotkey-overlay-title="Dismiss notifications" { spawn-sh "~/Projects/neoshell/bin/nsh notifications dismissAll"; }
+    Mod+Shift+N hotkey-overlay-title="Notification history" { spawn-sh "~/Projects/neoshell/bin/nsh notifications toggleHistory"; }
+
+    // VMs
+    Mod+Alt+W hotkey-overlay-title="Windows VM: Launch" { spawn "~/.local/bin/windows-vm" "launch"; }
+    Mod+Alt+M hotkey-overlay-title="macOS VM: Launch" { spawn "~/.local/bin/macos-vm" "launch"; }
+
+    // Workspaces
+    Mod+1 { focus-workspace 1; }
+    Mod+2 { focus-workspace 2; }
+    Mod+3 { focus-workspace 3; }
+    Mod+4 { focus-workspace 4; }
+    Mod+5 { focus-workspace 5; }
+    Mod+6 { focus-workspace 6; }
+    Mod+7 { focus-workspace 7; }
+    Mod+8 { focus-workspace 8; }
+    Mod+9 { focus-workspace 9; }
+
+    Mod+Shift+1 { move-column-to-workspace 1; }
+    Mod+Shift+2 { move-column-to-workspace 2; }
+    Mod+Shift+3 { move-column-to-workspace 3; }
+    Mod+Shift+4 { move-column-to-workspace 4; }
+    Mod+Shift+5 { move-column-to-workspace 5; }
+    Mod+Shift+6 { move-column-to-workspace 6; }
+    Mod+Shift+7 { move-column-to-workspace 7; }
+    Mod+Shift+8 { move-column-to-workspace 8; }
+    Mod+Shift+9 { move-column-to-workspace 9; }
+
+    Mod+U { focus-workspace-down; }
+    Mod+I { focus-workspace-up; }
+    Mod+Shift+I { move-column-to-workspace-up; }
+    Mod+Shift+U { move-column-to-workspace-down; }
+    Mod+Alt+I { move-workspace-up; }
+    Mod+Alt+U { move-workspace-down; }
+    Mod+Alt+Shift+Left { move-workspace-to-monitor-left; }
+    Mod+Alt+Shift+Down { move-workspace-to-monitor-down; }
+    Mod+Alt+Shift+Up { move-workspace-to-monitor-up; }
+    Mod+Alt+Shift+Right { move-workspace-to-monitor-right; }
+
+    // Monitors
+    Mod+Left { focus-monitor-left; }
+    Mod+Down { focus-monitor-down; }
+    Mod+Up { focus-monitor-up; }
+    Mod+Right { focus-monitor-right; }
+
+    Mod+Shift+Left { move-column-to-monitor-left; }
+    Mod+Shift+Down { move-column-to-monitor-down; }
+    Mod+Shift+Up { move-column-to-monitor-up; }
+    Mod+Shift+Right { move-column-to-monitor-right; }
+
+    // Mouse control
+    Mod+WheelScrollDown cooldown-ms=150 { focus-workspace-down; }
+    Mod+WheelScrollUp cooldown-ms=150 { focus-workspace-up; }
+    Mod+Shift+WheelScrollDown cooldown-ms=150 { move-column-to-workspace-down; }
+    Mod+Shift+WheelScrollUp cooldown-ms=150 { move-column-to-workspace-up; }
+    Mod+WheelScrollLeft { focus-column-left; }
+    Mod+WheelScrollRight { focus-column-right; }
+    Mod+Shift+WheelScrollLeft { move-column-left; }
+    Mod+Shift+WheelScrollRight { move-column-right; }
+
+    // Window Control
+    Mod+Alt+T { switch-focus-between-floating-and-tiling; }
+    Mod+BracketLeft { consume-or-expel-window-left; }
+    Mod+BracketRight { consume-or-expel-window-right; }
+    Mod+Period { expel-window-from-column; }
+
+    Mod+Backspace hotkey-overlay-title="Window: Close" repeat=false { close-window; }
+    Mod+Alt+Backspace hotkey-overlay-title="Window: Kill" repeat=false { spawn "sh" "-c" "pid=$(niri msg -j focused-window | jq -r '.pid // empty'); [ -n \"$pid\" ] && kill \"$pid\""; }
+
+    Mod+Home { focus-column-first; }
+    Mod+End { focus-column-last; }
+    Mod+Shift+Home { move-column-to-first; }
+    Mod+Shift+End { move-column-to-last; }
+
+    // Mod+Ctrl+M { center-visible-columns; }
+    Mod+G hotkey-overlay-title="Toggle Grouped" { toggle-column-tabbed-display; }
+
+    Mod+H { focus-column-left; }
+    Mod+J { focus-window-down; }
+    Mod+K { focus-window-up; }
+    Mod+L { focus-column-right; }
+
+    // Window Resize
+    Mod+R { switch-preset-column-width; }
+    Mod+Alt+R { switch-preset-window-height; }
+    Mod+Shift+R { reset-window-height; }
+
+    // Fullscreen
+    Mod+F { maximize-column; }
+    Mod+Alt+F { maximize-window-to-edges; }
+    Mod+Shift+F { fullscreen-window; }
+    Mod+Ctrl+F { toggle-windowed-fullscreen; }
+
+    Mod+Shift+H { move-column-left; }
+    // Mod+Shift+H { consume-or-expel-window-left; }
+    Mod+Shift+J { move-window-down; }
+    Mod+Shift+K { move-window-up; }
+    // Mod+Shift+L { consume-or-expel-window-right; }
+    Mod+Shift+L { move-column-right; }
+    Mod+T { toggle-window-floating; }
+
+    Mod+Tab repeat=false { toggle-overview; }
+    Mod+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
+
+    // Audio controls
+    XF86AudioLowerVolume allow-when-locked=true { spawn-sh "~/Projects/neoshell/bin/nsh audio down 5"; }
+    XF86AudioMicMute allow-when-locked=true { spawn-sh "~/Projects/neoshell/bin/nsh audio micMute"; }
+    XF86AudioMute allow-when-locked=true { spawn-sh "~/Projects/neoshell/bin/nsh audio mute"; }
+    XF86AudioNext allow-when-locked=true { spawn-sh "playerctl next"; }
+    XF86AudioPause allow-when-locked=true { spawn-sh "playerctl play-pause"; }
+    XF86AudioPlay allow-when-locked=true { spawn-sh "playerctl play-pause"; }
+    XF86AudioPrev allow-when-locked=true { spawn-sh "playerctl previous"; }
+    XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "~/Projects/neoshell/bin/nsh audio up 5"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn-sh "~/Projects/neoshell/bin/nsh brightness down 5"; }
+    XF86MonBrightnessUp allow-when-locked=true { spawn-sh "~/Projects/neoshell/bin/nsh brightness up 5"; }
+
+    Alt+XF86AudioLowerVolume allow-when-locked=true { spawn-sh "~/Projects/neoshell/bin/nsh audio down 1"; }
+    Alt+XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "~/Projects/neoshell/bin/nsh audio up 1"; }
+    Alt+XF86MonBrightnessDown allow-when-locked=true { spawn-sh "~/Projects/neoshell/bin/nsh brightness down 1"; }
+    Alt+XF86MonBrightnessUp allow-when-locked=true { spawn-sh "~/Projects/neoshell/bin/nsh brightness up 1"; }
+    Ctrl+XF86AudioLowerVolume allow-when-locked=true { spawn-sh "playerctl volume 0.05-"; }
+    Ctrl+XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "playerctl volume 0.05+"; }
+
+}
