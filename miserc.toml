@@ -19,8 +19,8 @@ env_conf_d = true
     "tuios",
     "hyprland",
   ]
-  arch-vm = [
-    # "keyboard",
+  muse = [
+    "keyboard",
     "yay",
     # "boot",
     "arch",
@@ -36,7 +36,7 @@ env_conf_d = true
     "neovim",
     "starship",
     "fonts",
-    # "agents",
+    "agents",
     "udiskie",
     "audio",
     "bluetooth",
