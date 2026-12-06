@@ -18,5 +18,16 @@
   [tools."pypi:agent-toggle"]
     version = "latest"
 
+# Caveman proxy at login. Otherwise only Claude Code's SessionStart hook
+# starts it, and opencode's claude-agent provider (baseURL :8787) gets no
+# answer until `claude` has run once. Env mirrors what `caveman wrap` gives it.
+[bootstrap.linux.systemd.units.caveman-proxy]
+  description = "Caveman LLM proxy on 127.0.0.1:8787"
+  type        = "simple"
+  exec_start  = "~/.caveman/bin/caveman-proxy"
+  restart     = "always"
+  restart_sec = "2"
+  environment = { CAVEMAN_PROXY_OWNER = "start", CAVEMAN_LISTEN = "127.0.0.1:8787", CAVEMAN_MODE = "compress", CAVEMAN_RECOVERY = "mcp", CAVE_ENGINE_TOON = "best-of", CAVE_PIXEL_DENSITY = "balanced" }
+
 [shell_alias]
   oc = "opencode"
