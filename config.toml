@@ -134,6 +134,8 @@
 
   # 19. services with requires_tools = true
 
-  # 20. task [tasks.bootstrap]
+# 20. task: runs on every `mise bootstrap`
+[tasks.bootstrap]
+  depends = ["update-mise", "yazi-upgrade"]
 
   # 21. final-hook

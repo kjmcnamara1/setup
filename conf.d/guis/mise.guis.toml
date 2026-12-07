@@ -1,0 +1,34 @@
+[bootstrap.packages]
+  "aur:brave-origin-bin" = "latest"
+  libreoffice-fresh      = "latest"
+  "aur:proton-pass-bin"  = "latest"
+  imv                    = "latest"
+  mpv                    = "latest"
+  mpv-mpris              = "latest"
+  mpd                    = "latest"
+  mpd-mpris              = "latest"
+  playerctl              = "latest"
+  baobab                 = "latest"
+  evince                 = "latest"
+  "aur:localsend-bin"    = "latest"
+  "aur:zed-preview-bin"  = "latest"
+  # visual-studio-code-bin = "latest"
+  # Omarchy apps ([omarchy] repo, see arch/mise.yay.toml). folio ships
+  # FileManager1.service, which nautilus also owns: install it with
+  # pacman --overwrite /usr/share/dbus-1/services/org.freedesktop.FileManager1.service
+  folio            = "latest"
+  omaview          = "latest"
+  omacut           = "latest"
+  monologue        = "latest"
+  hype             = "latest"
+  signed           = "latest"
+  plain            = "latest"
+  flowtunes        = "latest"
+  fantasi          = "latest"
+  podman           = "latest"
+  omarchy-local-ai = "latest"
+
+
+[dotfiles]
+  # Omarchy apps take their colours from the current Omarchy theme.
+  "~/.local/state/omarchy/current/theme/colors.toml" = "files/omarchy/colors.toml"

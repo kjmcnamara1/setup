@@ -18,6 +18,7 @@ env_conf_d = true
     "fish",
     "tuios",
     "hyprland",
+    "guis",
   ]
   muse = [
     "keyboard",

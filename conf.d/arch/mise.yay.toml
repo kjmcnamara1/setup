@@ -20,8 +20,49 @@ Include = /etc/pacman.d/mirrorlist
 
 [multilib]
 Include = /etc/pacman.d/mirrorlist
+
+# Chaotic-AUR (prebuilt AUR packages). Mirrorlist comes from the
+# chaotic-mirrorlist package, installed by the pre-packages hook below.
+[chaotic-aur]
+Include = /etc/pacman.d/chaotic-mirrorlist
+
+# Omarchy repo, only for folio (omacom/folio). Kept last so Arch wins on ties.
+# Signing key is trusted by the pre-packages hook below.
+[omarchy]
+SigLevel = Optional TrustAll
+Server = https://pkgs.omarchy.org/stable/$arch
 '''
 
 [bootstrap.hooks.pre-packages]
-  description = "Install yay (AUR helper) if missing"
-  run         = ["sudo pacman -Sy", "bash {{ config_root }}/mise-tasks/yay-install"]
+  description = "Trust Omarchy + Chaotic-AUR keys, install chaotic mirrorlist, install yay if missing"
+  run = [
+    '''
+key=40DFB630FF42BCFFB047046CF0134EE680CAC571
+if ! sudo pacman-key --list-keys "$key" >/dev/null 2>&1; then
+  sudo pacman-key --recv-keys "$key" --keyserver keys.openpgp.org
+  sudo pacman-key --lsign-key "$key"
+fi
+''',
+    '''
+key=3056513887B78AEB
+if ! sudo pacman-key --list-keys "$key" >/dev/null 2>&1; then
+  sudo pacman-key --recv-key "$key" --keyserver keyserver.ubuntu.com
+  sudo pacman-key --lsign-key "$key"
+fi
+if ! pacman -Q chaotic-keyring chaotic-mirrorlist >/dev/null 2>&1; then
+  # pacman.conf already includes /etc/pacman.d/chaotic-mirrorlist, which doesn't
+  # exist yet, so install with a temp config that leaves the [chaotic-aur] section out.
+  conf=$(mktemp)
+  trap 'rm -f "$conf"' EXIT
+  sed '/^\[chaotic-aur\]/,/^Include/d' /etc/pacman.conf > "$conf"
+  sudo pacman --config "$conf" -U --noconfirm \
+    'https://cdn-mirror.chaotic.cx/chaotic-aur/chaotic-keyring.pkg.tar.zst' \
+    'https://cdn-mirror.chaotic.cx/chaotic-aur/chaotic-mirrorlist.pkg.tar.zst'
+fi
+''',
+    "sudo pacman -Sy",
+    "bash {{ config_root }}/mise-tasks/yay-install",
+  ]
+
+[bootstrap.packages]
+  omarchy-keyring = "latest"

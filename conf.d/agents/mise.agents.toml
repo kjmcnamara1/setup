@@ -36,5 +36,9 @@
   restart_sec = "2"
   environment = { CAVEMAN_PROXY_OWNER = "start", CAVEMAN_LISTEN = "127.0.0.1:8787", CAVEMAN_MODE = "compress", CAVEMAN_RECOVERY = "mcp", CAVE_ENGINE_TOON = "best-of", CAVE_PIXEL_DENSITY = "balanced" }
 
+[tasks.update-mise]
+  description = "System update: pacman + AUR"
+  run         = "yay -Syu --noconfirm"
+
 [shell_alias]
   oc = "opencode"
