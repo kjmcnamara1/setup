@@ -59,6 +59,9 @@
 [hosts.bee]
   addr = "media@bee"
 
+[hosts.muse]
+  addr = "kjm@muse"
+
 [keybindings]
   leader_key = "f6"
 

@@ -46,6 +46,7 @@ env_conf_d = true
     "yazi",
     "wezterm",
     "niri",
+    "tuios",
   ]
   bee = [
     "yay",

@@ -1,2 +1,3 @@
 age.txt
 *.local.toml
+/conf.d/tuios/files/.apply-config
