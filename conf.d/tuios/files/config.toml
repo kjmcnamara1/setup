@@ -59,6 +59,9 @@
 [hosts.bee]
   addr = "media@bee"
 
+[hosts.angel]
+  addr = "angel.sawfish-clownfish.ts.net"
+
 [hosts.muse]
   addr = "kjm@muse"
 
