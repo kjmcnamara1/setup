@@ -34,6 +34,7 @@ binds {
     Mod+Alt+Ctrl+B hotkey-overlay-title="Bar: toggle" { spawn-sh "~/Projects/neoshell/bin/nsh bar toggle"; }
     Mod+Ctrl+I hotkey-overlay-title="Toggle idle inhibit" { spawn-sh "~/Projects/neoshell/bin/nsh idle toggleInhibit"; }
     Mod+Ctrl+G hotkey-overlay-title="Toggle night light" { spawn-sh "~/Projects/neoshell/bin/nsh gamma toggle"; }
+    Mod+Ctrl+Shift+G hotkey-overlay-title="Bar: Gamma" { spawn-sh "~/Projects/neoshell/bin/nsh bar popup nightlight"; }
 
     Mod+O hotkey-overlay-title="Bar: Calendar" { spawn-sh "~/Projects/neoshell/bin/nsh bar popup clock"; }
     Mod+W hotkey-overlay-title="Bar: Weather" { spawn-sh "~/Projects/neoshell/bin/nsh bar popup weather"; }
@@ -45,9 +46,10 @@ binds {
     Mod+Ctrl+W hotkey-overlay-title="Bar: Network" { spawn-sh "~/Projects/neoshell/bin/nsh bar popup network"; }
     Mod+Ctrl+T hotkey-overlay-title="Bar: Tailscale" { spawn-sh "~/Projects/neoshell/bin/nsh bar popup tailscale"; }
     Mod+Ctrl+V hotkey-overlay-title="Bar: VPN" { spawn-sh "~/Projects/neoshell/bin/nsh bar popup vpn"; }
-    Mod+Ctrl+M hotkey-overlay-title="Bar: Memory" { spawn-sh "~/Projects/neoshell/bin/nsh bar popup mem"; }
+    Mod+Ctrl+R hotkey-overlay-title="Bar: RAM" { spawn-sh "~/Projects/neoshell/bin/nsh bar popup mem"; }
     Mod+Ctrl+C hotkey-overlay-title="Bar: CPU" { spawn-sh "~/Projects/neoshell/bin/nsh bar popup cpu"; }
     Mod+Ctrl+A hotkey-overlay-title="Bar: Agents" { spawn-sh "~/Projects/neoshell/bin/nsh bar popup ai"; }
+    Mod+Ctrl+P hotkey-overlay-title="Bar: Power" { spawn-sh "~/Projects/neoshell/bin/nsh bar popup battery"; }
 
     Mod+Ctrl+Alt+I hotkey-overlay-title="Window info (focused)" { spawn-sh "~/Projects/neoshell/bin/nsh windowinfo toggle"; }
     Print hotkey-overlay-title="Screenshot region" { spawn-sh "~/Projects/neoshell/bin/nsh screenshot region"; }
