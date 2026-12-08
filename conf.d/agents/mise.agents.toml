@@ -15,8 +15,7 @@
     lazy    = true
 
   [tools.opencode]
-    version      = "latest"
-    allow_builds = ["@opencode/cli"]
+    version = "latest"
 
   [tools."npm:@caveman-ai/cli"]
     version     = "latest"
