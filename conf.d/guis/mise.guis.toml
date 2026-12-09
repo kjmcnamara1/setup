@@ -10,7 +10,7 @@
   playerctl             = "latest"
   baobab                = "latest"
   evince                = "latest"
-  localsend-bin         = "latest"
+  localsend             = "latest"
   "aur:zed-preview-bin" = "latest"
   # visual-studio-code-bin = "latest"
   # Omarchy apps ([omarchy] repo, see arch/mise.yay.toml). folio ships
