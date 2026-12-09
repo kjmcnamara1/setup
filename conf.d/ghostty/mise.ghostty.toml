@@ -1,0 +1,5 @@
+[bootstrap.packages]
+  ghostty = "latest"
+
+[dotfiles]
+  "~/.config/ghostty/config" = "files/config"
