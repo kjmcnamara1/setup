@@ -22,6 +22,7 @@ env_conf_d = true
     "tuios",
     "hyprland",
     "guis",
+    "gtk",
   ]
   muse = [
     "keyboard",
@@ -46,6 +47,7 @@ env_conf_d = true
     "bluetooth",
     "bottom",
     "guis",
+    "gtk",
     "yazi",
     "wezterm",
     "niri",
