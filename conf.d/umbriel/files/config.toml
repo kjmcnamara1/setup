@@ -234,7 +234,8 @@
   "Mod+Alt+Space"   = "spawn ~/Projects/neoshell/bin/nsh launcher mode windows"
   "Mod+Minus"       = "spawn ~/Projects/neoshell/bin/nsh launcher mode power"
   "Mod+Delete"      = "spawn ~/Projects/neoshell/bin/nsh launcher mode power"
-  "Mod+Shift+Slash" = "cheatsheet-toggle"                                       # nsh's keys mode reads niri binds
+  "Mod+Slash"       = "cheatsheet-toggle"
+  "Mod+Shift+Slash" = "spawn ~/Projects/neoshell/bin/nsh launcher mode keys"
   "Mod+V"           = "spawn ~/Projects/neoshell/bin/nsh clipboard toggle"
 
   # Session control
