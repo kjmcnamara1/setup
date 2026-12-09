@@ -15,6 +15,9 @@
 [weather]
   units = "imperial"
 
+[theme]
+  apply = ["gtk3", "gtk4", "qt5", "qt6"]
+
 [launcher]
   # Absolute path: ~/.local/bin isn't on the neoshell unit's PATH. The script picks $TERMINAL.
   terminal = ["/home/kjm/.local/bin/terminal", "-e"]

@@ -6,8 +6,9 @@
   autostart = ["systemctl --user start dev.mise.neoshell.service"]
 
 [environment]
-  TERMINAL      = "ghostty"
-  GTK_IM_MODULE = "simple"
+  TERMINAL             = "ghostty"
+  GTK_IM_MODULE        = "simple"
+  QT_QPA_PLATFORMTHEME = "qt6ct"
 
 # ------------------------------------------------------------------------------
 # Input
@@ -149,16 +150,10 @@
 # samples the real scene instead of the cached wallpaper (GPU cost every frame).
 # Fades on focus change via [animation.windows_opacity].
 [[window_rule]]
-  match.is_focused = false
-  opacity          = 0.9
-  blur             = true
-  blur_optimized   = false
-
-# Ghostty (GTK 4) sends an empty ext_background_effect_v1 region when its own
-# background-blur is off, which disables blur even under the rule above.
-# Ignore its requests so umbriel's rules decide.
-[[window_rule]]
-  match.app_id         = '^com\.mitchellh\.ghostty$'
+  match.is_focused     = false
+  opacity              = 0.9
+  blur                 = true
+  blur_optimized       = false
   blur_client_requests = false
 
 [[window_rule]]
