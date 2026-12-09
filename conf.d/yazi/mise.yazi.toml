@@ -22,3 +22,6 @@
 [tasks.yazi-upgrade]
   description = "Upgrade yazi plugins and flavors"
   run         = " ya pkg upgrade &> /dev/null || exit 1"
+
+[[tasks.bootstrap.depends]]
+  task = "yazi-upgrade"
