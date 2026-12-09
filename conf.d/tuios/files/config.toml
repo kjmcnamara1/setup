@@ -119,3 +119,6 @@
     type        = "popup"
     command     = 'dir=$(git worktree list --porcelain | sed -n "s/^worktree //p" | fzf) && tuios switch-session --create --cwd "$dir" "$(basename "$dir")"'
     description = "Open an existing worktree"
+
+[notifications.agent]
+notify = false

@@ -26,8 +26,8 @@
 [bootstrap.hooks.post-packages]
   description = "neoshell: greeter install (greetd command, /etc/pam.d/neoshell), greeter theme sync"
   run = [
-    # Idempotent; backs up what it replaces; `sudo /usr/share/neoshell/greeter/install.sh --rollback` undoes the greetd swap.
-    "sudo /usr/share/neoshell/greeter/install.sh",
+    # Idempotent; backs up what it replaces; `nsh greeter install --rollback` undoes the greetd swap.
+    "nsh greeter install",
     # Theme, wallpaper, keys and monitor layout -> /var/lib/neoshell-greeter (re-run after changing any of them).
     "nsh greeter sync",
   ]
