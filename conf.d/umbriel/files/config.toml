@@ -227,7 +227,7 @@
   # Launcher
   "Mod+Space"       = "spawn nsh launcher toggle"
   "Mod+Alt+Space"   = "spawn nsh launcher mode windows"
-  "Mod+Minus"       = "spawn nsh launcher mode power"
+  "Mod+Minus"       = "spawn nsh powermenu toggle"
   "Mod+Delete"      = "spawn nsh launcher mode power"
   "Mod+Slash"       = "cheatsheet-toggle"
   "Mod+Shift+Slash" = "spawn nsh launcher mode keys"
