@@ -17,6 +17,7 @@ env_conf_d = true
     "yazi",
     # "niri",
     "umbriel",
+    "neoshell",
     "fish",
     "tuios",
     "hyprland",
@@ -48,6 +49,7 @@ env_conf_d = true
     "yazi",
     "wezterm",
     "niri",
+    "neoshell",
     "tuios",
   ]
   bee = [

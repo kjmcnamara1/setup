@@ -1,69 +1,17 @@
-# niri + neoshell (https://github.com/kjmcnamara1/neoshell). Used on angel and arch-vm.
-# DMS is not started under niri; it stays for Hyprland only (conf.d/hyprland). On a
-# host that ran DMS under niri, once: `systemctl --user disable dms` and
-# `rm ~/.config/systemd/user/niri.service.wants/dms.service`.
-# After `mise bs`: reboot (or `sudo systemctl restart greetd`) and log in with the
-# neoshell greeter; pick the "Niri" session.
+# niri. The shell is neoshell (conf.d/neoshell): enable both modules. DMS is not started under niri; it stays for Hyprland only
+# (conf.d/hyprland). On a host that ran DMS under niri, once:
+# `systemctl --user disable dms` and `rm ~/.config/systemd/user/niri.service.wants/dms.service`.
+# Pick the "Niri" session in the neoshell greeter.
 
 [bootstrap.packages]
   niri                     = "latest"
-  quickshell               = "latest"
   xdg-desktop-portal-gnome = "latest" # niri's recommended portal (screencast, file pickers)
   xwayland-satellite       = "latest" # X11 apps under niri
-  polkit                   = "latest" # neoshell's polkit agent talks to polkitd
-  # neoshell runtime (system side; cliphist/satty come from the repo's mise.toml)
-  wlsunset             = "latest" # screen temperature
-  grim                 = "latest" # screenshots
-  wl-clipboard         = "latest"
-  wtype                = "latest" # clipboard paste
-  libqalculate         = "latest" # launcher calculator (qalc)
-  fd                   = "latest" # launcher file search
-  tesseract            = "latest" # screenshot OCR
-  tesseract-data-eng   = "latest"
-  zbar                 = "latest" # screenshot QR
-  matugen              = "latest" # colours from wallpaper
-  jq                   = "latest"
-  playerctl            = "latest" # media keys
-  ghostty              = "latest" # $TERMINAL
-  libnotify            = "latest" # notify-send (scripts)
-  python               = "latest" # scripts/niri-gamemode
-  "aur:nordzy-cursors" = "latest"
-  "aur:tensaku-bin"    = "latest" # screenshot editor
-  imv                  = "latest" # screenshot viewer
-  greetd               = "latest" # login manager that runs the neoshell greeter
-
-[bootstrap.repos."~/Projects/neoshell"]
-  url = "https://github.com/kjmcnamara1/neoshell"
-
-[bootstrap.hooks.post-repos]
-  description = "neoshell: mise tools, greeter install (greetd command, /etc/pam.d/neoshell), greeter theme sync"
-  run = [
-    "mise trust ~/Projects/neoshell/mise.toml",
-    "mise install -C ~/Projects/neoshell",
-    # Idempotent; backs up what it replaces; `sudo ~/Projects/neoshell/greeter/install.sh --rollback` undoes the greetd swap.
-    "sudo ~/Projects/neoshell/greeter/install.sh",
-    # Theme, wallpaper, keys and monitor layout -> /var/lib/neoshell-greeter (re-run after changing any of them).
-    "~/Projects/neoshell/bin/nsh greeter sync",
-  ]
-
-# Start greetd at boot. state "unchanged": a re-run of `mise bs` never restarts it
-# (that would end the logged-in session); the new greeter shows at next boot.
-[bootstrap.services.greetd]
-  state   = "unchanged"
-  enabled = true
+  playerctl                = "latest" # media keys
+  ghostty                  = "latest" # $TERMINAL
+  libnotify                = "latest" # notify-send (scripts)
+  python                   = "latest" # scripts/niri-gamemode
+  "aur:nordzy-cursors"     = "latest"
 
 [dotfiles]
-  "~/.config/niri"                 = "files/niri"
-  "~/.config/neoshell/config.toml" = { source = "files/neoshell/config.toml.tera", mode = "template" }
-
-# Started with the niri session (niri-session activates graphical-session.target).
-[bootstrap.linux.systemd.units.neoshell]
-  description = "neoshell (quickshell desktop shell for niri)"
-  part_of     = ["graphical-session.target"]
-  after       = ["graphical-session.target"]
-  exec_start  = "/usr/bin/mise exec -C %h/Projects/neoshell -- qs -p %h/Projects/neoshell/shell/shell.qml -n"
-  environment = { QS_ICON_THEME = "Papirus" }                                                                 # app/tray icons; quickshell reads it at startup
-  restart     = "on-failure"
-  restart_sec = "1"
-  wanted_by   = ["niri.service"]
-  start       = true                                                                                          # no Wayland session during bootstrap
+  "~/.config/niri" = "files"

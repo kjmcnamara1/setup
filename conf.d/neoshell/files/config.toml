@@ -1,4 +1,3 @@
-# neoshell (mise niri module), rendered per host by mise. Edit config.toml.tera.
 # All options: ~/Projects/neoshell/shell/config/defaults.toml
 
 [modules.notifications]
@@ -17,16 +16,13 @@
   units = "imperial"
 
 [launcher]
-  terminal = ["ghostty", "-e"]
+  # Absolute path: ~/.local/bin isn't on the neoshell unit's PATH. The script picks $TERMINAL.
+  terminal = ["/home/kjm/.local/bin/terminal", "-e"]
 
 [updates]
-  # Own app-id so niri floats it under the bar like a popup (niri config.kdl).
-  terminal = [
-    "ghostty",
-    "--class=nsh.updates",
-    "--gtk-single-instance=false",
-    "-e",
-  ]
+  # Own app-id so the compositor floats it under the bar like a popup (niri/umbriel window rules).
+  # The script adds --gtk-single-instance=false itself when it's ghostty.
+  terminal = ["/home/kjm/.local/bin/terminal", "--class=nsh.updates", "-e"]
 
 [bar]
   calendarWeekNumbers = true
@@ -38,5 +34,3 @@
 
 [gamma]
   nightTemp = 3500
-[wallpaper]
-  default = "~/Pictures/walls/mountains-alpine_valley_lake_with_sunbeams [3360x2100].jpg"

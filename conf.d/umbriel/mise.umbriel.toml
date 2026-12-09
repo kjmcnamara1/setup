@@ -10,8 +10,7 @@
 #     debug honor-xdg-activation-with-invalid-serial (closest: general.focus_on_activate)
 # neoshell detects umbriel (no $NIRI_SOCKET) and drives it through `umbriel subscribe/msg`.
 # Monitor profiles (`nsh outputs`) write files/neoshell/outputs.toml, included by config.toml.
-# The neoshell unit, packages and config.toml still come from the niri module: keep
-# the niri module's files around (or move those blocks here) if it stays disabled.
+# The neoshell unit, packages, greeter and config.toml come from conf.d/neoshell: enable both.
 
 [bootstrap.packages]
   umbriel                    = "latest"
