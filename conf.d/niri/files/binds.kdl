@@ -16,47 +16,47 @@ binds {
     Mod+Alt+G hotkey-overlay-title="Toggle Game Mode" { spawn-sh "~/.config/niri/scripts/niri-gamemode"; }
 
     // Launcher
-    Mod+Space hotkey-overlay-title="Launcher" { spawn-sh "~/Projects/neoshell/bin/nsh launcher toggle"; }
-    Mod+Alt+Space hotkey-overlay-title="Launcher: windows" { spawn-sh "~/Projects/neoshell/bin/nsh launcher mode windows"; }
-    Mod+Minus hotkey-overlay-title="Power menu" { spawn-sh "~/Projects/neoshell/bin/nsh launcher mode power"; }
-    Mod+Delete hotkey-overlay-title="Power menu" { spawn-sh "~/Projects/neoshell/bin/nsh launcher mode power"; }
-    Mod+Shift+Slash hotkey-overlay-title="Keybinds" { spawn-sh "~/Projects/neoshell/bin/nsh launcher mode keys"; }
-    Mod+V hotkey-overlay-title="Clipboard" { spawn-sh "~/Projects/neoshell/bin/nsh clipboard toggle"; }
+    Mod+Space hotkey-overlay-title="Launcher" { spawn-sh "nsh launcher toggle"; }
+    Mod+Alt+Space hotkey-overlay-title="Launcher: windows" { spawn-sh "nsh launcher mode windows"; }
+    Mod+Minus hotkey-overlay-title="Power menu" { spawn-sh "nsh launcher mode power"; }
+    Mod+Delete hotkey-overlay-title="Power menu" { spawn-sh "nsh launcher mode power"; }
+    Mod+Shift+Slash hotkey-overlay-title="Keybinds" { spawn-sh "nsh launcher mode keys"; }
+    Mod+V hotkey-overlay-title="Clipboard" { spawn-sh "nsh clipboard toggle"; }
 
     // Session control
-    Mod+Alt+L hotkey-overlay-title="Lock" { spawn-sh "~/Projects/neoshell/bin/nsh lock lock"; }
+    Mod+Alt+L hotkey-overlay-title="Lock" { spawn-sh "nsh lock lock"; }
     Mod+Ctrl+Backspace { quit skip-confirmation=true; }
 
     // Neoshell popups/controls
-    Mod+Alt+C hotkey-overlay-title="Colour picker" { spawn-sh "~/Projects/neoshell/bin/nsh colorpicker pick hex"; }
-    Mod+P hotkey-overlay-title="Monitor profiles" { spawn-sh "~/Projects/neoshell/bin/nsh outputs toggle"; }
-    Mod+Shift+P hotkey-overlay-title="Next monitor profile" { spawn-sh "~/Projects/neoshell/bin/nsh outputs cycle"; }
-    Mod+Alt+Ctrl+B hotkey-overlay-title="Bar: toggle" { spawn-sh "~/Projects/neoshell/bin/nsh bar toggle"; }
-    Mod+Ctrl+I hotkey-overlay-title="Toggle idle inhibit" { spawn-sh "~/Projects/neoshell/bin/nsh idle toggleInhibit"; }
-    Mod+Ctrl+G hotkey-overlay-title="Toggle night light" { spawn-sh "~/Projects/neoshell/bin/nsh gamma toggle"; }
-    Mod+Ctrl+Shift+G hotkey-overlay-title="Bar: Gamma" { spawn-sh "~/Projects/neoshell/bin/nsh bar popup nightlight"; }
+    Mod+Alt+C hotkey-overlay-title="Colour picker" { spawn-sh "nsh colorpicker pick hex"; }
+    Mod+P hotkey-overlay-title="Monitor profiles" { spawn-sh "nsh outputs toggle"; }
+    Mod+Shift+P hotkey-overlay-title="Next monitor profile" { spawn-sh "nsh outputs cycle"; }
+    Mod+Alt+Ctrl+B hotkey-overlay-title="Bar: toggle" { spawn-sh "nsh bar toggle"; }
+    Mod+Ctrl+I hotkey-overlay-title="Toggle idle inhibit" { spawn-sh "nsh idle toggleInhibit"; }
+    Mod+Ctrl+G hotkey-overlay-title="Toggle night light" { spawn-sh "nsh gamma toggle"; }
+    Mod+Ctrl+Shift+G hotkey-overlay-title="Bar: Gamma" { spawn-sh "nsh bar popup nightlight"; }
 
-    Mod+O hotkey-overlay-title="Bar: Calendar" { spawn-sh "~/Projects/neoshell/bin/nsh bar popup clock"; }
-    Mod+W hotkey-overlay-title="Bar: Weather" { spawn-sh "~/Projects/neoshell/bin/nsh bar popup weather"; }
-    Mod+Ctrl+U hotkey-overlay-title="Bar: Updates" { spawn-sh "~/Projects/neoshell/bin/nsh bar popup updates"; }
-    Mod+M hotkey-overlay-title="Bar: Media" { spawn-sh "~/Projects/neoshell/bin/nsh bar popup media"; }
-    Mod+Shift+W hotkey-overlay-title="Bar: Wallpaper carousel" { spawn-sh "~/Projects/neoshell/bin/nsh wallpaper toggleCarousel"; }
-    Mod+Ctrl+S hotkey-overlay-title="Bar: Sound" { spawn-sh "~/Projects/neoshell/bin/nsh bar popup audio"; }
-    Mod+Ctrl+B hotkey-overlay-title="Bar: Bluetooth" { spawn-sh "~/Projects/neoshell/bin/nsh bar popup bluetooth"; }
-    Mod+Ctrl+W hotkey-overlay-title="Bar: Network" { spawn-sh "~/Projects/neoshell/bin/nsh bar popup network"; }
-    Mod+Ctrl+T hotkey-overlay-title="Bar: Tailscale" { spawn-sh "~/Projects/neoshell/bin/nsh bar popup tailscale"; }
-    Mod+Ctrl+V hotkey-overlay-title="Bar: VPN" { spawn-sh "~/Projects/neoshell/bin/nsh bar popup vpn"; }
-    Mod+Ctrl+R hotkey-overlay-title="Bar: RAM" { spawn-sh "~/Projects/neoshell/bin/nsh bar popup mem"; }
-    Mod+Ctrl+C hotkey-overlay-title="Bar: CPU" { spawn-sh "~/Projects/neoshell/bin/nsh bar popup cpu"; }
-    Mod+Ctrl+A hotkey-overlay-title="Bar: Agents" { spawn-sh "~/Projects/neoshell/bin/nsh bar popup ai"; }
-    Mod+Ctrl+P hotkey-overlay-title="Bar: Power" { spawn-sh "~/Projects/neoshell/bin/nsh bar popup battery"; }
+    Mod+O hotkey-overlay-title="Bar: Calendar" { spawn-sh "nsh bar popup clock"; }
+    Mod+W hotkey-overlay-title="Bar: Weather" { spawn-sh "nsh bar popup weather"; }
+    Mod+Ctrl+U hotkey-overlay-title="Bar: Updates" { spawn-sh "nsh bar popup updates"; }
+    Mod+M hotkey-overlay-title="Bar: Media" { spawn-sh "nsh bar popup media"; }
+    Mod+Shift+W hotkey-overlay-title="Bar: Wallpaper carousel" { spawn-sh "nsh wallpaper toggleCarousel"; }
+    Mod+Ctrl+S hotkey-overlay-title="Bar: Sound" { spawn-sh "nsh bar popup audio"; }
+    Mod+Ctrl+B hotkey-overlay-title="Bar: Bluetooth" { spawn-sh "nsh bar popup bluetooth"; }
+    Mod+Ctrl+W hotkey-overlay-title="Bar: Network" { spawn-sh "nsh bar popup network"; }
+    Mod+Ctrl+T hotkey-overlay-title="Bar: Tailscale" { spawn-sh "nsh bar popup tailscale"; }
+    Mod+Ctrl+V hotkey-overlay-title="Bar: VPN" { spawn-sh "nsh bar popup vpn"; }
+    Mod+Ctrl+R hotkey-overlay-title="Bar: RAM" { spawn-sh "nsh bar popup mem"; }
+    Mod+Ctrl+C hotkey-overlay-title="Bar: CPU" { spawn-sh "nsh bar popup cpu"; }
+    Mod+Ctrl+A hotkey-overlay-title="Bar: Agents" { spawn-sh "nsh bar popup ai"; }
+    Mod+Ctrl+P hotkey-overlay-title="Bar: Power" { spawn-sh "nsh bar popup battery"; }
 
-    Mod+Ctrl+Alt+I hotkey-overlay-title="Window info (focused)" { spawn-sh "~/Projects/neoshell/bin/nsh windowinfo toggle"; }
-    Print hotkey-overlay-title="Screenshot region" { spawn-sh "~/Projects/neoshell/bin/nsh screenshot region"; }
+    Mod+Ctrl+Alt+I hotkey-overlay-title="Window info (focused)" { spawn-sh "nsh windowinfo toggle"; }
+    Print hotkey-overlay-title="Screenshot region" { spawn-sh "nsh screenshot region"; }
 
     // Notifications
-    Mod+N hotkey-overlay-title="Dismiss notifications" { spawn-sh "~/Projects/neoshell/bin/nsh notifications dismissAll"; }
-    Mod+Shift+N hotkey-overlay-title="Notification history" { spawn-sh "~/Projects/neoshell/bin/nsh notifications toggleHistory"; }
+    Mod+N hotkey-overlay-title="Dismiss notifications" { spawn-sh "nsh notifications dismissAll"; }
+    Mod+Shift+N hotkey-overlay-title="Notification history" { spawn-sh "nsh notifications toggleHistory"; }
 
     // VMs
     Mod+Alt+W hotkey-overlay-title="Windows VM: Launch" { spawn "~/.local/bin/windows-vm" "launch"; }
@@ -160,21 +160,21 @@ binds {
     Mod+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
 
     // Audio controls
-    XF86AudioLowerVolume allow-when-locked=true { spawn-sh "~/Projects/neoshell/bin/nsh audio down 5"; }
-    XF86AudioMicMute allow-when-locked=true { spawn-sh "~/Projects/neoshell/bin/nsh audio micMute"; }
-    XF86AudioMute allow-when-locked=true { spawn-sh "~/Projects/neoshell/bin/nsh audio mute"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn-sh "nsh audio down 5"; }
+    XF86AudioMicMute allow-when-locked=true { spawn-sh "nsh audio micMute"; }
+    XF86AudioMute allow-when-locked=true { spawn-sh "nsh audio mute"; }
     XF86AudioNext allow-when-locked=true { spawn-sh "playerctl next"; }
     XF86AudioPause allow-when-locked=true { spawn-sh "playerctl play-pause"; }
     XF86AudioPlay allow-when-locked=true { spawn-sh "playerctl play-pause"; }
     XF86AudioPrev allow-when-locked=true { spawn-sh "playerctl previous"; }
-    XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "~/Projects/neoshell/bin/nsh audio up 5"; }
-    XF86MonBrightnessDown allow-when-locked=true { spawn-sh "~/Projects/neoshell/bin/nsh brightness down 5"; }
-    XF86MonBrightnessUp allow-when-locked=true { spawn-sh "~/Projects/neoshell/bin/nsh brightness up 5"; }
+    XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "nsh audio up 5"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn-sh "nsh brightness down 5"; }
+    XF86MonBrightnessUp allow-when-locked=true { spawn-sh "nsh brightness up 5"; }
 
-    Alt+XF86AudioLowerVolume allow-when-locked=true { spawn-sh "~/Projects/neoshell/bin/nsh audio down 1"; }
-    Alt+XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "~/Projects/neoshell/bin/nsh audio up 1"; }
-    Alt+XF86MonBrightnessDown allow-when-locked=true { spawn-sh "~/Projects/neoshell/bin/nsh brightness down 1"; }
-    Alt+XF86MonBrightnessUp allow-when-locked=true { spawn-sh "~/Projects/neoshell/bin/nsh brightness up 1"; }
+    Alt+XF86AudioLowerVolume allow-when-locked=true { spawn-sh "nsh audio down 1"; }
+    Alt+XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "nsh audio up 1"; }
+    Alt+XF86MonBrightnessDown allow-when-locked=true { spawn-sh "nsh brightness down 1"; }
+    Alt+XF86MonBrightnessUp allow-when-locked=true { spawn-sh "nsh brightness up 1"; }
     Ctrl+XF86AudioLowerVolume allow-when-locked=true { spawn-sh "playerctl volume 0.05-"; }
     Ctrl+XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "playerctl volume 0.05+"; }
 

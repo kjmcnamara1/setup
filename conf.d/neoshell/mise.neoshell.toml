@@ -3,9 +3,11 @@
 # `sudo systemctl restart greetd`) and log in with the neoshell greeter.
 
 [bootstrap.packages]
-  quickshell = "latest"
-  polkit     = "latest" # neoshell's polkit agent talks to polkitd
-  # neoshell runtime (system side; cliphist/satty come from the repo's mise.toml)
+  "aur:neoshell" = "latest" # /usr/share/neoshell, /usr/bin/nsh; pulls quickshell, python, the Nerd Font
+  polkit         = "latest" # neoshell's polkit agent talks to polkitd
+  # neoshell optdepends (`nsh doctor` lists them all)
+  cliphist           = "latest" # clipboard history
+  satty              = "latest" # screenshot editor (neoshell default)
   wlsunset           = "latest" # screen temperature
   grim               = "latest" # screenshots
   wl-clipboard       = "latest"
@@ -21,18 +23,13 @@
   imv                = "latest" # screenshot viewer
   greetd             = "latest" # login manager that runs the neoshell greeter
 
-[bootstrap.repos."~/Projects/neoshell"]
-  url = "https://github.com/kjmcnamara1/neoshell"
-
-[bootstrap.hooks.post-repos]
-  description = "neoshell: mise tools, greeter install (greetd command, /etc/pam.d/neoshell), greeter theme sync"
+[bootstrap.hooks.post-packages]
+  description = "neoshell: greeter install (greetd command, /etc/pam.d/neoshell), greeter theme sync"
   run = [
-    "mise trust ~/Projects/neoshell/mise.toml",
-    "mise install -C ~/Projects/neoshell",
-    # Idempotent; backs up what it replaces; `sudo ~/Projects/neoshell/greeter/install.sh --rollback` undoes the greetd swap.
-    "sudo ~/Projects/neoshell/greeter/install.sh",
+    # Idempotent; backs up what it replaces; `sudo /usr/share/neoshell/greeter/install.sh --rollback` undoes the greetd swap.
+    "sudo /usr/share/neoshell/greeter/install.sh",
     # Theme, wallpaper, keys and monitor layout -> /var/lib/neoshell-greeter (re-run after changing any of them).
-    "~/Projects/neoshell/bin/nsh greeter sync",
+    "nsh greeter sync",
   ]
 
 # Start greetd at boot. state "unchanged": a re-run of `mise bs` never restarts it
@@ -50,7 +47,7 @@
   description = "neoshell (quickshell desktop shell)"
   part_of     = ["graphical-session.target"]
   after       = ["graphical-session.target"]
-  exec_start  = "/usr/bin/mise exec -C %h/Projects/neoshell -- qs -p %h/Projects/neoshell/shell/shell.qml -n"
+  exec_start  = "/usr/bin/qs -p /usr/share/neoshell/shell/shell.qml -n"
   environment = { QS_ICON_THEME = "Papirus" }                                                                 # app/tray icons; quickshell reads it at startup
   restart     = "on-failure"
   restart_sec = "1"

@@ -129,7 +129,7 @@
   curve = "spring:0.85,800"
 
 # ------------------------------------------------------------------------------
-# Layer rules (~/Projects/neoshell/niri/layer-rules.kdl)
+# Layer rules (/usr/share/neoshell/niri/layer-rules.kdl)
 # ------------------------------------------------------------------------------
 # niri `xray false`: blur the live content behind neoshell surfaces, not just the wallpaper.
 [[layer_rule]]
@@ -230,48 +230,48 @@
   "Mod+Ctrl+Period" = "spawn ~/.local/bin/terminal --class=niri.transcode -e ~/.config/niri/scripts/transcode"
 
   # Launcher
-  "Mod+Space"       = "spawn ~/Projects/neoshell/bin/nsh launcher toggle"
-  "Mod+Alt+Space"   = "spawn ~/Projects/neoshell/bin/nsh launcher mode windows"
-  "Mod+Minus"       = "spawn ~/Projects/neoshell/bin/nsh launcher mode power"
-  "Mod+Delete"      = "spawn ~/Projects/neoshell/bin/nsh launcher mode power"
+  "Mod+Space"       = "spawn nsh launcher toggle"
+  "Mod+Alt+Space"   = "spawn nsh launcher mode windows"
+  "Mod+Minus"       = "spawn nsh launcher mode power"
+  "Mod+Delete"      = "spawn nsh launcher mode power"
   "Mod+Slash"       = "cheatsheet-toggle"
-  "Mod+Shift+Slash" = "spawn ~/Projects/neoshell/bin/nsh launcher mode keys"
-  "Mod+V"           = "spawn ~/Projects/neoshell/bin/nsh clipboard toggle"
+  "Mod+Shift+Slash" = "spawn nsh launcher mode keys"
+  "Mod+V"           = "spawn nsh clipboard toggle"
 
   # Session control
-  "Mod+Alt+L"          = "spawn ~/Projects/neoshell/bin/nsh lock lock"
+  "Mod+Alt+L"          = "spawn nsh lock lock"
   "Mod+Ctrl+Backspace" = "session-quit skip-confirmation"
 
   # Neoshell popups/controls
-  "Mod+Alt+C"        = "spawn ~/Projects/neoshell/bin/nsh colorpicker pick hex"
-  "Mod+P"            = "spawn ~/Projects/neoshell/bin/nsh outputs toggle"
-  "Mod+Shift+P"      = "spawn ~/Projects/neoshell/bin/nsh outputs cycle"
-  "Mod+Alt+Ctrl+B"   = "spawn ~/Projects/neoshell/bin/nsh bar toggle"
-  "Mod+Ctrl+I"       = "spawn ~/Projects/neoshell/bin/nsh idle toggleInhibit"
-  "Mod+Ctrl+G"       = "spawn ~/Projects/neoshell/bin/nsh gamma toggle"
-  "Mod+Ctrl+Shift+G" = "spawn ~/Projects/neoshell/bin/nsh bar popup nightlight"
+  "Mod+Alt+C"        = "spawn nsh colorpicker pick hex"
+  "Mod+P"            = "spawn nsh outputs toggle"
+  "Mod+Shift+P"      = "spawn nsh outputs cycle"
+  "Mod+Alt+Ctrl+B"   = "spawn nsh bar toggle"
+  "Mod+Ctrl+I"       = "spawn nsh idle toggleInhibit"
+  "Mod+Ctrl+G"       = "spawn nsh gamma toggle"
+  "Mod+Ctrl+Shift+G" = "spawn nsh bar popup nightlight"
 
-  "Mod+O"       = "spawn ~/Projects/neoshell/bin/nsh bar popup clock"
-  "Mod+W"       = "spawn ~/Projects/neoshell/bin/nsh bar popup weather"
-  "Mod+Ctrl+U"  = "spawn ~/Projects/neoshell/bin/nsh bar popup updates"
-  "Mod+M"       = "spawn ~/Projects/neoshell/bin/nsh bar popup media"
-  "Mod+Shift+W" = "spawn ~/Projects/neoshell/bin/nsh wallpaper toggleCarousel"
-  "Mod+Ctrl+S"  = "spawn ~/Projects/neoshell/bin/nsh bar popup audio"
-  "Mod+Ctrl+B"  = "spawn ~/Projects/neoshell/bin/nsh bar popup bluetooth"
-  "Mod+Ctrl+W"  = "spawn ~/Projects/neoshell/bin/nsh bar popup network"
-  "Mod+Ctrl+T"  = "spawn ~/Projects/neoshell/bin/nsh bar popup tailscale"
-  "Mod+Ctrl+V"  = "spawn ~/Projects/neoshell/bin/nsh bar popup vpn"
-  "Mod+Ctrl+R"  = "spawn ~/Projects/neoshell/bin/nsh bar popup mem"
-  "Mod+Ctrl+C"  = "spawn ~/Projects/neoshell/bin/nsh bar popup cpu"
-  "Mod+Ctrl+A"  = "spawn ~/Projects/neoshell/bin/nsh bar popup ai"
-  "Mod+Ctrl+P"  = "spawn ~/Projects/neoshell/bin/nsh bar popup battery"
+  "Mod+O"       = "spawn nsh bar popup clock"
+  "Mod+W"       = "spawn nsh bar popup weather"
+  "Mod+Ctrl+U"  = "spawn nsh bar popup updates"
+  "Mod+M"       = "spawn nsh bar popup media"
+  "Mod+Shift+W" = "spawn nsh wallpaper toggleCarousel"
+  "Mod+Ctrl+S"  = "spawn nsh bar popup audio"
+  "Mod+Ctrl+B"  = "spawn nsh bar popup bluetooth"
+  "Mod+Ctrl+W"  = "spawn nsh bar popup network"
+  "Mod+Ctrl+T"  = "spawn nsh bar popup tailscale"
+  "Mod+Ctrl+V"  = "spawn nsh bar popup vpn"
+  "Mod+Ctrl+R"  = "spawn nsh bar popup mem"
+  "Mod+Ctrl+C"  = "spawn nsh bar popup cpu"
+  "Mod+Ctrl+A"  = "spawn nsh bar popup ai"
+  "Mod+Ctrl+P"  = "spawn nsh bar popup battery"
 
-  "Mod+Ctrl+Alt+I" = "spawn ~/Projects/neoshell/bin/nsh windowinfo toggle"
-  "Print"          = "spawn ~/Projects/neoshell/bin/nsh screenshot region"
+  "Mod+Ctrl+Alt+I" = "spawn nsh windowinfo toggle"
+  "Print"          = "spawn nsh screenshot region"
 
   # Notifications
-  "Mod+N"       = "spawn ~/Projects/neoshell/bin/nsh notifications dismissAll"
-  "Mod+Shift+N" = "spawn ~/Projects/neoshell/bin/nsh notifications toggleHistory"
+  "Mod+N"       = "spawn nsh notifications dismissAll"
+  "Mod+Shift+N" = "spawn nsh notifications toggleHistory"
 
   # VMs
   "Mod+Alt+W" = "spawn ~/.local/bin/windows-vm launch"
@@ -371,20 +371,20 @@
   "Mod+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
 
   # Audio / brightness
-  "XF86AudioLowerVolume"  = { action = "spawn ~/Projects/neoshell/bin/nsh audio down 5", allow_when_locked = true }
-  "XF86AudioRaiseVolume"  = { action = "spawn ~/Projects/neoshell/bin/nsh audio up 5", allow_when_locked = true }
-  "XF86AudioMicMute"      = { action = "spawn ~/Projects/neoshell/bin/nsh audio micMute", allow_when_locked = true }
-  "XF86AudioMute"         = { action = "spawn ~/Projects/neoshell/bin/nsh audio mute", allow_when_locked = true }
+  "XF86AudioLowerVolume"  = { action = "spawn nsh audio down 5", allow_when_locked = true }
+  "XF86AudioRaiseVolume"  = { action = "spawn nsh audio up 5", allow_when_locked = true }
+  "XF86AudioMicMute"      = { action = "spawn nsh audio micMute", allow_when_locked = true }
+  "XF86AudioMute"         = { action = "spawn nsh audio mute", allow_when_locked = true }
   "XF86AudioNext"         = { action = "spawn playerctl next", allow_when_locked = true }
   "XF86AudioPause"        = { action = "spawn playerctl play-pause", allow_when_locked = true }
   "XF86AudioPlay"         = { action = "spawn playerctl play-pause", allow_when_locked = true }
   "XF86AudioPrev"         = { action = "spawn playerctl previous", allow_when_locked = true }
-  "XF86MonBrightnessDown" = { action = "spawn ~/Projects/neoshell/bin/nsh brightness down 5", allow_when_locked = true }
-  "XF86MonBrightnessUp"   = { action = "spawn ~/Projects/neoshell/bin/nsh brightness up 5", allow_when_locked = true }
+  "XF86MonBrightnessDown" = { action = "spawn nsh brightness down 5", allow_when_locked = true }
+  "XF86MonBrightnessUp"   = { action = "spawn nsh brightness up 5", allow_when_locked = true }
 
-  "Alt+XF86AudioLowerVolume"  = { action = "spawn ~/Projects/neoshell/bin/nsh audio down 1", allow_when_locked = true }
-  "Alt+XF86AudioRaiseVolume"  = { action = "spawn ~/Projects/neoshell/bin/nsh audio up 1", allow_when_locked = true }
-  "Alt+XF86MonBrightnessDown" = { action = "spawn ~/Projects/neoshell/bin/nsh brightness down 1", allow_when_locked = true }
-  "Alt+XF86MonBrightnessUp"   = { action = "spawn ~/Projects/neoshell/bin/nsh brightness up 1", allow_when_locked = true }
+  "Alt+XF86AudioLowerVolume"  = { action = "spawn nsh audio down 1", allow_when_locked = true }
+  "Alt+XF86AudioRaiseVolume"  = { action = "spawn nsh audio up 1", allow_when_locked = true }
+  "Alt+XF86MonBrightnessDown" = { action = "spawn nsh brightness down 1", allow_when_locked = true }
+  "Alt+XF86MonBrightnessUp"   = { action = "spawn nsh brightness up 1", allow_when_locked = true }
   "Ctrl+XF86AudioLowerVolume" = { action = "spawn playerctl volume 0.05-", allow_when_locked = true }
   "Ctrl+XF86AudioRaiseVolume" = { action = "spawn playerctl volume 0.05+", allow_when_locked = true }

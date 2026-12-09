@@ -1,7 +1,7 @@
 {
   "statusLine": {
     "type": "command",
-    "command": "sh ~/Projects/neoshell/helpers/aiquotas/antigravity-statusline.sh",
+    "command": "sh /usr/share/neoshell/helpers/aiquotas/antigravity-statusline.sh",
     "stack_with_default": true,
     "enabled": true
   }

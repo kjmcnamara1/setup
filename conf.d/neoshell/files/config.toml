@@ -1,4 +1,4 @@
-# All options: ~/Projects/neoshell/shell/config/defaults.toml
+# All options: /usr/share/neoshell/shell/config/defaults.toml
 
 [modules.notifications]
   enabled = true

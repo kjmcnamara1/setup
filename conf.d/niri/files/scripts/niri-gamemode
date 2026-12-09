@@ -15,7 +15,7 @@
 set -euo pipefail
 
 rules="$HOME/.config/niri/gamemode.kdl"
-nsh="$HOME/Projects/neoshell/bin/nsh"
+nsh=/usr/bin/nsh
 
 if grep -qs '^// gamemode on$' "$rules"; then
   printf '// gamemode off\n' >"$rules"

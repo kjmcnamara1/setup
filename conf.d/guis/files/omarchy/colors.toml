@@ -1,5 +1,5 @@
 # Omarchy theme colours from neoshell's onenord theme
-# (~/Projects/neoshell/themes/onenord/theme.toml, ANSI slots as in its ghostty
+# (/usr/share/neoshell/themes/onenord/theme.toml, ANSI slots as in its ghostty
 # template). folio and plain read accent/background/foreground; omaview also
 # reads color0-8 and selection_background.
 accent = "#88C0D0"

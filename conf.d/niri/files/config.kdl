@@ -4,7 +4,7 @@
 // https://github.com/YaLTeR/niri/wiki/Configuration:-Introduction
 
 include "binds.kdl"
-include optional=true "~/Projects/neoshell/niri/layer-rules.kdl"
+include optional=true "/usr/share/neoshell/niri/layer-rules.kdl"
 // Monitor layout, rendered by neoshell from [outputs.profiles] (`nsh outputs apply`).
 include optional=true "neoshell/outputs.kdl"
 
