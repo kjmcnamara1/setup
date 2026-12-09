@@ -1,0 +1,389 @@
+[general]
+  mod_key           = "Super"
+  show_cheatsheet   = false   # hotkey-overlay skip-at-startup
+  focus_on_activate = true    # debug honor-xdg-activation-with-invalid-serial
+  # neoshell's systemd unit comes from the niri module (wanted_by niri.service).
+  autostart = ["systemctl --user start dev.mise.neoshell.service"]
+
+[environment]
+  TERMINAL      = "ghostty"
+  GTK_IM_MODULE = "simple"
+
+# ------------------------------------------------------------------------------
+# Input
+# ------------------------------------------------------------------------------
+[input.keyboard]
+  options        = "compose:menu"
+  track_layout   = "global"
+  numlock_toggle = true
+
+[input.mouse]
+  sensitivity = 0.0
+
+[input.touchpad]
+  tap                  = true
+  sensitivity          = 0.0
+  natural_scroll       = true
+  disable_while_typing = true
+  scroll_method        = "two_finger"
+
+[input.focus]
+  follows_mouse            = "sloppy"
+  follows_mouse_max_scroll = 0.0      # max-scroll-amount="0%"
+
+[input.cursor]
+  theme            = "Nordzy-cursors"
+  size             = 24
+  hide_when_typing = true
+
+  # hot-corners off: umbriel's are disabled by default.
+
+# ------------------------------------------------------------------------------
+# Outputs: written by neoshell (`nsh outputs`, monitor profiles) to
+# neoshell/outputs.toml. Identical monitors (the two Acers share a serial) are
+# keyed by connector there.
+# ------------------------------------------------------------------------------
+[include.optional]
+  files = ["neoshell/outputs.toml"]
+
+# ------------------------------------------------------------------------------
+# Layout
+# ------------------------------------------------------------------------------
+[layout]
+  mode           = "scrolling"
+  gap            = 16
+  extent_presets = [0.33, 0.495, 0.66]
+
+  [layout.scrolling]
+    center_focused            = "on_overflow"
+    default_extent_fraction   = 0.495
+    center_on_overview_select = true
+
+# ------------------------------------------------------------------------------
+# Appearance (Nord)
+# ------------------------------------------------------------------------------
+[appearance]
+  prefer_no_csd = true
+  border_width  = 3    # niri focus-ring width (border was off)
+  corner_radius = 12
+
+  [appearance.title_bar]
+    mode = "off"
+
+  [appearance.blur]
+    enabled = true
+    passes  = 2
+    radius  = 15
+
+  [appearance.shadow]
+    enabled  = true
+    softness = 10
+    offset_x = 0
+    offset_y = 5
+
+  [appearance.tab_bar]
+    style         = "indicator"
+    position      = "left"
+    height        = 10
+    tab_gap       = 20
+    corner_radius = 5
+
+[colors]
+  shadow      = "#00000070"
+  insert_hint = "#81a1c180"
+  error       = "#bf616aff"
+
+  [colors.border]
+    focused   = "#88c0d0ff"
+    unfocused = "#4c566aff"
+
+  [colors.tab_bar]
+    active           = "#81a1c1ff"
+    active_unfocused = "#4c566aff"
+    urgent           = "#bf616aff"
+
+  [colors.overview]
+    background_tint = "#2e344066" # niri backdrop-color, translucent so the blurred wallpaper shows
+
+# ------------------------------------------------------------------------------
+# Animation (niri springs -> spring:<damping-ratio>,<stiffness>)
+# ------------------------------------------------------------------------------
+[animation.workspaces]
+  curve = "spring:0.80,523"
+
+[animation.windows_in]
+  duration_ms = 150
+  curve       = "0.16,1,0.3,1" # ease-out-expo
+
+[animation.windows_out]
+  duration_ms = 150
+  curve       = "0.25,0.46,0.45,0.94" # ease-out-quad
+
+[animation.windows_move]
+  curve = "spring:0.75,323" # window-movement (horizontal-view-movement was 0.85,423)
+
+[animation.windows_resize]
+  curve = "spring:0.85,423"
+
+[animation.overview]
+  curve = "spring:0.85,800"
+
+# ------------------------------------------------------------------------------
+# Layer rules (~/Projects/neoshell/niri/layer-rules.kdl)
+# ------------------------------------------------------------------------------
+# niri `xray false`: blur the live content behind neoshell surfaces, not just the wallpaper.
+[[layer_rule]]
+  match.namespace = '^neoshell:'
+  blur_optimized  = false
+
+# niri block-out-from "screencast"; umbriel also hides them from screenshots.
+[[layer_rule]]
+  match.namespace = '^neoshell:(notifications|notification-center)$'
+  block_capture   = true
+
+# ------------------------------------------------------------------------------
+# Window rules
+# ------------------------------------------------------------------------------
+# Inactive windows: translucent with the live windows behind them blurred.
+# Blur only shows through transparency, hence the opacity. blur_optimized = false
+# samples the real scene instead of the cached wallpaper (GPU cost every frame).
+# Fades on focus change via [animation.windows_opacity].
+[[window_rule]]
+  match.is_focused = false
+  opacity          = 0.9
+  blur             = true
+  blur_optimized   = false
+
+# Ghostty (GTK 4) sends an empty ext_background_effect_v1 region when its own
+# background-blur is off, which disables blur even under the rule above.
+# Ignore its requests so umbriel's rules decide.
+[[window_rule]]
+  match.app_id         = '^com\.mitchellh\.ghostty$'
+  blur_client_requests = false
+
+[[window_rule]]
+  match.app_id = [
+    '^gnome-control-center$',
+    '^pavucontrol$',
+    '^nm-connection-editor$',
+  ]
+  default_floating = false
+  default_scrolling_extent = 0.5
+
+[[window_rule]]
+  match.app_id = [
+    '^org\.gnome\.Calculator$',
+    '^gnome-calculator$',
+    '^galculator$',
+    '^blueman-manager$',
+    '^org\.gnome\.Nautilus$',
+    '^xdg-desktop-portal$',
+    '^niri\.active-window-info$',
+    '^TUI\..+\.float$',
+    '^dev\.tensaku\.Tensaku$',
+  ]
+  default_floating = true
+
+[[window_rule]]
+  match.app_id             = '^niri\.transcode$'
+  default_floating         = true
+  default_floating_size_px = { width = 1000, height = 600 }
+
+# neoshell system update ([updates] terminal): a popup just below the bar.
+[[window_rule]]
+  match.app_id             = '^nsh\.updates$'
+  default_floating         = true
+  default_floating_size_px = { width = 1000, height = 600 }
+  default_position         = { x = 0, y = 8, anchor = "top" }
+
+[[window_rule]]
+  match.app_id     = '^steam$'
+  match.title      = '^notificationtoasts_\d+_desktop$'
+  default_position = { x = 10, y = 10, anchor = "bottom_right" }
+  default_focused  = false
+
+[[window_rule]]
+  match.app_id     = 'firefox$'
+  match.title      = '^Picture-in-Picture$'
+  default_floating = true
+
+[[window_rule]]
+  match.app_id     = '^zoom$'
+  default_floating = true
+
+# ------------------------------------------------------------------------------
+# Keybinds (binds.kdl). spawn runs through the shell, so ~ expands.
+# ------------------------------------------------------------------------------
+[keybinds]
+  # Apps
+  "Mod+Return"     = "spawn ~/.local/bin/terminal"
+  "Mod+Alt+Return" = "spawn ~/.local/bin/terminal herdr"
+  "Mod+B"          = "spawn ~/.local/bin/browser-launch"
+  "Mod+Alt+B"      = "spawn ~/.local/bin/browser-launch --private"
+  "Mod+E"          = "spawn tui-launch yazi"
+  "Mod+Alt+E"      = "spawn nautilus --new-window"
+  "Mod+A"          = "spawn gtk-launch ChatGPT.desktop"
+  "Mod+Y"          = "spawn gtk-launch Youtube.desktop"
+
+  "Mod+D"           = "spawn ~/.config/niri/scripts/ytdl-notify"
+  "Mod+Shift+D"     = "spawn notify-send 'Opening URL in MPV:' \"$(wl-paste)\"; mpv \"$(wl-paste)\""
+  "Mod+Ctrl+Period" = "spawn ~/.local/bin/terminal --class=niri.transcode -e ~/.config/niri/scripts/transcode"
+
+  # Launcher
+  "Mod+Space"       = "spawn ~/Projects/neoshell/bin/nsh launcher toggle"
+  "Mod+Alt+Space"   = "spawn ~/Projects/neoshell/bin/nsh launcher mode windows"
+  "Mod+Minus"       = "spawn ~/Projects/neoshell/bin/nsh launcher mode power"
+  "Mod+Delete"      = "spawn ~/Projects/neoshell/bin/nsh launcher mode power"
+  "Mod+Shift+Slash" = "cheatsheet-toggle"                                       # nsh's keys mode reads niri binds
+  "Mod+V"           = "spawn ~/Projects/neoshell/bin/nsh clipboard toggle"
+
+  # Session control
+  "Mod+Alt+L"          = "spawn ~/Projects/neoshell/bin/nsh lock lock"
+  "Mod+Ctrl+Backspace" = "session-quit skip-confirmation"
+
+  # Neoshell popups/controls
+  "Mod+Alt+C"        = "spawn ~/Projects/neoshell/bin/nsh colorpicker pick hex"
+  "Mod+P"            = "spawn ~/Projects/neoshell/bin/nsh outputs toggle"
+  "Mod+Shift+P"      = "spawn ~/Projects/neoshell/bin/nsh outputs cycle"
+  "Mod+Alt+Ctrl+B"   = "spawn ~/Projects/neoshell/bin/nsh bar toggle"
+  "Mod+Ctrl+I"       = "spawn ~/Projects/neoshell/bin/nsh idle toggleInhibit"
+  "Mod+Ctrl+G"       = "spawn ~/Projects/neoshell/bin/nsh gamma toggle"
+  "Mod+Ctrl+Shift+G" = "spawn ~/Projects/neoshell/bin/nsh bar popup nightlight"
+
+  "Mod+O"       = "spawn ~/Projects/neoshell/bin/nsh bar popup clock"
+  "Mod+W"       = "spawn ~/Projects/neoshell/bin/nsh bar popup weather"
+  "Mod+Ctrl+U"  = "spawn ~/Projects/neoshell/bin/nsh bar popup updates"
+  "Mod+M"       = "spawn ~/Projects/neoshell/bin/nsh bar popup media"
+  "Mod+Shift+W" = "spawn ~/Projects/neoshell/bin/nsh wallpaper toggleCarousel"
+  "Mod+Ctrl+S"  = "spawn ~/Projects/neoshell/bin/nsh bar popup audio"
+  "Mod+Ctrl+B"  = "spawn ~/Projects/neoshell/bin/nsh bar popup bluetooth"
+  "Mod+Ctrl+W"  = "spawn ~/Projects/neoshell/bin/nsh bar popup network"
+  "Mod+Ctrl+T"  = "spawn ~/Projects/neoshell/bin/nsh bar popup tailscale"
+  "Mod+Ctrl+V"  = "spawn ~/Projects/neoshell/bin/nsh bar popup vpn"
+  "Mod+Ctrl+R"  = "spawn ~/Projects/neoshell/bin/nsh bar popup mem"
+  "Mod+Ctrl+C"  = "spawn ~/Projects/neoshell/bin/nsh bar popup cpu"
+  "Mod+Ctrl+A"  = "spawn ~/Projects/neoshell/bin/nsh bar popup ai"
+  "Mod+Ctrl+P"  = "spawn ~/Projects/neoshell/bin/nsh bar popup battery"
+
+  "Mod+Ctrl+Alt+I" = "spawn ~/Projects/neoshell/bin/nsh windowinfo toggle"
+  "Print"          = "spawn ~/Projects/neoshell/bin/nsh screenshot region"
+
+  # Notifications
+  "Mod+N"       = "spawn ~/Projects/neoshell/bin/nsh notifications dismissAll"
+  "Mod+Shift+N" = "spawn ~/Projects/neoshell/bin/nsh notifications toggleHistory"
+
+  # VMs
+  "Mod+Alt+W" = "spawn ~/.local/bin/windows-vm launch"
+  "Mod+Alt+M" = "spawn ~/.local/bin/macos-vm launch"
+
+  # Workspaces
+  "Mod+1" = "workspace-switch --index 1"
+  "Mod+2" = "workspace-switch --index 2"
+  "Mod+3" = "workspace-switch --index 3"
+  "Mod+4" = "workspace-switch --index 4"
+  "Mod+5" = "workspace-switch --index 5"
+  "Mod+6" = "workspace-switch --index 6"
+  "Mod+7" = "workspace-switch --index 7"
+  "Mod+8" = "workspace-switch --index 8"
+  "Mod+9" = "workspace-switch --index 9"
+
+  "Mod+Shift+1" = "column-move-to-workspace --index 1"
+  "Mod+Shift+2" = "column-move-to-workspace --index 2"
+  "Mod+Shift+3" = "column-move-to-workspace --index 3"
+  "Mod+Shift+4" = "column-move-to-workspace --index 4"
+  "Mod+Shift+5" = "column-move-to-workspace --index 5"
+  "Mod+Shift+6" = "column-move-to-workspace --index 6"
+  "Mod+Shift+7" = "column-move-to-workspace --index 7"
+  "Mod+Shift+8" = "column-move-to-workspace --index 8"
+  "Mod+Shift+9" = "column-move-to-workspace --index 9"
+
+  "Mod+U"               = "workspace-next"
+  "Mod+I"               = "workspace-previous"
+  "Mod+Shift+I"         = "column-move-to-workspace-previous"
+  "Mod+Shift+U"         = "column-move-to-workspace-next"
+  "Mod+Alt+I"           = "workspace-move-up"
+  "Mod+Alt+U"           = "workspace-move-down"
+  "Mod+Alt+Shift+Left"  = "workspace-move-to-output-left"
+  "Mod+Alt+Shift+Down"  = "workspace-move-to-output-down"
+  "Mod+Alt+Shift+Up"    = "workspace-move-to-output-up"
+  "Mod+Alt+Shift+Right" = "workspace-move-to-output-right"
+
+  # Monitors
+  "Mod+Left"  = "output-focus-left"
+  "Mod+Down"  = "output-focus-down"
+  "Mod+Up"    = "output-focus-up"
+  "Mod+Right" = "output-focus-right"
+
+  "Mod+Shift+Left"  = "column-move-to-output-left"
+  "Mod+Shift+Down"  = "column-move-to-output-down"
+  "Mod+Shift+Up"    = "column-move-to-output-up"
+  "Mod+Shift+Right" = "column-move-to-output-right"
+
+  # Mouse control
+  "Mod+WheelDown"        = { action = "workspace-next", cooldown_ms = 150 }
+  "Mod+WheelUp"          = { action = "workspace-previous", cooldown_ms = 150 }
+  "Mod+Shift+WheelDown"  = { action = "column-move-to-workspace-next", cooldown_ms = 150 }
+  "Mod+Shift+WheelUp"    = { action = "column-move-to-workspace-previous", cooldown_ms = 150 }
+  "Mod+WheelLeft"        = "window-focus-left"
+  "Mod+WheelRight"       = "window-focus-right"
+  "Mod+Shift+WheelLeft"  = "column-move-left"
+  "Mod+Shift+WheelRight" = "column-move-right"
+
+  # Window control
+  "Mod+Alt+T"        = "window-focus-switch-floating"
+  "Mod+BracketLeft"  = "window-consume-or-expel-left"
+  "Mod+BracketRight" = "window-consume-or-expel-right"
+
+  "Mod+Backspace"     = { action = "window-close", repeat = false }
+  "Mod+Alt+Backspace" = { action = "window-kill", repeat = false }
+
+  "Mod+Home"       = "column-focus-first"
+  "Mod+End"        = "column-focus-last"
+  "Mod+Shift+Home" = "column-move-to-first"
+  "Mod+Shift+End"  = "column-move-to-last"
+
+  "Mod+G" = "column-toggle-tabbed"
+
+  "Mod+H" = "window-focus-left"
+  "Mod+J" = "window-focus-down"
+  "Mod+K" = "window-focus-up"
+  "Mod+L" = "window-focus-right"
+
+  # Window resize
+  "Mod+R"     = "window-cycle-primary-extent"
+  "Mod+Alt+R" = "window-cycle-secondary-extent"
+
+  # Fullscreen
+  "Mod+F"       = "window-toggle-maximize"
+  "Mod+Alt+F"   = "window-toggle-maximize-to-edges"
+  "Mod+Shift+F" = "window-toggle-fullscreen"
+  "Mod+Ctrl+F"  = "window-toggle-windowed-fullscreen"
+
+  "Mod+Shift+H" = "column-move-left"
+  "Mod+Shift+J" = "window-move-down"
+  "Mod+Shift+K" = "window-move-up"
+  "Mod+Shift+L" = "column-move-right"
+  "Mod+T"       = "window-toggle-floating"
+
+  "Mod+Tab"    = { action = "overview-toggle", repeat = false }
+  "Alt+Tab"    = { action = "overview-toggle spread", repeat = false }
+  "Mod+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
+
+  # Audio / brightness
+  "XF86AudioLowerVolume"  = { action = "spawn ~/Projects/neoshell/bin/nsh audio down 5", allow_when_locked = true }
+  "XF86AudioRaiseVolume"  = { action = "spawn ~/Projects/neoshell/bin/nsh audio up 5", allow_when_locked = true }
+  "XF86AudioMicMute"      = { action = "spawn ~/Projects/neoshell/bin/nsh audio micMute", allow_when_locked = true }
+  "XF86AudioMute"         = { action = "spawn ~/Projects/neoshell/bin/nsh audio mute", allow_when_locked = true }
+  "XF86AudioNext"         = { action = "spawn playerctl next", allow_when_locked = true }
+  "XF86AudioPause"        = { action = "spawn playerctl play-pause", allow_when_locked = true }
+  "XF86AudioPlay"         = { action = "spawn playerctl play-pause", allow_when_locked = true }
+  "XF86AudioPrev"         = { action = "spawn playerctl previous", allow_when_locked = true }
+  "XF86MonBrightnessDown" = { action = "spawn ~/Projects/neoshell/bin/nsh brightness down 5", allow_when_locked = true }
+  "XF86MonBrightnessUp"   = { action = "spawn ~/Projects/neoshell/bin/nsh brightness up 5", allow_when_locked = true }
+
+  "Alt+XF86AudioLowerVolume"  = { action = "spawn ~/Projects/neoshell/bin/nsh audio down 1", allow_when_locked = true }
+  "Alt+XF86AudioRaiseVolume"  = { action = "spawn ~/Projects/neoshell/bin/nsh audio up 1", allow_when_locked = true }
+  "Alt+XF86MonBrightnessDown" = { action = "spawn ~/Projects/neoshell/bin/nsh brightness down 1", allow_when_locked = true }
+  "Alt+XF86MonBrightnessUp"   = { action = "spawn ~/Projects/neoshell/bin/nsh brightness up 1", allow_when_locked = true }
+  "Ctrl+XF86AudioLowerVolume" = { action = "spawn playerctl volume 0.05-", allow_when_locked = true }
+  "Ctrl+XF86AudioRaiseVolume" = { action = "spawn playerctl volume 0.05+", allow_when_locked = true }

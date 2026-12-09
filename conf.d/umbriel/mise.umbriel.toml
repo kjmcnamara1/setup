@@ -1,0 +1,21 @@
+# umbriel + neoshell, mapped from the niri module (conf.d/niri/files/niri/{config,binds}.kdl).
+# https://docs.noctalia.dev/umbriel/  —  check edits with `umbriel config validate`.
+#
+# Not carried over (no umbriel equivalent, or niri-only):
+#   - gamemode.kdl / Mod+Alt+G (scripts/niri-gamemode drives `niri msg`)
+#   - superwhisper.kdl (superwhisper writes niri binds)
+#   - Mod+Period expel-window-from-column, Mod+Shift+R reset-window-height
+#   - recent-windows MRU switcher (Alt+Tab opens the window spread instead; Alt+grave dropped)
+#   - layer-rule place-within-backdrop, config-notification / screenshot-ui animations,
+#     debug honor-xdg-activation-with-invalid-serial (closest: general.focus_on_activate)
+# neoshell detects umbriel (no $NIRI_SOCKET) and drives it through `umbriel subscribe/msg`.
+# Monitor profiles (`nsh outputs`) write files/neoshell/outputs.toml, included by config.toml.
+# The neoshell unit, packages and config.toml still come from the niri module: keep
+# the niri module's files around (or move those blocks here) if it stays disabled.
+
+[bootstrap.packages]
+  umbriel                    = "latest"
+  xdg-desktop-portal-umbriel = "latest"
+
+[dotfiles]
+  "~/.config/umbriel" = "files"
