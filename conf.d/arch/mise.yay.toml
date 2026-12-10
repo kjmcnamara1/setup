@@ -36,25 +36,25 @@ Server = https://pkgs.omarchy.org/stable/$arch
 [bootstrap.hooks.pre-packages]
   description = "Trust Omarchy + Chaotic-AUR keys, install chaotic mirrorlist, install yay if missing"
   run = [
+    # pacman.conf (written pre-packages) already includes the not-yet-installed
+    # chaotic-mirrorlist, and every pacman/pacman-key call parses pacman.conf
+    # (pacman-key via pacman-conf), so use a copy with [chaotic-aur] stripped
+    # until the mirrorlist package lands. Harmless once it exists.
     '''
+conf=$(mktemp)
+trap 'rm -f "$conf"' EXIT
+sed '/^\[chaotic-aur\]/,/^Include/d' /etc/pacman.conf > "$conf"
 key=40DFB630FF42BCFFB047046CF0134EE680CAC571
-if ! sudo pacman-key --list-keys "$key" >/dev/null 2>&1; then
-  sudo pacman-key --recv-keys "$key" --keyserver keys.openpgp.org
-  sudo pacman-key --lsign-key "$key"
+if ! sudo env CONFIG="$conf" pacman-key --list-keys "$key" >/dev/null 2>&1; then
+  sudo env CONFIG="$conf" pacman-key --recv-keys "$key" --keyserver keys.openpgp.org
+  sudo env CONFIG="$conf" pacman-key --lsign-key "$key"
 fi
-''',
-    '''
 key=3056513887B78AEB
-if ! sudo pacman-key --list-keys "$key" >/dev/null 2>&1; then
-  sudo pacman-key --recv-key "$key" --keyserver keyserver.ubuntu.com
-  sudo pacman-key --lsign-key "$key"
+if ! sudo env CONFIG="$conf" pacman-key --list-keys "$key" >/dev/null 2>&1; then
+  sudo env CONFIG="$conf" pacman-key --recv-key "$key" --keyserver keyserver.ubuntu.com
+  sudo env CONFIG="$conf" pacman-key --lsign-key "$key"
 fi
-if ! pacman -Q chaotic-keyring chaotic-mirrorlist >/dev/null 2>&1; then
-  # pacman.conf already includes /etc/pacman.d/chaotic-mirrorlist, which doesn't
-  # exist yet, so install with a temp config that leaves the [chaotic-aur] section out.
-  conf=$(mktemp)
-  trap 'rm -f "$conf"' EXIT
-  sed '/^\[chaotic-aur\]/,/^Include/d' /etc/pacman.conf > "$conf"
+if ! pacman --config "$conf" -Q chaotic-keyring chaotic-mirrorlist >/dev/null 2>&1; then
   sudo pacman --config "$conf" -U --noconfirm \
     'https://cdn-mirror.chaotic.cx/chaotic-aur/chaotic-keyring.pkg.tar.zst' \
     'https://cdn-mirror.chaotic.cx/chaotic-aur/chaotic-mirrorlist.pkg.tar.zst'
