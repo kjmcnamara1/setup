@@ -367,7 +367,9 @@
 
   "Mod+Tab"    = { action = "overview-toggle", repeat = false }
   "Alt+Tab"    = { action = "overview-toggle spread", repeat = false }
-  "Mod+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
+  # Release spawns the toggleInhibit mirror flip (the compositor reports no
+  # passthrough state over IPC; the bar's `shortcuts` widget reads the mirror).
+  "Mod+Escape" = { action = "shortcuts-inhibit-toggle", release = "spawn nsh shortcuts toggleInhibit", allow_when_inhibited = true, repeat = false }
 
   # Audio / brightness
   "XF86AudioLowerVolume"  = { action = "spawn nsh audio down 5", allow_when_locked = true }
