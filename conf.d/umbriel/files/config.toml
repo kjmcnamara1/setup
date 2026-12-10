@@ -203,6 +203,10 @@
   default_floating = true
 
 [[window_rule]]
+  match.app_id     = '^vncviewer$'
+  default_fullscreen = true   # tigervnc VM viewers open fullscreen
+
+[[window_rule]]
   match.app_id     = '^zoom$'
   default_floating = true
 
