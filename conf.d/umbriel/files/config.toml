@@ -215,7 +215,7 @@
   "Mod+Alt+Return" = "spawn ~/.local/bin/terminal herdr"
   "Mod+B"          = "spawn ~/.local/bin/browser-launch"
   "Mod+Alt+B"      = "spawn ~/.local/bin/browser-launch --private"
-  "Mod+E"          = "spawn tui-launch yazi"
+  "Mod+E"          = "spawn ~/.local/bin/tui-launch yazi"
   "Mod+Alt+E"      = "spawn nautilus --new-window"
   "Mod+A"          = "spawn gtk-launch ChatGPT.desktop"
   "Mod+Y"          = "spawn gtk-launch Youtube.desktop"
