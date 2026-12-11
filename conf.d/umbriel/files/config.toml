@@ -6,7 +6,7 @@
   autostart = ["systemctl --user start dev.mise.neoshell.service"]
 
 [environment]
-  TERMINAL             = "wezterm"
+  TERMINAL             = "ghostty"
   GTK_IM_MODULE        = "simple"
   QT_QPA_PLATFORMTHEME = "qt6ct"
 
@@ -45,7 +45,11 @@
 # keyed by connector there.
 # ------------------------------------------------------------------------------
 [include.optional]
-  files = ["neoshell/outputs.toml", "conf.d/overview.toml"]
+  files = [
+    "neoshell/outputs.toml",
+    "conf.d/overview.toml",
+    # "conf.d/agents.toml",
+  ]
 
 
 # ------------------------------------------------------------------------------
@@ -197,10 +201,10 @@
   "Mod+Return"     = "spawn ~/.local/bin/terminal"
   "Mod+B"          = "spawn ~/.local/bin/browser-launch"
   "Mod+Alt+B"      = "spawn ~/.local/bin/browser-launch --private"
-  "Mod+E"          = "spawn ~/.local/bin/tui-launch yazi"
+  "Mod+E"          = "spawn gtk-launch yazi"
   "Mod+Alt+E"      = "spawn nautilus --new-window"
-  "Mod+A"          = "spawn gtk-launch ChatGPT.desktop"
-  "Mod+Y"          = "spawn youtfast"
+  # "Mod+A"          = { action = "spawn ~/.config/umbriel/scripts/agents-scratchpad", repeat = false }
+  "Mod+Y" = "spawn youtfast"
   # "Mod+Y"          = "spawn gtk-launch Youtube.desktop"
 
   "Mod+D"           = "spawn ~/.config/niri/scripts/ytdl-notify"
@@ -323,8 +327,8 @@
   "Mod+G" = "column-toggle-tabbed"
 
   "Mod+H" = "window-focus-left"
-  "Mod+J" = "window-focus-down"
-  "Mod+K" = "window-focus-up"
+  "Mod+J" = "spawn ~/.config/umbriel/scripts/focus-vertical down"
+  "Mod+K" = "spawn ~/.config/umbriel/scripts/focus-vertical up"
   "Mod+L" = "window-focus-right"
 
   # Window resize

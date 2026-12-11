@@ -4,7 +4,7 @@
   hyprcursor = "latest"
 
 [dotfiles]
-  "~/.config/hypr"                                = "files"
+  "~/.config/hypr"                                 = "files"
   "~/.config/DankMaterialShell/plugins/hyprSubmap" = "dms-plugin/hyprSubmap"
 
 # DMS is Hyprland's shell only (niri runs neoshell): start it from
