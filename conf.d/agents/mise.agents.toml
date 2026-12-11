@@ -1,9 +1,10 @@
 [dotfiles]
   "~/.config/opencode/cli.json"      = "files/opencode/cli.json"
   "~/.config/opencode/opencode.json" = "files/opencode/opencode.json"
-  # agy status line saves a quota snapshot for neoshell's AI widget (Antigravity
-  # quota fallback). merge: only statusLine; agy owns the rest of the file.
-  "~/.gemini/antigravity-cli/settings.json/statusline" = { source = "files/agy/statusline.json", merge = true }
+  "~/.gemini/antigravity-cli/statusline.sh"          = "files/agy/statusline.sh"
+  # agy settings + status line (which also saves a quota snapshot for neoshell's
+  # AI widget). merge: agy owns runtime keys like trustedWorkspaces.
+  "~/.gemini/antigravity-cli/settings.json/settings" = { source = "files/agy/settings.json", merge = true }
 
 
 [tools]

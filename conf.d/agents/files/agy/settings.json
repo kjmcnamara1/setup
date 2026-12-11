@@ -1,0 +1,24 @@
+{
+  "allowNonWorkspaceAccess": true,
+  "altScreenMode": "always",
+  "editorMode": "vim",
+  "model": "Orchestrator (Neon)",
+  "orchestrator": {
+    "planner": "Gemini 4 Neon (Medium)",
+    "executor": "Gemini 4 Hydrogen (Medium)"
+  },
+  "pickerGrouping": "grouped",
+  "statusLine": {
+    "type": "command",
+    "command": "~/.gemini/antigravity-cli/statusline.sh",
+    "enabled": true,
+    "stack_with_default": true
+  },
+  "toolPermission": "always-proceed",
+  "usageIndicators": [
+    "context",
+    "quota",
+    "reset"
+  ],
+  "verbosity": "low"
+}
