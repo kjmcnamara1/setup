@@ -1,0 +1,20 @@
+[keybinds]
+  # Inside the overview submap (entered/left by neoshell with the overview):
+  # default binds do not fall through, so the toggles must be mirrored here.
+  # No submap = "reset" — neoshell pops the level on the close event.
+  "submap[overview],Mod+Tab" = { action = "overview-toggle", repeat = false }
+  "submap[overview],Alt+Tab" = { action = "overview-toggle spread", repeat = false }
+
+  "submap[overview],backspace" = "window-close"
+  "submap[overview],delete"    = "window-kill"
+
+  "submap[overview],apostrophe" = "window-focus-last"
+
+  "submap[overview],h"       = "window-focus-or-output-left"
+  "submap[overview],j"       = "window-focus-or-workspace-down"
+  "submap[overview],k"       = "window-focus-or-workspace-up"
+  "submap[overview],l"       = "window-focus-or-output-right"
+  "submap[overview],shift+h" = "window-move-or-output-left"
+  "submap[overview],shift+j" = "window-move-or-workspace-down"
+  "submap[overview],shift+k" = "window-move-or-workspace-up"
+  "submap[overview],shift+l" = "window-move-or-output-right"

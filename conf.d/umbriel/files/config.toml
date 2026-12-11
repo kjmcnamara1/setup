@@ -6,7 +6,7 @@
   autostart = ["systemctl --user start dev.mise.neoshell.service"]
 
 [environment]
-  TERMINAL             = "ghostty"
+  TERMINAL             = "wezterm"
   GTK_IM_MODULE        = "simple"
   QT_QPA_PLATFORMTHEME = "qt6ct"
 
@@ -45,7 +45,8 @@
 # keyed by connector there.
 # ------------------------------------------------------------------------------
 [include.optional]
-  files = ["neoshell/outputs.toml"]
+  files = ["neoshell/outputs.toml", "conf.d/overview.toml"]
+
 
 # ------------------------------------------------------------------------------
 # Layout
@@ -105,29 +106,6 @@
 
   [colors.overview]
     background_tint = "#2e344066" # niri backdrop-color, translucent so the blurred wallpaper shows
-
-# ------------------------------------------------------------------------------
-# Animation (niri springs -> spring:<damping-ratio>,<stiffness>)
-# ------------------------------------------------------------------------------
-[animation.workspaces]
-  curve = "spring:0.80,523"
-
-[animation.windows_in]
-  duration_ms = 150
-  curve       = "0.16,1,0.3,1" # ease-out-expo
-
-[animation.windows_out]
-  duration_ms = 150
-  curve       = "0.25,0.46,0.45,0.94" # ease-out-quad
-
-[animation.windows_move]
-  curve = "spring:0.75,323" # window-movement (horizontal-view-movement was 0.85,423)
-
-[animation.windows_resize]
-  curve = "spring:0.85,423"
-
-[animation.overview]
-  curve = "spring:0.85,800"
 
 # ------------------------------------------------------------------------------
 # Layer rules (/usr/share/neoshell/niri/layer-rules.kdl)
@@ -198,8 +176,8 @@
   default_focused  = false
 
 [[window_rule]]
-  match.app_id     = 'firefox$'
-  match.title      = '^Picture-in-Picture$'
+  match.app_id     = ['firefox$', '^youtfast-pip$']
+  match.title      = '^Picture-in-[pP]icture$'
   default_floating = true
 
 [[window_rule]]
@@ -215,14 +193,15 @@
 # ------------------------------------------------------------------------------
 [keybinds]
   # Apps
+  "Mod+Alt+Return" = { action = "spawn ~/.local/bin/wezterm-new", repeat = false }
   "Mod+Return"     = "spawn ~/.local/bin/terminal"
-  "Mod+Alt+Return" = "spawn ~/.local/bin/terminal herdr"
   "Mod+B"          = "spawn ~/.local/bin/browser-launch"
   "Mod+Alt+B"      = "spawn ~/.local/bin/browser-launch --private"
   "Mod+E"          = "spawn ~/.local/bin/tui-launch yazi"
   "Mod+Alt+E"      = "spawn nautilus --new-window"
   "Mod+A"          = "spawn gtk-launch ChatGPT.desktop"
-  "Mod+Y"          = "spawn gtk-launch Youtube.desktop"
+  "Mod+Y"          = "spawn youtfast"
+  # "Mod+Y"          = "spawn gtk-launch Youtube.desktop"
 
   "Mod+D"           = "spawn ~/.config/niri/scripts/ytdl-notify"
   "Mod+Shift+D"     = "spawn notify-send 'Opening URL in MPV:' \"$(wl-paste)\"; mpv \"$(wl-paste)\""
@@ -243,7 +222,7 @@
 
   # Neoshell popups/controls
   "Mod+Alt+C"        = "spawn nsh colorpicker pick hex"
-  "Mod+P"            = "spawn nsh outputs toggle"
+  "Mod+Ctrl+P"       = "spawn nsh outputs toggle"
   "Mod+Shift+P"      = "spawn nsh outputs cycle"
   "Mod+Alt+Ctrl+B"   = "spawn nsh bar toggle"
   "Mod+Ctrl+I"       = "spawn nsh idle toggleInhibit"
@@ -263,7 +242,6 @@
   "Mod+Ctrl+R"  = "spawn nsh bar popup mem"
   "Mod+Ctrl+C"  = "spawn nsh bar popup cpu"
   "Mod+Ctrl+A"  = "spawn nsh bar popup ai"
-  "Mod+Ctrl+P"  = "spawn nsh bar popup battery"
 
   "Mod+Ctrl+Alt+I" = "spawn nsh windowinfo toggle"
   "Print"          = "spawn nsh screenshot region"
@@ -364,9 +342,10 @@
   "Mod+Shift+K" = "window-move-up"
   "Mod+Shift+L" = "column-move-right"
   "Mod+T"       = "window-toggle-floating"
+  "Mod+P"       = "window-toggle-pinned"
 
-  "Mod+Tab"    = { action = "overview-toggle", repeat = false }
-  "Alt+Tab"    = { action = "overview-toggle spread", repeat = false }
+  "Mod+Tab" = { action = "overview-toggle", repeat = false }
+  "Alt+Tab" = { action = "overview-toggle spread", repeat = false }
   # Release spawns the toggleInhibit mirror flip (the compositor reports no
   # passthrough state over IPC; the bar's `shortcuts` widget reads the mirror).
   "Mod+Escape" = { action = "shortcuts-inhibit-toggle", release = "spawn nsh shortcuts toggleInhibit", allow_when_inhibited = true, repeat = false }

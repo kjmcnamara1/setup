@@ -12,7 +12,6 @@
 
   [tools.agy]
     version = "latest"
-    lazy    = true
 
   [tools.opencode]
     version = "latest"

@@ -39,12 +39,18 @@
   enabled = true
 
 [dotfiles]
+  # First on PATH (incl. compositor spawns, which never see ~/.local/bin):
+  # `nsh` always runs the dev checkout's CLI. Its IPC auto-detects whichever
+  # shell is running (packaged service or `mise run live:dev`), so keybinds
+  # work under either.
+  "~/.local/share/mise/shims" = { source = "files/shims", mode = "symlink-each" }
   "~/.config/neoshell"                   = "files/neoshell"
   "~/.config/gtk-4.0"                    = "files/gtk-4.0"
   "~/.config/gtk-3.0"                    = "files/gtk-3.0"
   "~/.config/xsettingsd/xsettingsd.conf" = "files/xsettingsd/xsettingsd.conf"
   "~/.config/qt5ct"                      = "files/qt5ct"
   "~/.config/qt6ct"                      = "files/qt6ct"
+  "~/.config/environment.d/qt6ct.conf"   = "files/environment.d/qt6ct.conf"
 
 # Started with the niri session (niri-session activates graphical-session.target);
 # umbriel starts it from general.autostart.

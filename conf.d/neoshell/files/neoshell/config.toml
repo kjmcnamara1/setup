@@ -16,7 +16,7 @@
   units = "imperial"
 
 [theme]
-  apply = ["gtk3", "gtk4", "qt5", "qt6"]
+  apply = ["gtk3", "gtk4", "qt5", "qt6", "kde"]
 
 [launcher]
   # Absolute path: ~/.local/bin isn't on the neoshell unit's PATH. The script picks $TERMINAL.
@@ -37,3 +37,12 @@
 
 [gamma]
   nightTemp = 3500
+
+[idle]
+  inhibitApps = [
+    'gamescope',
+    'steam_app_.+',
+    'pyrogenesis',
+    'eldenring\.exe',
+    "ELDEN RING",
+  ]
