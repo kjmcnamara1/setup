@@ -18,3 +18,9 @@
 
 [dotfiles]
   "~/.config/umbriel" = "files"
+
+[bootstrap.hooks.final]
+  description = "Patch Superwhisper for Umbriel (active-window edge glow + terminal focus detection)"
+  run = [
+    "~/.config/umbriel/scripts/patch-superwhisper",
+  ]

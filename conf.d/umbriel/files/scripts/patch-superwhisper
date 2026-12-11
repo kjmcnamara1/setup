@@ -1,0 +1,115 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+app_dir=$(readlink -f "${HOME}/.local/share/superwhisper/app/current" 2>/dev/null || true)
+if [[ -z "$app_dir" || ! -d "$app_dir" ]]; then
+  exit 0
+fi
+
+changed=0
+
+# Part A: Wrap superwhisper-indicator to provide a Hyprland IPC bridge on Umbriel.
+ind="$app_dir/bin/superwhisper-indicator"
+real="$app_dir/bin/superwhisper-indicator.real"
+
+if [[ -e "$ind" ]]; then
+  if [[ "$(head -c 2 "$ind")" != "#!" ]]; then
+    mv -f "$ind" "$real"
+    changed=1
+  fi
+
+  expected_wrapper=$(cat <<'EOF'
+#!/usr/bin/env bash
+set -euo pipefail
+dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+if [[ -z "${HYPRLAND_INSTANCE_SIGNATURE:-}" && -n "${UMBRIEL_SOCKET:-}" ]]; then
+  sig="umbriel-superwhisper"
+  sock="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/hypr/$sig/.socket.sock"
+  /usr/bin/python3 "$HOME/.config/umbriel/scripts/superwhisper-hypr-bridge.py" "$sock" "$$" &
+  for _ in $(seq 1 50); do
+    [[ -S "$sock" ]] && break
+    sleep 0.02
+  done
+  unset NIRI_SOCKET
+  export HYPRLAND_INSTANCE_SIGNATURE="$sig"
+fi
+exec "$dir/superwhisper-indicator.real" "$@"
+EOF
+)
+
+  current_wrapper=""
+  if [[ -f "$ind" ]]; then
+    current_wrapper=$(cat "$ind")
+  fi
+
+  if [[ "$current_wrapper" != "$expected_wrapper" || ! -x "$ind" ]]; then
+    printf '%s\n' "$expected_wrapper" > "$ind"
+    chmod 0755 "$ind"
+    changed=1
+  fi
+fi
+
+if [[ -e "$app_dir/scripts/umbriel-hypr-bridge.py" ]]; then
+  rm -f "$app_dir/scripts/umbriel-hypr-bridge.py"
+fi
+
+# Part B: Patch desktop_portal.py to detect focused window / terminal on Umbriel.
+portal="$app_dir/scripts/desktop_portal.py"
+if [[ -f "$portal" ]]; then
+  portal_result=$(/usr/bin/python3 - "$portal" <<'PYEOF'
+import pathlib
+import sys
+
+path = pathlib.Path(sys.argv[1])
+text = path.read_text()
+
+if "def umbriel_focus" in text:
+    sys.exit(0)
+
+fn = '''def umbriel_focus():
+    if not os.environ.get('UMBRIEL_SOCKET'):
+        return {}
+    try:
+        out = subprocess.check_output(
+            ['umbriel', 'focused-window', '--json'],
+            stderr=subprocess.DEVNULL,
+            timeout=0.5,
+        )
+        win = json.loads(out)
+    except (OSError, subprocess.SubprocessError, ValueError):
+        return {}
+    app = win.get('app_id') or ''
+    pid = win.get('pid') or None
+    if not app and not pid:
+        return {}
+    return {
+        'pid': pid,
+        'app': app,
+        'terminal': any(t in app.lower() for t in TERMINALS),
+    }
+
+
+'''
+
+anchor_fn = "def handle(request):"
+anchor_ret = "return kwin.query() or focus.query()"
+
+if anchor_fn not in text or anchor_ret not in text:
+    print(f"patch-superwhisper: warning: unexpected layout in {path}, skipping umbriel_focus patch", file=sys.stderr)
+    sys.exit(0)
+
+text = text.replace(anchor_fn, fn + anchor_fn, 1)
+text = text.replace(anchor_ret, "return kwin.query() or umbriel_focus() or focus.query()", 1)
+path.write_text(text)
+print("patched")
+PYEOF
+)
+  if [[ "$portal_result" == "patched" ]]; then
+    changed=1
+  fi
+fi
+
+# Part C: Restart superwhisper.service only if we made changes.
+if (( changed )) && systemctl --user is-active --quiet superwhisper 2>/dev/null; then
+  systemctl --user restart superwhisper
+fi
