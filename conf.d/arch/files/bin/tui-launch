@@ -5,8 +5,8 @@
 # Usage: tui-launch COMMAND [ARGS...]
 #   e.g. tui-launch yazi
 #
-# The window class (Wayland app_id) defaults to TUI.<command>, e.g. TUI.yazi. Set TUI_LAUNCH_CLASS
-# to override it (tui-install does this to get TUI.<name>.float / TUI.<name>.tile).
+# The window class (Wayland app_id) defaults to tui.<command>, e.g. tui.yazi. Set TUI_LAUNCH_CLASS
+# to override it (tui-install does this to get tui.float.<name> / tui.tile.<name>).
 
 set -euo pipefail
 
@@ -15,8 +15,9 @@ if (($# == 0)); then
   exit 1
 fi
 
-class="${TUI_LAUNCH_CLASS:-TUI.$(basename "$1")}"
+cmd_name=$(basename "$1")
+class="${TUI_LAUNCH_CLASS:-tui.${cmd_name,,}}"
 # GTK app ids (required by ghostty) need at least two dot-separated elements.
-[[ $class == *.* ]] || class="TUI.$class"
+[[ $class == *.* ]] || class="tui.${class,,}"
 
 exec "$(dirname "$(readlink -f "$0")")/terminal" --class="$class" -- "$@"

@@ -6,80 +6,89 @@ trap 'echo; exit 130' INT
 
 search_dashboard_icon() {
   local app_name="$1"
-  if [[ -z "$app_name" ]] || ! command -v jq >/dev/null 2>&1; then
+  if [[ -z "$app_name" ]] || ! command -v jq > /dev/null 2>&1; then
     return 0
   fi
 
   local catalog
-  catalog=$(curl -sfL --compressed --max-time 10 "https://dashboardicons.com/api/icons/search" 2>/dev/null) || return 0
+  catalog=$(curl -sfL --compressed --max-time 10 "https://dashboardicons.com/api/icons/search" 2> /dev/null) || return 0
 
   jq -r --arg q "$app_name" '
-    ($q | ascii_downcase | gsub("^\\s+|\\s+$"; "")) as $q_lower |
-    ($q_lower | gsub("[^a-z0-9]+"; "-") | gsub("^-+|-+$"; "")) as $q_slug |
-    ($q_lower | gsub("[^a-z0-9]+"; "")) as $q_compact |
-    if $q_lower == "" then "" else
-      [
-        .[] |
-        (.slug | ascii_downcase) as $slug |
-        ($slug | gsub("[^a-z0-9]+"; "")) as $slug_compact |
-        ((.name // "") | ascii_downcase) as $name |
-        ($name | gsub("[^a-z0-9]+"; "")) as $name_compact |
-        ((.data.aliases // []) | map(ascii_downcase)) as $aliases |
-        ($aliases | map(gsub("[^a-z0-9]+"; ""))) as $aliases_compact |
-        (
-          if ($slug == $q_slug or $slug == $q_lower or ($q_compact != "" and $slug_compact == $q_compact) or
-              $name == $q_lower or $name == $q_slug or ($q_compact != "" and $name_compact == $q_compact)) then 0
-          elif (any($aliases[]; . == $q_lower or . == $q_slug) or ($q_compact != "" and any($aliases_compact[]; . == $q_compact))) then 1
-          elif (($q_slug != "" and ($slug | startswith($q_slug))) or ($q_compact != "" and ($slug_compact | startswith($q_compact))) or
-                ($name | startswith($q_lower)) or ($q_compact != "" and ($name_compact | startswith($q_compact)))) then 2
-          elif any($aliases[]; startswith($q_lower) or ($q_slug != "" and startswith($q_slug))) then 3
-          elif (($q_slug != "" and ($slug | contains($q_slug))) or ($q_compact != "" and ($slug_compact | contains($q_compact))) or
-                ($name | contains($q_lower)) or ($q_compact != "" and ($name_compact | contains($q_compact)))) then 4
-          elif any($aliases[]; contains($q_lower)) then 5
-          else null
-          end
-        ) as $tier |
-        select($tier != null) |
-        (.external.slug // .slug) as $ext_slug |
-        (
-          if .source == "native" then
-            if .data.base == "svg" then
-              {url: "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/\(.slug).svg", ext_rank: 0}
-            else
-              {url: "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/\(.slug).png", ext_rank: 1}
+    def lookup($q):
+      ($q | ascii_downcase | gsub("^\\s+|\\s+$"; "")) as $q_lower |
+      ($q_lower | gsub("[^a-z0-9]+"; "-") | gsub("^-+|-+$"; "")) as $q_slug |
+      ($q_lower | gsub("[^a-z0-9]+"; "")) as $q_compact |
+      if $q_lower == "" then "" else
+        [
+          .[] |
+          (.slug | ascii_downcase) as $slug |
+          ($slug | gsub("[^a-z0-9]+"; "")) as $slug_compact |
+          ((.name // "") | ascii_downcase) as $name |
+          ($name | gsub("[^a-z0-9]+"; "")) as $name_compact |
+          ((.data.aliases // []) | map(ascii_downcase)) as $aliases |
+          ($aliases | map(gsub("[^a-z0-9]+"; ""))) as $aliases_compact |
+          (
+            if ($slug == $q_slug or $slug == $q_lower or ($q_compact != "" and $slug_compact == $q_compact) or
+                $name == $q_lower or $name == $q_slug or ($q_compact != "" and $name_compact == $q_compact)) then 0
+            elif (any($aliases[]; . == $q_lower or . == $q_slug) or ($q_compact != "" and any($aliases_compact[]; . == $q_compact))) then 1
+            elif (($q_slug != "" and ($slug | startswith($q_slug))) or ($q_compact != "" and ($slug_compact | startswith($q_compact))) or
+                  ($name | startswith($q_lower)) or ($q_compact != "" and ($name_compact | startswith($q_compact)))) then 2
+            elif any($aliases[]; startswith($q_lower) or ($q_slug != "" and startswith($q_slug))) then 3
+            elif (($q_slug != "" and ($slug | contains($q_slug))) or ($q_compact != "" and ($slug_compact | contains($q_compact))) or
+                  ($name | contains($q_lower)) or ($q_compact != "" and ($name_compact | contains($q_compact)))) then 4
+            elif any($aliases[]; contains($q_lower)) then 5
+            else null
             end
-          elif .source == "simpleicons" then
-            {url: "https://cdn.simpleicons.org/\($ext_slug)", ext_rank: 0}
-          elif ((.external.url_templates.svg // "") != "") then
-            {url: (.external.url_templates.svg | gsub("\\{slug\\}"; $ext_slug)), ext_rank: 0}
-          elif ((.external.url_templates.png // "") != "") then
-            {url: (.external.url_templates.png | gsub("\\{slug\\}"; $ext_slug)), ext_rank: 1}
-          else
-            {url: null, ext_rank: 9}
-          end
-        ) as $resolved |
-        select($resolved.url != null) |
-        (
-          if .source == "native" then 0
-          elif .source == "selfhst" then 1
-          elif .source == "lobehub" then 2
-          elif .source == "simpleicons" then 3
-          else 4
-          end
-        ) as $source_rank |
-        {
-          url: $resolved.url,
-          tier: $tier,
-          ext_rank: $resolved.ext_rank,
-          source_rank: $source_rank,
-          len: ($slug | length),
-          slug: $slug
-        }
-      ] |
-      sort_by([.tier, .ext_rank, .source_rank, .len, .slug]) |
-      if length > 0 then .[0].url else "" end
+          ) as $tier |
+          select($tier != null) |
+          (.external.slug // .slug) as $ext_slug |
+          (
+            if .source == "native" then
+              if .data.base == "svg" then
+                {url: "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/\(.slug).svg", ext_rank: 0}
+              else
+                {url: "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/\(.slug).png", ext_rank: 1}
+              end
+            elif .source == "simpleicons" then
+              {url: "https://cdn.simpleicons.org/\($ext_slug)", ext_rank: 0}
+            elif ((.external.url_templates.svg // "") != "") then
+              {url: (.external.url_templates.svg | gsub("\\{slug\\}"; $ext_slug)), ext_rank: 0}
+            elif ((.external.url_templates.png // "") != "") then
+              {url: (.external.url_templates.png | gsub("\\{slug\\}"; $ext_slug)), ext_rank: 1}
+            else
+              {url: null, ext_rank: 9}
+            end
+          ) as $resolved |
+          select($resolved.url != null) |
+          (
+            if .source == "native" then 0
+            elif .source == "selfhst" then 1
+            elif .source == "lobehub" then 2
+            elif .source == "simpleicons" then 3
+            else 4
+            end
+          ) as $source_rank |
+          {
+            url: $resolved.url,
+            tier: $tier,
+            ext_rank: $resolved.ext_rank,
+            source_rank: $source_rank,
+            len: ($slug | length),
+            slug: $slug
+          }
+        ] |
+        sort_by([.tier, .ext_rank, .source_rank, .len, .slug]) |
+        if length > 0 then .[0].url else "" end
+      end;
+
+    ($q | ascii_downcase | gsub("^\\s+|\\s+$"; "")) as $trimmed |
+    ($trimmed | sub("\\s+.*$"; "")) as $first |
+    lookup($trimmed) as $full |
+    if $full != "" then $full
+    elif ($first != "" and $first != $trimmed) then lookup($first)
+    else ""
     end
-  ' <<< "$catalog" 2>/dev/null || true
+  ' <<< "$catalog" 2> /dev/null || true
 }
 
 detect_icon_ext() {
@@ -97,19 +106,25 @@ detect_icon_ext() {
     fi
   fi
 
-  if command -v file >/dev/null 2>&1 && [[ -f "$local_file" ]]; then
-    mime=$(file --brief --mime-type "$local_file" 2>/dev/null || true)
+  if command -v file > /dev/null 2>&1 && [[ -f "$local_file" ]]; then
+    mime=$(file --brief --mime-type "$local_file" 2> /dev/null || true)
     case "$mime" in
-      image/svg+xml) echo "svg"; return 0 ;;
-      image/png) echo "png"; return 0 ;;
-      image/x-xpixmap) echo "xpm"; return 0 ;;
+      image/svg+xml)
+        echo "svg"; return 0
+        ;;
+      image/png)
+        echo "png"; return 0
+        ;;
+      image/x-xpixmap)
+        echo "xpm"; return 0
+        ;;
     esac
   fi
 
   echo "png"
 }
 
-if [ "$#" -ne 4 ]; then
+if [ "$#" -lt 4 ]; then
   echo -e "\e[32mLet's create a TUI shortcut you can start with the app launcher.\n\e[0m"
   APP_NAME=$(gum input --prompt "Name> " --placeholder "My TUI")
   APP_EXEC=$(gum input --prompt "Launch Command> " --placeholder "lazydocker or bash -c 'dust; read -n 1 -s'")
@@ -119,11 +134,15 @@ if [ "$#" -ne 4 ]; then
     SUGGESTED_ICON=$(search_dashboard_icon "$APP_NAME")
   fi
   ICON_URL=$(gum input --prompt "Icon URL> " --value "$SUGGESTED_ICON" --placeholder "See https://dashboardicons.com (SVG preferred)")
+  APP_COMMENT=$(gum input --prompt "Comment> " --placeholder "$APP_NAME ($APP_EXEC)")
+  INTERACTIVE_MODE=true
 else
   APP_NAME="$1"
   APP_EXEC="$2"
   WINDOW_STYLE="$3"
   ICON_URL="$4"
+  APP_COMMENT="${5:-}"
+  INTERACTIVE_MODE=false
 fi
 
 if [[ -z "$APP_NAME" || -z "$APP_EXEC" || -z "$ICON_URL" ]]; then
@@ -131,8 +150,10 @@ if [[ -z "$APP_NAME" || -z "$APP_EXEC" || -z "$ICON_URL" ]]; then
   exit 1
 fi
 
+APP_COMMENT="${APP_COMMENT:-$APP_NAME ($APP_EXEC)}"
+
 ICON_DIR="$HOME/.local/share/icons"
-DESKTOP_FILE="$HOME/.local/share/applications/$APP_NAME.desktop"
+DESKTOP_FILE="$HOME/.local/share/applications/${APP_NAME,,}.desktop"
 mkdir -p "$ICON_DIR" "$(dirname "$DESKTOP_FILE")"
 
 if [[ "$ICON_URL" =~ ^https?:// ]]; then
@@ -158,26 +179,39 @@ else
   exit 1
 fi
 
+sanitize_class() {
+  local part out=()
+  local IFS='.'
+  for part in $1; do
+    part="${part//[^A-Za-z0-9_-]/_}"
+    [[ -z $part ]] && continue
+    [[ $part =~ ^[0-9] ]] && part="_$part"
+    out+=("$part")
+  done
+  echo "${out[*]}"
+}
+
 if [[ $WINDOW_STYLE == "float" ]]; then
-  APP_CLASS="TUI.$APP_NAME.float"
+  APP_CLASS=$(sanitize_class "tui.float.${APP_NAME,,}")
 else
-  APP_CLASS="TUI.$APP_NAME.tile"
+  APP_CLASS=$(sanitize_class "tui.tile.${APP_NAME,,}")
 fi
 
 cat > "$DESKTOP_FILE" << EOF
 [Desktop Entry]
 Version=1.0
 Name=$APP_NAME
-Comment=$APP_NAME ($APP_EXEC)
+Comment=$APP_COMMENT
 Exec=env "TUI_LAUNCH_CLASS=$APP_CLASS" $HOME/.local/bin/tui-launch $APP_EXEC
 Terminal=false
 Type=Application
 Icon=$APP_NAME
+StartupWMClass=$APP_CLASS
 StartupNotify=true
 EOF
 
 chmod +x "$DESKTOP_FILE"
 
-if [ "$#" -ne 4 ]; then
+if [[ $INTERACTIVE_MODE == true ]]; then
   echo -e "You can now find $APP_NAME using the app launcher (SUPER + SPACE)\n"
 fi

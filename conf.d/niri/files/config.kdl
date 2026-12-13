@@ -176,7 +176,7 @@ window-rule {
     match app-id=r#"^org\.gnome\.Nautilus$"#
     match app-id=r#"^xdg-desktop-portal$"#
     match app-id=r#"^niri\.active-window-info$"#
-    match app-id=r#"^TUI\..+\.float$"#
+    match app-id=r#"^tui\.float\..+$"#
     match app-id="^dev.tensaku.Tensaku$"
     open-floating true
 }

@@ -65,6 +65,9 @@
     default_extent_fraction   = 0.495
     center_on_overview_select = true
 
+  [layout.tabs]
+    wrap_focus = false
+
 # ------------------------------------------------------------------------------
 # Appearance (Nord)
 # ------------------------------------------------------------------------------
@@ -92,6 +95,7 @@
     position      = "left"
     height        = 10
     tab_gap       = 20
+    gap           = 10
     corner_radius = 5
 
 [colors]
@@ -156,7 +160,7 @@
     '^org\.gnome\.Nautilus$',
     '^xdg-desktop-portal$',
     '^niri\.active-window-info$',
-    '^TUI\..+\.float$',
+    '^tui\.float\..+$',
     '^dev\.tensaku\.Tensaku$',
   ]
   default_floating = true
@@ -249,7 +253,7 @@
   "Mod+V"           = "spawn nsh clipboard toggle"
 
   # Session control
-  "Mod+Alt+L"          = "spawn nsh lock lock"
+  # "Mod+Ctrl+L"         = "spawn nsh lock lock"
   "Mod+Ctrl+Backspace" = "session-quit skip-confirmation"
 
   # Neoshell popups/controls
@@ -307,27 +311,27 @@
   "Mod+Shift+8" = "column-move-to-workspace --index 8"
   "Mod+Shift+9" = "column-move-to-workspace --index 9"
 
-  "Mod+U"               = "workspace-next"
-  "Mod+I"               = "workspace-previous"
-  "Mod+Shift+I"         = "column-move-to-workspace-previous"
-  "Mod+Shift+U"         = "column-move-to-workspace-next"
-  "Mod+Alt+I"           = "workspace-move-up"
-  "Mod+Alt+U"           = "workspace-move-down"
-  "Mod+Alt+Shift+Left"  = "workspace-move-to-output-left"
-  "Mod+Alt+Shift+Down"  = "workspace-move-to-output-down"
-  "Mod+Alt+Shift+Up"    = "workspace-move-to-output-up"
-  "Mod+Alt+Shift+Right" = "workspace-move-to-output-right"
+  "Mod+U"          = "workspace-next"
+  "Mod+I"          = "workspace-previous"
+  "Mod+Shift+U"    = "column-move-to-workspace-next"
+  "Mod+Shift+I"    = "column-move-to-workspace-previous"
+  "Mod+Page_Down"  = "workspace-move-down"
+  "Mod+Page_Up"    = "workspace-move-up"
+  "Mod+Alt+Ctrl+H" = "workspace-move-to-output-left"
+  "Mod+Alt+Ctrl+J" = "workspace-move-to-output-down"
+  "Mod+Alt+Ctrl+K" = "workspace-move-to-output-up"
+  "Mod+Alt+Ctrl+L" = "workspace-move-to-output-right"
 
   # Monitors
-  "Mod+Left"  = "output-focus-left"
-  "Mod+Down"  = "output-focus-down"
-  "Mod+Up"    = "output-focus-up"
-  "Mod+Right" = "output-focus-right"
+  "Mod+Alt+H" = { action = "output-focus-left", allow_when_locked = true }
+  "Mod+Alt+J" = { action = "output-focus-down", allow_when_locked = true }
+  "Mod+Alt+K" = { action = "output-focus-up", allow_when_locked = true }
+  "Mod+Alt+L" = { action = "output-focus-right", allow_when_locked = true }
 
-  "Mod+Shift+Left"  = "column-move-to-output-left"
-  "Mod+Shift+Down"  = "column-move-to-output-down"
-  "Mod+Shift+Up"    = "column-move-to-output-up"
-  "Mod+Shift+Right" = "column-move-to-output-right"
+  "Mod+Alt+Shift+H" = "column-move-to-output-left"
+  "Mod+Alt+Shift+J" = "column-move-to-output-down"
+  "Mod+Alt+Shift+K" = "column-move-to-output-up"
+  "Mod+Alt+Shift+L" = "column-move-to-output-right"
 
   # Mouse control
   "Mod+WheelDown"        = { action = "workspace-next", cooldown_ms = 150 }
@@ -340,9 +344,10 @@
   "Mod+Shift+WheelRight" = "column-move-right"
 
   # Window control
-  "Mod+Alt+T"        = "window-focus-switch-floating"
-  "Mod+BracketLeft"  = "window-consume-or-expel-left"
-  "Mod+BracketRight" = "window-consume-or-expel-right"
+  "Mod+G"     = "column-toggle-tabbed"
+  "Mod+T"     = "window-toggle-floating"
+  "Mod+P"     = "window-toggle-pinned"
+  "Mod+Alt+T" = "window-focus-switch-floating"
 
   "Mod+Backspace"     = { action = "window-close", repeat = false }
   "Mod+Alt+Backspace" = { action = "window-kill", repeat = false }
@@ -352,12 +357,15 @@
   "Mod+Shift+Home" = "column-move-to-first"
   "Mod+Shift+End"  = "column-move-to-last"
 
-  "Mod+G" = "column-toggle-tabbed"
-
   "Mod+H" = "window-focus-left"
   "Mod+J" = "spawn ~/.config/umbriel/scripts/focus-vertical down"
   "Mod+K" = "spawn ~/.config/umbriel/scripts/focus-vertical up"
   "Mod+L" = "window-focus-right"
+
+  "Mod+Shift+H" = "window-consume-or-expel-left"
+  "Mod+Shift+J" = "window-move-down"
+  "Mod+Shift+K" = "window-move-up"
+  "Mod+Shift+L" = "window-consume-or-expel-right"
 
   # Window resize
   "Mod+R"     = "window-cycle-primary-extent"
@@ -368,13 +376,6 @@
   "Mod+Alt+F"   = "window-toggle-maximize-to-edges"
   "Mod+Shift+F" = "window-toggle-fullscreen"
   "Mod+Ctrl+F"  = "window-toggle-windowed-fullscreen"
-
-  "Mod+Shift+H" = "column-move-left"
-  "Mod+Shift+J" = "window-move-down"
-  "Mod+Shift+K" = "window-move-up"
-  "Mod+Shift+L" = "column-move-right"
-  "Mod+T"       = "window-toggle-floating"
-  "Mod+P"       = "window-toggle-pinned"
 
   "Mod+Tab" = { action = "overview-toggle", repeat = false }
   "Alt+Tab" = { action = "overview-toggle spread", repeat = false }

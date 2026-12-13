@@ -16,4 +16,6 @@
   # chaotic AUR?
 
 [dotfiles]
-  "~/.local/bin" = { source = "files/bin", mode = "symlink-each" }
+  "~/.local/bin"                = { source = "files/bin", mode = "symlink-each" }
+  "~/.local/share/applications" = { source = "files/share/applications", mode = "symlink-each" }
+  "~/.local/share/icons"        = { source = "files/share/icons", mode = "symlink-each" }

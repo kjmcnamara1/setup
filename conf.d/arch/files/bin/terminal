@@ -6,7 +6,7 @@
 # Usage: terminal [--class=CLASS | --class CLASS] [-e] [COMMAND [ARGS...]]
 #   terminal                         open a plain terminal window
 #   terminal htop                    run htop in a new window
-#   terminal --class=TUI.yazi yazi   run yazi with window class / app_id TUI.yazi
+#   terminal --class=tui.yazi yazi   run yazi with window class / app_id tui.yazi
 #
 # -e is optional and only accepted for compatibility with "$TERMINAL -e cmd" habits.
 # The class is normalised to a valid GTK application id (ghostty rejects anything else),

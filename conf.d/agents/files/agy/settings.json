@@ -4,7 +4,7 @@
   "editorMode": "vim",
   "model": "Orchestrator (Neon)",
   "orchestrator": {
-    "planner": "Gemini 4 Neon (Medium)",
+    "planner": "Gemini 4 Neon (High)",
     "executor": "Gemini 4 Hydrogen (Medium)"
   },
   "pickerGrouping": "grouped",
@@ -15,10 +15,6 @@
     "stack_with_default": true
   },
   "toolPermission": "always-proceed",
-  "usageIndicators": [
-    "context",
-    "quota",
-    "reset"
-  ],
+  "usageIndicators": ["context", "quota", "reset"],
   "verbosity": "low"
 }

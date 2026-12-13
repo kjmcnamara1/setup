@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Name=Yazi File Manager
+Comment=Blazing fast terminal file manager written in Rust, based on async I/O
+Exec=env "TUI_LAUNCH_CLASS=tui.float.yazi" /home/kjm/.local/bin/tui-launch yazi
+Terminal=false
+Type=Application
+Icon=yazi
+StartupWMClass=tui.float.yazi
+StartupNotify=true
