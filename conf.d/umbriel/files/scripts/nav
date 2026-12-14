@@ -1,0 +1,431 @@
+#!/usr/bin/python3 -I
+"""Directional focus/move for Mod+hjkl / Mod+Shift+hjkl.
+
+  nav focus <left|right|up|down> [--dry-run]
+  nav move  <left|right|up|down> [--dry-run]
+
+focus  tiled:    up/down step through a tab group's tabs first, then
+                 window-focus-or-output-<dir> (no wrap; crosses outputs at the edge).
+       floating: nearest visible floating window on the same output in <dir>,
+                 else output-focus-<dir>.
+move   tiled:    left/right window-consume-or-expel-<dir> (into/out of columns and
+                 groups); up/down reorder tabs inside a group, step out at its
+                 first/last tab, otherwise window-move-<dir> (joins groups it meets).
+                 Alone at the workspace edge toward <dir> -> next output (entering
+                 on the near side for left/right).
+       floating: STEP px toward <dir>, stopping early at other windows' edges and the
+                 output edge; already against the output edge -> next output.
+
+Window geometry from `umbriel windows --json` is the content box (border outside).
+"""
+
+import json
+import subprocess
+import sys
+from collections.abc import Callable
+from typing import Literal, NotRequired, TypedDict, cast
+
+UMBRIEL = "/usr/bin/umbriel"
+STEP = 30
+
+type Dir = Literal["left", "right", "up", "down"]
+type Pos = Literal["x", "y"]
+type Size = Literal["w", "h"]
+type Sign = Literal[-1, 1]
+
+DIRS: tuple[Dir, ...] = ("left", "right", "up", "down")
+
+
+class Rect(TypedDict):
+    x: int
+    y: int
+    w: int
+    h: int
+
+
+class Window(Rect):
+    id: str
+    output: str
+    workspace: str
+    scratchpad: NotRequired[str]
+    column: int
+    row: int
+    tab_index: int
+    floating: bool
+    tabbed: bool
+    visible: bool
+    minimized: bool
+    active: bool
+    focused: bool
+
+
+class Point(TypedDict):
+    x: int
+    y: int
+
+
+class Extent(TypedDict):
+    width: int
+    height: int
+
+
+class Area(Point, Extent):
+    pass
+
+
+class Output(TypedDict):
+    name: str
+    focused: bool
+    active_workspace: str
+    position: Point
+    logical_size: Extent
+    usable_area: Area
+
+
+dry_run = False
+
+
+def query_windows() -> list[Window]:
+    return cast(list[Window], _query("windows"))
+
+
+def query_outputs() -> list[Output]:
+    return cast(list[Output], _query("outputs"))
+
+
+def _query(what: str) -> object:
+    return json.loads(
+        subprocess.check_output([UMBRIEL, what, "--json"], text=True, timeout=2)
+    )
+
+
+def config_int(key: str, default: int) -> int:
+    try:
+        return int(
+            float(
+                subprocess.check_output(
+                    [UMBRIEL, "config", "get", key], text=True, timeout=2
+                ).strip()
+            )
+        )
+    except (subprocess.SubprocessError, OSError, ValueError):
+        return default
+
+
+def msg(*args: str | int) -> int:
+    words = [str(a) for a in args]
+    if dry_run:
+        print(" ".join(words))
+        return 0
+    return subprocess.run([UMBRIEL, "msg", *words]).returncode
+
+
+def axis(d: Dir) -> tuple[Pos, Size, Sign]:
+    """(position key, size key, sign) for a direction."""
+    match d:
+        case "left":
+            return "x", "w", -1
+        case "right":
+            return "x", "w", 1
+        case "up":
+            return "y", "h", -1
+        case "down":
+            return "y", "h", 1
+
+
+def span(r: Rect, pos: Pos, size: Size) -> tuple[int, int]:
+    return r[pos], r[pos] + r[size]
+
+
+def perp(pos: Pos) -> tuple[Pos, Size]:
+    return ("y", "h") if pos == "x" else ("x", "w")
+
+
+def usable(o: Output) -> Rect:
+    u = o["usable_area"]
+    return {"x": u["x"], "y": u["y"], "w": u["width"], "h": u["height"]}
+
+
+def whole(o: Output) -> Rect:
+    return {
+        "x": o["position"]["x"],
+        "y": o["position"]["y"],
+        "w": o["logical_size"]["width"],
+        "h": o["logical_size"]["height"],
+    }
+
+
+def same_column(w: Window, a: Window) -> bool:
+    return (
+        not w["floating"]
+        and w["output"] == a["output"]
+        and w["workspace"] == a["workspace"]
+        and w.get("scratchpad") == a.get("scratchpad")
+        and w["column"] == a["column"]
+    )
+
+
+def group_tabs(wins: list[Window], a: Window) -> list[int]:
+    """tab_index values of the tab group the active window belongs to.
+
+    Hidden tabs report stale geometry, so groups are found by position instead:
+    a group is a run of tabbed rows in a column whose tab_index starts at 0.
+    """
+    groups: list[list[Window]] = []
+    prev_tabbed = False
+    for w in sorted((w for w in wins if same_column(w, a)), key=lambda w: w["row"]):
+        if w["tabbed"] and prev_tabbed and w["tab_index"] > 0:
+            groups[-1].append(w)
+        elif w["tabbed"]:
+            groups.append([w])
+        prev_tabbed = w["tabbed"]
+    for g in groups:
+        if any(w["id"] == a["id"] for w in g):
+            return [w["tab_index"] for w in g]
+    return []
+
+
+def others(wins: list[Window], a: Window, floating_only: bool = False) -> list[Window]:
+    return [
+        w
+        for w in wins
+        if w["id"] != a["id"]
+        and w["visible"]
+        and not w["minimized"]
+        and w["output"] == a["output"]
+        and (w["floating"] or not floating_only)
+    ]
+
+
+# ------------------------------------------------------------------------------
+def focus(d: Dir, wins: list[Window], a: Window | None) -> int:
+    if a is None:
+        return msg(f"window-focus-or-output-{d}")
+
+    if a["floating"]:
+        pos, size, sign = axis(d)
+        ppos, psize = perp(pos)
+
+        def c(r: Rect, p: Pos, s: Size) -> float:
+            return r[p] + r[s] / 2
+
+        best: tuple[tuple[bool, float], str] | None = None
+        for w in others(wins, a, floating_only=True):
+            primary = (c(w, pos, size) - c(a, pos, size)) * sign
+            if primary <= 0:
+                continue
+            lo, hi = span(w, ppos, psize)
+            alo, ahi = span(a, ppos, psize)
+            overlap = lo < ahi and hi > alo
+            key = (
+                not overlap,
+                primary + 2 * abs(c(w, ppos, psize) - c(a, ppos, psize)),
+            )
+            if best is None or key < best[0]:
+                best = (key, w["id"])
+        if best:
+            return msg("window-focus", best[1])
+        return msg(f"output-focus-{d}")
+
+    if d in ("up", "down") and a["tabbed"]:
+        tabs = group_tabs(wins, a)
+        if d == "down" and a["tab_index"] < max(tabs, default=0):
+            return msg("column-focus-tab-next")
+        if d == "up" and a["tab_index"] > min(tabs, default=0):
+            return msg("column-focus-tab-previous")
+    return msg(f"window-focus-or-output-{d}")
+
+
+# ------------------------------------------------------------------------------
+def neighbour_output(outputs: list[Output], cur: Rect, d: Dir) -> Output | None:
+    pos, size, sign = axis(d)
+    ppos, psize = perp(pos)
+    lo, hi = span(cur, ppos, psize)
+    edge = cur[pos] + (cur[size] if sign > 0 else 0)
+    best: tuple[int, Output] | None = None
+    for o in outputs:
+        r = whole(o)
+        olo, ohi = span(r, ppos, psize)
+        if not (olo < hi and ohi > lo):
+            continue
+        near = r[pos] if sign > 0 else r[pos] + r[size]
+        dist = (near - edge) * sign
+        if dist >= 0 and (best is None or dist < best[0]):
+            best = (dist, o)
+    return best[1] if best else None
+
+
+def delta(pos: Pos, v: float) -> tuple[int, int]:
+    n = round(v)
+    return (n, 0) if pos == "x" else (0, n)
+
+
+def move_floating(d: Dir, wins: list[Window], a: Window) -> int:
+    pos, size, sign = axis(d)
+    ppos, psize = perp(pos)
+    gap = config_int("layout.gap", 16)
+    border = config_int("appearance.border_width", 0)
+    pad = gap + 2 * border  # content-to-content distance of two windows a gap apart
+    inset = (
+        gap + border
+    )  # content-to-usable-edge distance (as window-move-<dir> places floats)
+
+    outputs = query_outputs()
+    out = next((o for o in outputs if o["name"] == a["output"]), None)
+    if out is None:
+        return msg(f"window-move-{d}")
+    u = usable(out)
+
+    lo, hi = span(a, pos, size)
+    lead, trail = (hi, lo) if sign > 0 else (lo, hi)
+    ulo, uhi = span(u, pos, size)
+    # distance to the output edge, along d
+    screen = ((uhi - inset if sign > 0 else ulo + inset) - lead) * sign
+
+    if screen <= 0.5:
+        # Against (or past) the output edge: hop to the next output, entering
+        # snapped against its near edge, keeping the perpendicular offset.
+        nxt = neighbour_output(outputs, whole(out), d)
+        if nxt is None:
+            if screen < -0.5:
+                return msg(
+                    "window-move-by", *delta(pos, screen * sign), "--window", a["id"]
+                )
+            return 0
+        # window-move-to-output-* acts on the focused output's window, which
+        # takes no --window; refuse rather than move some other window.
+        if not dry_run and not out["focused"]:
+            return 1
+        p_off = a[ppos] - u[ppos]
+        if msg(f"window-move-to-output-{d}") != 0:
+            return 1
+        if not dry_run:
+            a = next((w for w in query_windows() if w["id"] == a["id"]), a)
+            nxt = next((o for o in outputs if o["name"] == a["output"]), nxt)
+        nu = usable(nxt)
+        off: dict[Pos, int] = {
+            pos: inset if sign > 0 else nu[size] - inset - a[size],
+            ppos: max(inset, min(p_off, nu[psize] - inset - a[psize])),
+        }
+        return msg(
+            "window-move-to", "top_left", off["x"], off["y"], "--window", a["id"]
+        )
+
+    # Snap targets: distance (along d) the window may travel before it reaches a
+    # snap point. Windows in its path (perpendicular overlap): sit a gap before
+    # them, or a gap past them once overlapping. Windows beside its path: align
+    # with their edges.
+    plo, phi = span(a, ppos, psize)
+    stop = min(STEP, screen)
+    for w in others(wins, a):
+        wlo, whi = span(w, pos, size)
+        wplo, wphi = span(w, ppos, psize)
+        targets: list[tuple[int, int]]
+        if wplo < phi + pad and wphi > plo - pad:
+            near, far = (wlo, whi) if sign > 0 else (whi, wlo)
+            targets = [(lead, near - pad * sign), (trail, far + pad * sign)]
+        else:
+            targets = [(lead, wlo), (lead, whi), (trail, wlo), (trail, whi)]
+        for edge, t in targets:
+            dist = (t - edge) * sign
+            if 0.5 < dist < stop:
+                stop = dist
+    return msg("window-move-by", *delta(pos, stop * sign), "--window", a["id"])
+
+
+def at_edge(d: Dir, wins: list[Window], a: Window) -> bool:
+    """True when a tiled window can go no further toward d on its workspace:
+    alone in the first/last column, or alone (no stack, no group) at the
+    top/bottom of its column."""
+    tiled = [w for w in wins if not w["floating"] and w["output"] == a["output"]
+             and w["workspace"] == a["workspace"] and w["id"] != a["id"]]
+    if d in ("left", "right"):
+        if any(w["column"] == a["column"] for w in tiled):
+            return False
+        cols = [w["column"] for w in tiled]
+        return all(c > a["column"] for c in cols) if d == "left" else all(c < a["column"] for c in cols)
+    if a["tabbed"] and len(group_tabs(wins, a)) > 1:
+        return False
+    rows = [w["row"] for w in tiled if w["column"] == a["column"]]
+    return all(r > a["row"] for r in rows) if d == "up" else all(r < a["row"] for r in rows)
+
+
+def move_to_output(d: Dir) -> int:
+    """Move the focused tiled window to the output toward d. It lands after that
+    output's focused column, so pull it to the side it came in from."""
+    if (rc := msg(f"window-move-to-output-{d}")) != 0:
+        return rc
+    match d:
+        case "right":
+            return msg("column-move-to-first")
+        case "left":
+            return msg("column-move-to-last")
+        case _:
+            return 0
+
+
+def move(d: Dir, wins: list[Window], a: Window | None) -> int:
+    if a is None:
+        return 0
+    if a["floating"]:
+        return move_floating(d, wins, a)
+    if at_edge(d, wins, a):
+        return move_to_output(d)
+    if d in ("left", "right"):
+        return msg(f"window-consume-or-expel-{d}")
+    if a["tabbed"]:
+        tabs = group_tabs(wins, a)
+        if d == "down" and a["tab_index"] < max(tabs, default=0):
+            return msg("column-move-tab-next")
+        if d == "up" and a["tab_index"] > min(tabs, default=0):
+            return msg("column-move-tab-previous")
+    return msg(f"window-move-{d}")
+
+
+COMMANDS: dict[str, Callable[[Dir, list[Window], Window | None], int]] = {
+    "focus": focus,
+    "move": move,
+}
+
+
+def parse_dir(s: str) -> Dir | None:
+    return next((d for d in DIRS if d == s), None)
+
+
+def main(argv: list[str]) -> int:
+    global dry_run
+    args = [x for x in argv if x != "--dry-run"]
+    dry_run = len(args) != len(argv)
+    cmd = COMMANDS.get(args[0]) if len(args) == 2 else None
+    d = parse_dir(args[1]) if len(args) == 2 else None
+    if cmd is None or d is None:
+        print(
+            "usage: nav <focus|move> <left|right|up|down> [--dry-run]", file=sys.stderr
+        )
+        return 2
+    try:
+        wins = query_windows()
+    except (subprocess.SubprocessError, OSError, ValueError):
+        wins = []
+    a = next((w for w in wins if w["active"]), None)
+    try:
+        fo = next((o for o in query_outputs() if o["focused"]), None)
+    except (subprocess.SubprocessError, OSError, ValueError):
+        fo = None
+    if fo and (a is None or a["output"] != fo["name"]):
+        # Keyboard focus and output focus disagree; actions follow the output.
+        a = next(
+            (
+                w
+                for w in wins
+                if w["workspace"] == fo["active_workspace"]
+                and w["focused"]
+                and not w["minimized"]
+            ),
+            None,
+        )
+    return cmd(d, wins, a)
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

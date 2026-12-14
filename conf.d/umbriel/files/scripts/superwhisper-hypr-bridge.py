@@ -7,27 +7,95 @@ import signal
 import socket
 import subprocess
 import sys
+from types import FrameType
+from typing import TypedDict, TypeGuard, cast
 
 
-def run_umbriel_json(args):
+class Point(TypedDict, total=False):
+    x: int
+    y: int
+
+
+class Extent(TypedDict, total=False):
+    width: int
+    height: int
+
+
+class UmbrielOutput(TypedDict, total=False):
+    name: str
+    position: Point
+    logical_size: Extent
+    scale: float
+    focused: bool
+
+
+class UmbrielWindow(TypedDict, total=False):
+    output: str
+    visible: bool
+    minimized: bool
+    x: int
+    y: int
+    w: int
+    h: int
+    title: str
+    app_id: str
+
+
+class HyprMonitor(TypedDict):
+    id: int
+    name: str
+    x: int
+    y: int
+    width: int
+    height: int
+    scale: float
+    focused: bool
+
+
+# "class" is a keyword, so this one needs the functional syntax.
+HyprActiveWindow = TypedDict(
+    "HyprActiveWindow",
+    {
+        "mapped": bool,
+        "hidden": bool,
+        "at": list[int],
+        "size": list[int],
+        "monitor": int,
+        "title": str,
+        "class": str,
+    },
+)
+
+
+class HyprOption(TypedDict):
+    option: str
+    int: int
+    set: bool
+
+
+type Response = list[HyprMonitor] | HyprActiveWindow | HyprOption | dict[str, object]
+
+
+def run_umbriel_json(args: list[str]) -> object:
     """Run an umbriel CLI command and return parsed JSON, or None on error."""
     try:
         raw = subprocess.check_output(["/usr/bin/umbriel", *args], text=True, timeout=2)
         return json.loads(raw)
-    except Exception:
+    except (subprocess.SubprocessError, OSError, ValueError):
         return None
 
 
-def get_monitors():
-    """Return Hyprland-format monitor list from `umbriel outputs --json`."""
+def query_outputs() -> list[UmbrielOutput]:
     outputs = run_umbriel_json(["outputs", "--json"])
-    if not outputs:
-        return []
+    return cast(list[UmbrielOutput], outputs) if isinstance(outputs, list) else []
 
-    monitors = []
-    for idx, out in enumerate(outputs):
-        pos = out.get("position") or {}
-        size = out.get("logical_size") or {}
+
+def get_monitors() -> list[HyprMonitor]:
+    """Return Hyprland-format monitor list from `umbriel outputs --json`."""
+    monitors: list[HyprMonitor] = []
+    for idx, out in enumerate(query_outputs()):
+        pos: Point = out.get("position") or {}
+        size: Extent = out.get("logical_size") or {}
         monitors.append(
             {
                 "id": idx,
@@ -43,13 +111,23 @@ def get_monitors():
     return monitors
 
 
-def get_activewindow():
+def is_window(v: object) -> TypeGuard[UmbrielWindow]:
+    return isinstance(v, dict) and len(cast(dict[str, object], v)) > 0
+
+
+def get_activewindow() -> HyprActiveWindow | dict[str, object]:
     """Return Hyprland-format activewindow dict from `umbriel focused-window --json`."""
     win = run_umbriel_json(["focused-window", "--json"])
-    if not win or not isinstance(win, dict) or "x" not in win or "w" not in win:
+    if (
+        not is_window(win)
+        or "x" not in win
+        or "y" not in win
+        or "w" not in win
+        or "h" not in win
+    ):
         return {}
 
-    outputs = run_umbriel_json(["outputs", "--json"]) or []
+    outputs = query_outputs()
     win_output = win.get("output")
     mon_id = 0
     for idx, out in enumerate(outputs):
@@ -70,7 +148,7 @@ def get_activewindow():
     }
 
 
-def get_rounding():
+def get_rounding() -> HyprOption:
     """Return Hyprland-format decoration:rounding option from Umbriel config."""
     rounding = 0
     try:
@@ -80,12 +158,12 @@ def get_rounding():
             timeout=2,
         ).strip()
         rounding = int(float(raw))
-    except Exception:
+    except (subprocess.SubprocessError, OSError, ValueError):
         pass
     return {"option": "decoration:rounding", "int": rounding, "set": True}
 
 
-def handle_command(cmd):
+def handle_command(cmd: str) -> Response:
     """Dispatch a single Hyprland IPC command and return a JSON-serializable object."""
     if cmd.startswith("j/"):
         cmd = cmd[2:]
@@ -100,7 +178,7 @@ def handle_command(cmd):
     return {}
 
 
-def main():
+def main() -> None:
     if len(sys.argv) < 2:
         sys.exit("usage: umbriel-hypr-bridge.py <socket_path> [parent_pid]")
 
@@ -121,7 +199,7 @@ def main():
 
     running = True
 
-    def handle_sig(_signum, _frame):
+    def handle_sig(_signum: int, _frame: FrameType | None) -> None:
         nonlocal running
         running = False
 

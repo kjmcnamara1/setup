@@ -24,3 +24,16 @@
   run = [
     "~/.config/umbriel/scripts/patch-superwhisper",
   ]
+
+# ty + basedpyright config copied from ~/Projects/neoshell (files/scripts/pyrightconfig.json).
+[tasks.umbriel-typecheck]
+  description = "ty + basedpyright over the umbriel python scripts (extensionless ones too)"
+  dir         = "{{config_root}}/files/scripts"
+  tools       = { ty = "latest", "pipx:basedpyright" = "latest" }
+  run         = '''
+set -eu
+# Extensionless scripts are only seen when named.
+py=$(grep -lE '^#!/usr/bin/(env )?python3' *)
+basedpyright $py
+ty check $py
+'''

@@ -357,15 +357,16 @@
   "Mod+Shift+Home" = "column-move-to-first"
   "Mod+Shift+End"  = "column-move-to-last"
 
-  "Mod+H" = "window-focus-left"
-  "Mod+J" = "spawn ~/.config/umbriel/scripts/focus-vertical down"
-  "Mod+K" = "spawn ~/.config/umbriel/scripts/focus-vertical up"
-  "Mod+L" = "window-focus-right"
+  # Focus/move in a direction, never wrapping; see scripts/nav.
+  "Mod+H" = "spawn ~/.config/umbriel/scripts/nav focus left"
+  "Mod+J" = "spawn ~/.config/umbriel/scripts/nav focus down"
+  "Mod+K" = "spawn ~/.config/umbriel/scripts/nav focus up"
+  "Mod+L" = "spawn ~/.config/umbriel/scripts/nav focus right"
 
-  "Mod+Shift+H" = "window-consume-or-expel-left"
-  "Mod+Shift+J" = "window-move-down"
-  "Mod+Shift+K" = "window-move-up"
-  "Mod+Shift+L" = "window-consume-or-expel-right"
+  "Mod+Shift+H" = "spawn ~/.config/umbriel/scripts/nav move left"
+  "Mod+Shift+J" = "spawn ~/.config/umbriel/scripts/nav move down"
+  "Mod+Shift+K" = "spawn ~/.config/umbriel/scripts/nav move up"
+  "Mod+Shift+L" = "spawn ~/.config/umbriel/scripts/nav move right"
 
   # Window resize
   "Mod+R"     = "window-cycle-primary-extent"
