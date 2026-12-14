@@ -21,7 +21,7 @@ modes=""
 if [ -n "$transcript" ] && [ -r "$transcript" ]; then
     modes=$(grep -F 'USER_INPUT' "$transcript" 2>/dev/null | jq -Rrs '
         reduce (split("\n")[] | select(length > 0) | fromjson? | select(type == "object" and .type == "USER_INPUT") | (.content // "")) as $raw (
-            {caveman: "", ponytail: "", poteto: ""};
+            {caveman: "on", ponytail: "full", poteto: ""};
             ((try ($raw | capture("<USER_REQUEST>\\n?(?<r>.*?)\\n?</USER_REQUEST>"; "m") | .r) catch $raw)
                 | ascii_downcase
                 | gsub("^\\s+|\\s+$"; "")) as $req
