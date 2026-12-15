@@ -48,7 +48,9 @@ env_conf_d = true
     "guis",
     "yazi",
     "wezterm",
-    "niri",
+    "ghostty",
+    # "niri",
+    "umbriel",
     "neoshell",
     "tuios",
   ]

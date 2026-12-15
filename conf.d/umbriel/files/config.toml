@@ -258,8 +258,8 @@
 
   # Neoshell popups/controls
   "Mod+Alt+C"        = "spawn nsh colorpicker pick hex"
-  "Mod+Ctrl+P"       = "spawn nsh outputs toggle"
-  "Mod+Shift+P"      = "spawn nsh outputs cycle"
+  "Mod+Ctrl+M"       = "spawn nsh outputs toggle"
+  "Mod+Shift+M"      = "spawn nsh outputs cycle"
   "Mod+Alt+Ctrl+B"   = "spawn nsh bar toggle"
   "Mod+Ctrl+I"       = "spawn nsh idle toggleInhibit"
   "Mod+Ctrl+G"       = "spawn nsh gamma toggle"
@@ -270,6 +270,7 @@
   "Mod+Ctrl+U"  = "spawn nsh bar popup updates"
   "Mod+M"       = "spawn nsh bar popup media"
   "Mod+Shift+W" = "spawn nsh wallpaper toggleCarousel"
+  "Mod+Ctrl+P"  = "spawn nsh bar popup battery"
   "Mod+Ctrl+S"  = "spawn nsh bar popup audio"
   "Mod+Ctrl+B"  = "spawn nsh bar popup bluetooth"
   "Mod+Ctrl+W"  = "spawn nsh bar popup network"
