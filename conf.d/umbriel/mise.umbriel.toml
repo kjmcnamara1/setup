@@ -19,6 +19,15 @@
 [dotfiles]
   "~/.config/umbriel" = "files"
 
+# wtype -k v fails to paste into Ghostty under Umbriel; force ydotool instead.
+[bootstrap.directories."~/.config/systemd/user/superwhisper.service.d"]
+
+[bootstrap.files."~/.config/systemd/user/superwhisper.service.d/override.conf"]
+  content = """
+[Service]
+Environment=SW_PASTE_FORCE_ROUTE=ydotool
+"""
+
 [bootstrap.hooks.final]
   description = "Patch Superwhisper for Umbriel (active-window edge glow + terminal focus detection)"
   run = [
