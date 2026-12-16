@@ -63,7 +63,7 @@
   [layout.scrolling]
     center_focused            = "on_overflow"
     default_extent_fraction   = 0.495
-    center_on_overview_select = true
+    center_on_overview_select = false
 
   [layout.tabs]
     wrap_focus = false
@@ -202,6 +202,12 @@
 [[window_rule]]
   match.app_id     = '^zoom$'
   default_floating = true
+
+# ------------------------------------------------------------------------------
+# Workspaces
+# ------------------------------------------------------------------------------
+[workspaces]
+  empty_above = true
 
 # ------------------------------------------------------------------------------
 # Scratchpads
