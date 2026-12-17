@@ -1,0 +1,17 @@
+# [bootstrap.packages]
+#   neo-bin = "latest"
+
+[bootstrap.repos."~/Projects/neo"]
+  url = "https://github.com/kjmcnamara1/neo"
+
+# Hooks run on every bootstrap, so only build when neo isn't installed yet.
+[bootstrap.hooks.post-repos]
+  description = "Trust and install neo"
+  run = '''
+if [ ! -x "${PREFIX:-$HOME/.local}/bin/neo" ]; then
+  cd ~/Projects/neo && mise trust && mise run install
+fi
+'''
+
+[dotfiles]
+  "~/.config/neo" = "files"

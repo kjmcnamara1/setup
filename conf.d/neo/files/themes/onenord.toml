@@ -1,0 +1,565 @@
+# onenord, adapted from ~/.config/nvim (onenord.nvim with custom_colors and
+# custom_highlights from lua/plugins/colors.lua, fade_nc on).
+#
+# Palette (custom_colors):
+#   fg #C8D0E0  bg #2E3440  active #353B49  float #3B4252  highlight #3F4758
+#   selection #4C566A  light_gray #6C7A96  gray #646A76
+#   red #D57780  dark_red #BF616A  light_red #DE878F  blue #81A1C1  dark_blue #5E81AC
+#   cyan #88C0D0  light_cyan #8FBCBB  green #A3BE8C  dark_green #719453
+#   orange #D08F70  light_orange #DEB09A  purple #B48EAD  dark_purple #B988B0
+#   light_purple #CDB3C8  yellow #EBCB8B  dark_yellow #E0AE4B  light_pink #F3ACBC
+#   error #BF616A  warn #D08F70  info #A3BE8C  hint #B988B0
+#
+# Diagnostic underlines undercurl in the severity colour (`sp`).
+# Not carried over: fade_nc's NormalNC (neo has one Normal), @lsp.* semantic tokens.
+
+name = "onenord"
+
+# ── UI ────────────────────────────────────────────────────────────────────
+
+[Normal]
+fg = "#C8D0E0"
+bg = "#2E3440"
+
+# nvim Visual
+[Selection]
+bg = "#3F4758"
+
+[Cursor]
+fg = "#C8D0E0"
+reverse = true
+
+[CursorLine]
+bg = "#353B49"
+
+[LineNr]
+fg = "#6C7A96"
+
+[WinSeparator]
+fg = "#4C566A"
+
+[Search]
+fg = "#81A1C1"
+bg = "#4C566A"
+bold = true
+
+# onenord IncSearch (flash's FlashCurrent links to it)
+[IncSearch]
+fg = "#EBCB8B"
+bg = "#4C566A"
+bold = true
+underline = true
+
+[FlashCurrent]
+link = "IncSearch"
+
+[FlashMatch]
+link = "Search"
+
+# onenord's flash.nvim group
+[FlashLabel]
+fg = "#353B49"
+bg = "#DE878F"
+bold = true
+
+[ErrorMsg]
+fg = "#BF616A"
+
+[Directory]
+fg = "#81A1C1"
+
+[Pmenu]
+fg = "#C8D0E0"
+bg = "#3B4252"
+
+[PmenuSel]
+bg = "#4C566A"
+
+# fade_nc: floats sit on the editor background.
+[NormalFloat]
+fg = "#C8D0E0"
+bg = "#2E3440"
+
+[FloatBorder]
+fg = "#81A1C1"
+bg = "#2E3440"
+
+# nvim Title
+[FloatTitle]
+fg = "#A3BE8C"
+bold = true
+
+# ── Pickers (snacks.picker defaults resolved through onenord) ─────────────
+
+# Special
+[PickerMatch]
+fg = "#DE878F"
+
+# NonText
+[PickerDir]
+fg = "#646A76"
+
+# LineNr
+[PickerPos]
+fg = "#6C7A96"
+
+[PickerKind]
+fg = "#B988B0"
+
+# ── Explorer ──────────────────────────────────────────────────────────────
+
+[ExplorerTree]
+fg = "#6C7A96"
+
+[ExplorerPrompt]
+fg = "#DE878F"
+
+[ExplorerExec]
+fg = "#A3BE8C"
+bold = true
+
+[ExplorerLink]
+fg = "#6C7A96"
+
+[ExplorerHidden]
+fg = "#646A76"
+
+[ExplorerIgnored]
+fg = "#646A76"
+
+# Git colours: your SnacksPickerGitStatus* overrides; added/deleted use
+# onenord's diff_add/diff_remove (nvim's built-in Added/Removed don't fit).
+
+[ExplorerGitUnmerged]
+fg = "#BF616A"
+
+[ExplorerGitDeleted]
+fg = "#D57780"
+
+[ExplorerGitModified]
+fg = "#EBCB8B"
+
+[ExplorerGitRenamed]
+fg = "#81A1C1"
+
+[ExplorerGitAdded]
+fg = "#A3BE8C"
+
+[ExplorerGitStaged]
+fg = "#719453"
+
+[ExplorerGitUntracked]
+fg = "#6C7A96"
+
+# ── Multibuffers ──────────────────────────────────────────────────────────
+
+[MultiHeader]
+fg = "#81A1C1"
+bold = true
+
+[MultiSeparator]
+fg = "#646A76"
+
+# ── Diagnostics ───────────────────────────────────────────────────────────
+
+[DiagnosticError]
+fg = "#BF616A"
+
+[DiagnosticWarn]
+fg = "#D08F70"
+
+[DiagnosticInfo]
+fg = "#A3BE8C"
+
+[DiagnosticHint]
+fg = "#B988B0"
+
+[DiagnosticUnderlineError]
+undercurl = true
+sp = "#BF616A"
+
+[DiagnosticUnderlineWarn]
+undercurl = true
+sp = "#D08F70"
+
+[DiagnosticUnderlineInfo]
+undercurl = true
+sp = "#A3BE8C"
+
+[DiagnosticUnderlineHint]
+undercurl = true
+sp = "#B988B0"
+
+[DiagnosticVirtualTextError]
+link = "DiagnosticError"
+
+[DiagnosticVirtualTextWarn]
+link = "DiagnosticWarn"
+
+[DiagnosticVirtualTextInfo]
+link = "DiagnosticInfo"
+
+[DiagnosticVirtualTextHint]
+link = "DiagnosticHint"
+
+# ── Syntax (tree-sitter captures, as resolved in nvim) ────────────────────
+
+["@attribute"]
+fg = "#B48EAD"
+
+["@attribute.builtin"]
+fg = "#DE878F"
+
+["@boolean"]
+fg = "#D08F70"
+
+["@character"]
+fg = "#A3BE8C"
+
+["@character.special"]
+fg = "#DE878F"
+
+["@comment"]
+fg = "#6C7A96"
+
+["@comment.deprecated"]
+fg = "#3F4758"
+italic = true
+strikethrough = true
+
+["@comment.documentation"]
+fg = "#646A76"
+
+["@comment.error"]
+bold = true
+fg = "#BF616A"
+
+["@comment.note"]
+bold = true
+fg = "#A3BE8C"
+
+["@comment.todo"]
+fg = "#EBCB8B"
+
+["@comment.warning"]
+bold = true
+fg = "#D08F70"
+
+["@constant"]
+fg = "#88C0D0"
+
+["@constant.builtin"]
+bold = true
+fg = "#D08F70"
+
+["@constant.macro"]
+fg = "#D57780"
+
+["@constructor"]
+fg = "#EBCB8B"
+
+["@diff.delta"]
+fg = "#5E81AC"
+
+["@diff.minus"]
+fg = "#D57780"
+
+["@diff.plus"]
+fg = "#A3BE8C"
+
+["@function"]
+fg = "#81A1C1"
+
+["@function.builtin"]
+fg = "#88C0D0"
+
+["@function.macro"]
+bold = true
+fg = "#88C0D0"
+
+["@function.method"]
+fg = "#81A1C1"
+
+["@keyword"]
+bold = true
+fg = "#B988B0"
+
+["@keyword.conditional"]
+fg = "#B48EAD"
+italic = true
+
+["@keyword.exception"]
+fg = "#B48EAD"
+italic = true
+
+["@keyword.function"]
+bold = true
+fg = "#B988B0"
+
+["@keyword.import"]
+fg = "#81A1C1"
+italic = true
+
+["@keyword.operator"]
+fg = "#B48EAD"
+
+["@keyword.repeat"]
+fg = "#B48EAD"
+italic = true
+
+["@keyword.return"]
+bold = true
+fg = "#B48EAD"
+italic = true
+
+["@label"]
+fg = "#B48EAD"
+
+["@markup"]
+fg = "#C8D0E0"
+
+["@markup.environment"]
+fg = "#C8D0E0"
+
+["@markup.environment.name"]
+fg = "#C8D0E0"
+
+["@markup.heading"]
+bold = true
+fg = "#81A1C1"
+
+["@markup.heading.1.markdown"]
+bold = true
+fg = "#5E81AC"
+
+["@markup.heading.1.marker.markdown"]
+fg = "#5E81AC"
+
+["@markup.heading.2.markdown"]
+bold = true
+fg = "#81A1C1"
+
+["@markup.heading.2.marker.markdown"]
+fg = "#81A1C1"
+
+["@markup.heading.3.markdown"]
+bold = true
+fg = "#88C0D0"
+
+["@markup.heading.3.marker.markdown"]
+fg = "#88C0D0"
+
+["@markup.heading.4.markdown"]
+fg = "#C1D3B2"
+
+["@markup.heading.4.marker.markdown"]
+fg = "#C1D3B2"
+
+["@markup.heading.5.markdown"]
+fg = "#C1D3B2"
+
+["@markup.heading.5.marker.markdown"]
+fg = "#C1D3B2"
+
+["@markup.heading.6.markdown"]
+fg = "#C1D3B2"
+
+["@markup.heading.6.marker.markdown"]
+fg = "#C1D3B2"
+
+["@markup.italic"]
+fg = "#EBCB8B"
+italic = true
+
+["@markup.link"]
+fg = "#B48EAD"
+
+["@markup.link.url"]
+fg = "#88C0D0"
+underline = true
+
+["@markup.list.checked"]
+fg = "#A3BE8C"
+
+["@markup.list.unchecked"]
+fg = "#5E81AC"
+
+["@markup.math"]
+fg = "#C8D0E0"
+
+["@markup.raw"]
+fg = "#A3BE8C"
+
+["@markup.strikethrough"]
+strikethrough = true
+
+["@markup.strong"]
+bold = true
+fg = "#B48EAD"
+
+["@markup.underline"]
+underline = true
+
+["@module"]
+fg = "#E0AE4B"
+
+["@module.builtin"]
+fg = "#DE878F"
+
+["@number"]
+fg = "#D08F70"
+
+["@number.float"]
+fg = "#D08F70"
+
+["@operator"]
+fg = "#B48EAD"
+
+["@parameter.reference"]
+fg = "#D57780"
+
+["@property"]
+fg = "#81A1C1"
+
+["@punctuation"]
+fg = "#5E81AC"
+
+["@punctuation.bracket"]
+fg = "#5E81AC"
+
+["@punctuation.delimiter"]
+fg = "#5E81AC"
+
+["@punctuation.quote"]
+fg = "#719453"
+
+["@punctuation.special"]
+fg = "#5E81AC"
+
+["@string"]
+fg = "#A3BE8C"
+
+["@string.documentation"]
+fg = "#646A76"
+
+["@string.escape"]
+fg = "#D08F70"
+
+["@string.prefix"]
+bold = true
+fg = "#B988B0"
+
+["@string.regexp"]
+fg = "#D08F70"
+
+["@string.special"]
+fg = "#DE878F"
+
+["@string.special.symbol"]
+fg = "#88C0D0"
+
+["@string.special.url"]
+fg = "#A3BE8C"
+underline = true
+
+["@tag"]
+fg = "#EBCB8B"
+
+["@tag.attribute"]
+fg = "#81A1C1"
+
+["@tag.builtin"]
+fg = "#DE878F"
+
+["@tag.delimiter"]
+fg = "#5E81AC"
+
+["@type"]
+fg = "#EBCB8B"
+
+["@type.builtin"]
+fg = "#8FBCBB"
+
+["@variable"]
+fg = "#C8D0E0"
+
+["@variable.builtin"]
+fg = "#D57780"
+
+["@variable.member"]
+fg = "#81A1C1"
+
+["@variable.parameter"]
+fg = "#BF616A"
+italic = true
+
+["@variable.parameter.builtin"]
+fg = "#DE878F"
+
+# ── Indent guides (snacks.indent: guides blend bg→colour 30%, scope full) ──
+
+[SnacksIndent1]
+fg = "#666156"
+
+[SnacksIndentScope1]
+fg = "#EBCB8B"
+
+[SnacksIndent2]
+fg = "#564F60"
+
+[SnacksIndentScope2]
+fg = "#B48EAD"
+
+[SnacksIndent3]
+fg = "#495E6B"
+
+[SnacksIndentScope3]
+fg = "#88C0D0"
+
+[SnacksIndent4]
+fg = "#604853"
+
+[SnacksIndentScope4]
+fg = "#D57780"
+
+[SnacksIndent5]
+fg = "#515D56"
+
+[SnacksIndentScope5]
+fg = "#A3BE8C"
+
+[SnacksIndent6]
+fg = "#465466"
+
+[SnacksIndentScope6]
+fg = "#81A1C1"
+
+[SnacksIndent7]
+fg = "#5E4F4E"
+
+[SnacksIndentScope7]
+fg = "#D08F70"
+
+[SnacksIndent8]
+fg = "#653F51"
+
+[SnacksIndentScope8]
+fg = "#E85B7A"
+
+# ── Gitsigns (onenord diff_add/yellow/diff_remove; staged groups are
+# derived at half brightness, like gitsigns) ──
+
+[GitSignsAdd]
+fg = "#A3BE8C"
+
+[GitSignsChange]
+fg = "#EBCB8B"
+
+[GitSignsDelete]
+fg = "#D57780"
+
+[GitSignsTopdelete]
+link = "GitSignsDelete"
+
+[GitSignsChangedelete]
+link = "GitSignsChange"

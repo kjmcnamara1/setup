@@ -1,0 +1,150 @@
+theme = "onenord"
+
+[options]
+scrolloff = 10
+sidescrolloff = 5
+cursorline = true
+clipboard = "yank_only"
+autowrite = true
+confirm = true
+expandtab = true
+tab_width = 2
+indent_width = 2
+shiftround = true
+
+[filetype.options.kdl]
+tab_width = 4
+indent_width = 4
+
+[filetype.options.mojo]
+tab_width = 4
+indent_width = 4
+
+[filetype.options.xonsh]
+tab_width = 4
+indent_width = 4
+
+[filetype.options.markdown]
+indent_guides = false
+
+[filetype.options.text]
+indent_guides = false
+
+[filetype.extension]
+xsh = "xonsh"
+gabc = "gabc"
+
+[filetype.filename]
+".xonshrc" = "xonsh"
+"mimeapps.list" = "dosini"
+
+[grammar.mojo]
+url = "https://github.com/lsh/tree-sitter-mojo"
+revision = "03966fb3f209bea86844aab3bd0f2158a5a8bb8d"
+queries = "queries"
+
+[grammar.xonsh]
+url = "https://github.com/FoamScience/tree-sitter-xonsh"
+revision = "8dbee2b1946e00492167f5c3f68a948343b57e48"
+queries = "queries"
+
+[keys.normal]
+"alt-backspace" = "close_pane"
+"space '" = "goto_last_accessed_file"
+"g ." = "code_action"
+"ctrl-n" = "new_buffer"
+"ctrl-shift-s" = "write_no_format"
+"j" = "move_display_line_down"
+"k" = "move_display_line_up"
+
+[lsp.rust-analyzer]
+settings = { rust-analyzer = { check = { command = "clippy" } } }
+
+[lsp.lua-language-server]
+settings = { Lua = { hint = { arrayIndex = "Disable" }, format = { defaultConfig = { quote_style = "double", indent_style = "space", indent_size = 2, max_line_length = 120, trailing_table_separator = "smart" } } } }
+
+[lsp.pyright]
+enabled = false
+
+[lsp.basedpyright]
+command = ["basedpyright-langserver", "--stdio"]
+languages = ["python"]
+root_markers = ["pyproject.toml", "setup.py", "pyrightconfig.json", ".git"]
+settings = { basedpyright = { disableOrganizeImports = true } }
+
+[lsp.ruff]
+command = ["ruff", "server"]
+languages = ["python"]
+root_markers = ["pyproject.toml", "ruff.toml", ".ruff.toml", ".git"]
+init_options = { settings = { lint = { select = ["E", "F", "B", "ISC", "SIM", "TC", "PD"] } } }
+
+[lsp.ty]
+command = ["ty", "server"]
+languages = ["python"]
+root_markers = ["pyproject.toml", ".git"]
+settings = { ty = { diagnosticMode = "workspace" } }
+
+[lsp.taplo]
+command = ["taplo", "lsp", "stdio"]
+languages = ["toml"]
+root_markers = [".taplo.toml", "taplo.toml", ".git"]
+
+[lsp.marksman]
+command = ["marksman", "server"]
+languages = ["markdown"]
+
+[lsp.jsonls]
+command = ["vscode-json-language-server", "--stdio"]
+languages = ["json"]
+settings = { json = { format = { enable = true }, validate = { enable = true } } }
+
+[lsp.cssls]
+command = ["vscode-css-language-server", "--stdio"]
+languages = ["css"]
+
+[lsp.yamlls]
+command = ["yaml-language-server", "--stdio"]
+languages = ["yaml"]
+
+[lsp.gh_actions_ls]
+command = ["gh-actions-language-server", "--stdio"]
+languages = ["yaml"]
+root_markers = [".github/workflows"]
+
+[lsp.fish_lsp]
+command = ["fish-lsp", "start"]
+languages = ["fish"]
+
+[lsp.ts_query_ls]
+command = ["ts_query_ls"]
+languages = ["query"]
+
+[lsp.jinja_lsp]
+command = ["jinja-lsp"]
+languages = ["jinja", "tera"]
+
+[lsp.hyprls]
+command = ["hyprls", "--stdio"]
+languages = ["hyprlang"]
+
+[lsp.nil_ls]
+command = ["nil"]
+languages = ["nix"]
+
+[lsp.nixd]
+command = ["nixd"]
+languages = ["nix"]
+settings = { nixd = { formatting = { command = ["nixfmt"] } } }
+
+[lsp.qmlls]
+command = ["qmlls6"]
+languages = ["qmljs", "qml"]
+
+[lsp.ruby_lsp]
+command = ["ruby-lsp"]
+languages = ["ruby"]
+root_markers = ["Gemfile", ".git"]
+
+[lsp.mojo]
+command = ["mojo-lsp-server"]
+languages = ["mojo"]
