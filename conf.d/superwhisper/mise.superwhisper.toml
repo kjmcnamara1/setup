@@ -1,0 +1,10 @@
+# Superwhisper dictation. The installer is per-user (~/.local/bin/superwhisper) and sets up
+# and enables its own superwhisper.service, so there is no package to declare.
+# Host patches live in the modules that need them (see conf.d/umbriel).
+
+# Hooks run on every bootstrap, so only install when superwhisper isn't present yet.
+[bootstrap.hooks.post-packages]
+  description = "Install Superwhisper if missing"
+  run = [
+    "[ -x ~/.local/bin/superwhisper ] || curl -fsSL https://tux.superwhisper.com/install.sh | sh",
+  ]

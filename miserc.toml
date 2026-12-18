@@ -17,6 +17,7 @@ env_conf_d = true
     "ghostty",
     "yazi",
     # "niri",
+    "superwhisper",
     "umbriel",
     "neoshell",
     "fish",
@@ -52,6 +53,7 @@ env_conf_d = true
     "wezterm",
     "ghostty",
     # "niri",
+    "superwhisper",
     "umbriel",
     "neoshell",
     "tuios",
@@ -73,6 +75,7 @@ env_conf_d = true
     "fonts",
     "wezterm",
     "tailscale",
+    "superwhisper",
     "htpc",
     "emu",
   ]

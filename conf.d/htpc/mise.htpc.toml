@@ -16,13 +16,11 @@
   recursive = true
 
 [bootstrap.hooks.final]
-  description = "Plasma bigscreen wallpapers; install Superwhisper if missing"
+  description = "Plasma bigscreen wallpapers, overview edge, remote udev rule"
   run = [
     "sudo install -Dm644 -t /usr/share/wallpapers ~/.config/mise/conf.d/htpc/files/walls/*",
     # KWin rewrites kwinrc, so set the one key. 9 = no screen edge.
     "kwriteconfig6 --file kwinrc --group Effect-overview --key BorderActivate 9",
-    # Per-user install that sets up and enables its own superwhisper.service.
-    "[ -x ~/.local/bin/superwhisper ] || curl -fsSL https://tux.superwhisper.com/install.sh | sh",
     # Apply the 2.4G remote's udev rule and keymap without a reboot or replug.
     "sudo systemd-hwdb update && sudo udevadm control --reload && sudo udevadm trigger --subsystem-match=input",
   ]
