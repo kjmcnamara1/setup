@@ -6,22 +6,6 @@
   ],
   "mcp": {
     "servers": {
-      "vectorcraft": {
-        "type": "local",
-        "command": ["vectorcraft-cli", "mcp"]
-      },
-      "rea": {
-        "type": "local",
-        "command": [
-          "/usr/bin/node",
-          "/home/kjm/.npm/_npx/af752b90495482d7/node_modules/.bin/rea",
-          "mcp"
-        ],
-        "disabled": false,
-        "environment": {
-          "HOPPER_LAUNCHER_PATH": "/opt/hopper/bin/Hopper"
-        }
-      },
       "caveman": {
         "type": "local",
         "command": ["/home/kjm/.caveman/bin/caveman-mcp"]
